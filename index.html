@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Blinker:wght@700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Blinker:wght@700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 
   <style>
@@ -32,193 +32,236 @@
     }
     @media (max-width: 600px) { body { background-size: cover; padding: 24px 14px 32px 14px; } }
     .oculto { display: none !important; }
+    .precarga-fuente { position: absolute; opacity: 0; pointer-events: none; font-family: 'Blinker', sans-serif; font-weight: 700; }
 
-    #toastContainer { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 12000; display: flex; flex-direction: column; gap: 8px; width: min(92vw, 390px); pointer-events: none; }
+    #toastContainer { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 12000; display: flex; flex-direction: column; gap: 8px; width: min(92vw, 380px); pointer-events: none; }
     .toast { padding: 12px 16px; border-radius: 16px; font-size: 13px; font-weight: 700; color: #ffffff; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22); text-align: center; animation: toastIn 0.28s ease-out; }
     .toast.ok { background: rgba(21, 128, 61, 0.94); }
     .toast.err { background: rgba(220, 38, 38, 0.94); }
     @keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 
     .encabezado-logos, .panel, .pie-institucional {
-      width: 100%; max-width: 480px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.26) 100%);
+      width: 100%; max-width: 440px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.22) 100%);
       backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
       -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
-      border: 1px solid rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.72);
       border-radius: 28px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95), inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.45);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95), inset -1.5px -1.5px 3px rgba(255, 255, 255, 0.45), inset 0 0 24px rgba(255, 255, 255, 0.25);
     }
     .encabezado-logos { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 18px 24px; }
-    .logo-sisei { display: block; max-width: 230px; max-height: 76px; object-fit: contain; border-radius: 10px; }
+    .logo-sisei { display: block; max-width: 230px; max-height: 78px; object-fit: contain; border-radius: 10px; user-select: none; }
     .badge-periodo { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #0500ff; background: rgba(5, 0, 255, 0.1); border: 1px solid rgba(5, 0, 255, 0.22); }
     .contenido-central { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
     .panel { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
 
-    .barra-sesion { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 0, 0, 0.1); padding-bottom: 12px; gap: 10px; }
+    .barra-sesion { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 0, 0, 0.1); padding-bottom: 12px; gap: 8px; }
     .usuario-identidad { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .acciones-sesion { display: flex; gap: 6px; flex-shrink: 0; }
-    .info-usuario strong { font-size: 14px; font-weight: 800; display: block; color: #000000; text-transform: uppercase; line-height: 1.2; }
-    .info-usuario span { font-size: 11px; color: #334155; font-weight: 700; display: block; }
+    .info-usuario strong { font-size: 14.5px; font-weight: 800; display: block; color: #000000; text-transform: uppercase; line-height: 1.2; }
+    .info-usuario span { font-size: 11px; color: #333333; font-weight: 600; display: block; }
 
-    .foto-glass-marco { padding: 4px; border-radius: 16px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(219, 234, 254, 0.42)); border: 1.5px solid rgba(255, 255, 255, 0.92); box-shadow: 0 6px 14px rgba(5, 0, 255, 0.12); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .foto-glass-marco img { width: 46px; height: 46px; border-radius: 11px; object-fit: cover; display: block; }
-    .foto-glass-marco.xs img { width: 32px; height: 32px; border-radius: 8px; }
-    .foto-glass-marco.lg img { width: 68px; height: 68px; border-radius: 14px; }
-    .foto-glass-ini { width: 46px; height: 46px; border-radius: 11px; background: #0f172a; color: #ffffff; font-family: 'Blinker', sans-serif; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-    .foto-glass-marco.xs .foto-glass-ini { width: 32px; height: 32px; font-size: 13px; border-radius: 8px; }
-    .foto-glass-marco.lg .foto-glass-ini { width: 68px; height: 68px; font-size: 24px; border-radius: 14px; }
+    .caja-timer { background: rgba(255, 255, 255, 0.44); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 22px; padding: 16px 12px; text-align: center; box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.9); }
+    .timer-etiqueta { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.10em; color: #334155; margin-bottom: 10px; }
+    .split-flap-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .flap-prefix { font-family: 'Blinker', sans-serif; font-size: 26px; font-weight: 800; color: #0500ff; margin-right: 2px; margin-top: -15px; letter-spacing: -0.02em; }
+    .flap-sep { font-weight: 900; font-size: 22px; color: #0f172a; opacity: 0.45; margin-top: -15px; }
+    .flap-unit { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .flap-unit small { font-size: 9px; font-weight: 800; letter-spacing: 0.08em; color: #475569; text-transform: uppercase; }
+    .flap-card { position: relative; width: 62px; height: 56px; border-radius: 12px; background: #0b0f19; color: #ffffff; font-family: 'Blinker', sans-serif; font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.14); overflow: hidden; }
+    .flap-card.azul { background: #0500ff; border-color: rgba(255, 255, 255, 0.25); }
+    .flap-card.alerta { background: #e72125; border-color: rgba(255, 255, 255, 0.25); }
+    .flap-card::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: rgba(0, 0, 0, 0.35); }
+    @keyframes flipTick { 0% { transform: perspective(220px) rotateX(-24deg); filter: brightness(1.12); } 100% { transform: perspective(220px) rotateX(0deg); filter: brightness(1); } }
+    .flap-card.tick { animation: flipTick 0.24s ease-out; }
+    .timer-fecha { margin-top: 8px; font-size: 11.5px; font-weight: 600; color: #222222; }
+    .timer-estado { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 12px; border-radius: 999px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .timer-estado.abierta { background: rgba(22, 163, 74, 0.16); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.4); }
+    .timer-estado.inminente, .timer-estado.cerrada { background: rgba(231, 33, 37, 0.14); color: #e72125; border: 1px solid rgba(231, 33, 37, 0.4); }
+
+    @keyframes brilloNumeros { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes popNumero { 0% { transform: scale(0.88); opacity: 0.6; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
     .resumen-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .dato-resumen { background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255, 255, 255, 0.82); border-radius: 16px; padding: 12px 6px 10px 6px; text-align: center; }
-    .dato-resumen strong { display: block; font-size: 24px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; color: #0f172a; }
-    .dato-resumen strong.ok { color: #15803d; }
-    .dato-resumen strong.azul { color: #0500ff; }
-    .dato-resumen strong.pend { color: #e72125; }
-    .dato-resumen span { display: block; margin-top: 4px; font-size: 10px; font-weight: 700; color: #334155; text-transform: uppercase; }
+    .dato-resumen { background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.78); border-radius: 16px; padding: 12px 6px 10px 6px; text-align: center; box-shadow: inset 1px 1px 1.5px rgba(255, 255, 255, 0.85); }
+    .dato-resumen strong { display: block; font-size: 26px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; background: linear-gradient(135deg, #0f172a, #334155); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .dato-resumen strong.ok { background: linear-gradient(135deg, #16a34a, #059669, #34d399); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
+    .dato-resumen strong.azul { background: linear-gradient(135deg, #0500ff, #0099ff, #38bdf8); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
+    .dato-resumen strong.pend { background: linear-gradient(135deg, #dc2626, #ef4444, #f97316); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .dato-resumen strong.pop-num { animation: popNumero 0.35s ease-out; }
+    .dato-resumen span { display: block; margin-top: 3px; font-size: 10px; font-weight: 700; color: #333333; text-transform: uppercase; }
 
-    .nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: rgba(255, 255, 255, 0.4); border: 1px solid rgba(255, 255, 255, 0.78); padding: 4px; border-radius: 999px; }
+    .nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: rgba(255, 255, 255, 0.35); border: 1px solid rgba(255, 255, 255, 0.75); padding: 4px; border-radius: 999px; }
     .nav-tabs.con-admin { grid-template-columns: repeat(4, 1fr); }
-    .tab-btn { padding: 8px 4px; font-size: 11.5px; font-weight: 700; border-radius: 999px; border: 1px solid transparent; background: transparent; color: #222222; box-shadow: none; }
-    .tab-btn.activo { background: linear-gradient(120deg, rgba(5, 0, 255, 0.92), rgba(0, 140, 255, 0.88)); color: #ffffff; box-shadow: 0 6px 14px rgba(5, 0, 255, 0.24); }
+    .tab-btn { padding: 8px 4px; font-size: 11px; font-weight: 700; border-radius: 999px; border: 1px solid transparent; background: transparent; color: #222222; box-shadow: none; }
+    .tab-btn.activo { background: linear-gradient(120deg, rgba(5, 0, 255, 0.9), rgba(0, 140, 255, 0.85)); color: #ffffff; border-color: rgba(255, 255, 255, 0.45); box-shadow: 0 6px 14px rgba(5, 0, 255, 0.25); }
 
-    .card-solicitud { background: rgba(255, 255, 255, 0.66); border: 1.5px solid rgba(255, 255, 255, 0.9); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.05); }
-    .card-solicitud.votada { border-color: rgba(22, 163, 74, 0.5); background: rgba(240, 253, 244, 0.72); }
-    .card-solicitud.cerrada { border-color: rgba(100, 116, 139, 0.35); background: rgba(248, 250, 252, 0.72); }
+    .lista-elecciones { display: flex; flex-direction: column; gap: 10px; }
+    .fila-eleccion { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 18px; background: rgba(255, 255, 255, 0.46); border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9); }
+    .fila-eleccion.votada { background: rgba(240, 253, 244, 0.62); border-color: rgba(22, 163, 74, 0.55); }
+    .eleccion-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .sigla-badge { display: flex; align-items: center; gap: 3px; font-size: 16px; font-weight: 900; letter-spacing: -0.03em; color: #000000; flex-shrink: 0; }
+    .sigla-equis { display: flex; flex-direction: column; font-size: 7px; line-height: 7px; font-weight: 900; color: #0500ff; }
+    .eleccion-nombre { font-size: 13px; font-weight: 800; color: #111111; line-height: 1.22; }
+    .eleccion-sub { font-size: 11px; font-weight: 600; color: #444444; margin-top: 2px; }
+    .btn-votar-mini { padding: 9px 14px; font-size: 12px; flex-shrink: 0; }
+    .nav-boleta-pasos { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
-    .sol-top-badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
-    .cod-pill { font-family: 'Blinker', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.04em; background: #0f172a; color: #ffffff; padding: 4px 10px; border-radius: 10px; }
-    .paq-pill { font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: rgba(5, 0, 255, 0.12); color: #0500ff; text-transform: uppercase; }
-    .timer-mini { font-family: 'Blinker', sans-serif; font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
-    .timer-mini.abierta { background: rgba(22, 163, 74, 0.15); color: #15803d; }
-    .timer-mini.urgente { background: rgba(231, 33, 37, 0.16); color: #e72125; }
-    .timer-mini.cerrada { background: rgba(15, 23, 42, 0.1); color: #475569; }
+    .foto-glass-marco { padding: 5px; border-radius: 18px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(219, 234, 254, 0.36)); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); border: 1.5px solid rgba(255, 255, 255, 0.9); box-shadow: 0 8px 18px rgba(5, 0, 255, 0.12), inset 1px 1px 2px rgba(255, 255, 255, 0.95); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .foto-glass-marco img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; display: block; }
+    .foto-glass-marco.xs img { width: 34px; height: 34px; border-radius: 9px; }
+    .foto-glass-marco.lg img { width: 72px; height: 72px; border-radius: 14px; }
+    .foto-glass-ini { width: 46px; height: 46px; border-radius: 12px; background: #0f172a; color: #ffffff; font-family: 'Blinker', sans-serif; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .foto-glass-marco.xs .foto-glass-ini { width: 34px; height: 34px; font-size: 13px; border-radius: 9px; }
+    .foto-glass-marco.lg .foto-glass-ini { width: 72px; height: 72px; font-size: 24px; border-radius: 14px; }
 
-    .sol-titulo { margin: 0; font-size: 15.5px; font-weight: 900; color: #0f172a; line-height: 1.28; }
-    .sol-texto { margin: 0; font-size: 13px; color: #1e293b; line-height: 1.52; white-space: pre-wrap; background: rgba(255, 255, 255, 0.65); padding: 12px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.06); }
+    .grid-candidatos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card-candidato { background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.72); border-radius: 20px; padding: 10px; text-align: center; cursor: pointer; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06), inset 1px 1px 2px rgba(255, 255, 255, 0.85); transition: transform 0.2s ease, border-color 0.2s ease, filter 0.2s ease; }
+    .card-candidato:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .card-candidato.solo-preview { cursor: default; }
+    .card-candidato.solo-preview:hover { transform: none; filter: none; }
+    .card-fideico-si { background: linear-gradient(120deg, rgba(22, 163, 74, 0.92), rgba(52, 211, 153, 0.88), rgba(16, 185, 129, 0.94)); background-size: 220% 220%; animation: flujoLiquido 6s ease infinite; border: 1.5px solid rgba(255, 255, 255, 0.65); box-shadow: 0 12px 24px rgba(22, 163, 74, 0.30), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55); color: #ffffff; }
+    .card-fideico-no { background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125); background-size: 220% 220%; animation: flujoLiquido 6s ease infinite; border: 1.5px solid rgba(255, 255, 255, 0.55); box-shadow: 0 12px 24px rgba(231, 33, 37, 0.32), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45); color: #ffffff; }
+    .fideico-icono-box { width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.32); color: #ffffff; }
+    .fideico-grande { font-size: 40px; font-weight: 900; line-height: 1; text-shadow: 0 4px 10px rgba(0, 0, 0, 0.16); }
+    .fideico-sub { font-size: 11px; font-weight: 800; letter-spacing: 0.03em; line-height: 1.25; text-transform: uppercase; }
+    .fideico-titulo-card { font-size: 11.5px; font-weight: 800; color: #ffffff; line-height: 1.2; text-transform: uppercase; padding: 2px 0; }
+    .aviso-preview { font-size: 11.5px; font-weight: 700; text-align: center; color: #0500ff; background: rgba(5, 0, 255, 0.08); border: 1px solid rgba(5, 0, 255, 0.2); padding: 8px 12px; border-radius: 12px; }
+    .contexto-boleta { font-size: 12.5px; color: #1e293b; background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.88); padding: 14px; border-radius: 18px; line-height: 1.5; }
 
-    .presenta-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: #475569; }
-    .presenta-row strong { color: #0f172a; font-weight: 800; }
+    .cartel-estado { display: inline-block; padding: 4px 11px; border-radius: 999px; font-family: 'Blinker', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+    .cartel-estado.electo { background: #16a34a; color: #ffffff; }
+    .cartel-estado.empate { background: #eab308; color: #1f1500; }
+    .cartel-estado.invalido { background: #e72125; color: #ffffff; }
+    .cartel-estado.curso { background: #0500ff; color: #ffffff; }
 
-    .botones-voto-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .botones-voto-grid button { padding: 11px 6px; font-size: 11.5px; line-height: 1.2; }
-
-    .mi-voto-banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; font-size: 12px; font-weight: 800; background: rgba(22, 163, 74, 0.14); color: #15803d; }
-    .mi-voto-banner.no { background: rgba(231, 33, 37, 0.14); color: #e72125; }
-    .mi-voto-banner.abst { background: rgba(71, 85, 105, 0.14); color: #334155; }
-
-    .res-bar-item { display: flex; flex-direction: column; gap: 4px; }
-    .res-bar-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; }
+    .res-bar-item { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+    .res-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; }
     .res-bar-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(15, 23, 42, 0.08); overflow: hidden; }
-    .res-bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
-    .res-bar-fill.si { background: linear-gradient(90deg, #16a34a, #34d399); }
-    .res-bar-fill.no { background: linear-gradient(90deg, #e72125, #ff474b); }
-    .res-bar-fill.abst { background: #94a3b8; }
+    .res-bar-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+    .res-bar-fill.ganador { background: linear-gradient(90deg, #16a34a, #34d399); }
+    .res-bar-fill.rojo { background: linear-gradient(90deg, #e72125, #ff474b); }
+    .res-bar-fill.gris { background: #94a3b8; }
 
-    .veredicto-pill { display: inline-block; padding: 3px 10px; border-radius: 8px; font-family: 'Blinker', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
-    .veredicto-pill.aprobada { background: #16a34a; color: #ffffff; }
-    .veredicto-pill.rechazada { background: #e72125; color: #ffffff; }
-    .veredicto-pill.empate { background: #eab308; color: #1f1500; }
-    .veredicto-pill.curso { background: #0500ff; color: #ffffff; }
-
-    .lista-nominal { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
-    .fila-nominal { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(15, 23, 42, 0.06); font-size: 11.5px; }
-    .fila-nominal-izq { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .badge-sentido { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; flex-shrink: 0; }
-    .badge-sentido.si { background: rgba(22, 163, 74, 0.16); color: #15803d; }
-    .badge-sentido.no { background: rgba(231, 33, 37, 0.15); color: #e72125; }
-    .badge-sentido.abst { background: rgba(100, 116, 139, 0.16); color: #475569; }
-
-    .bloque-info { background: rgba(255, 255, 255, 0.52); border: 1px solid rgba(255, 255, 255, 0.84); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 11px; }
-    .bloque-info h4 { margin: 0; font-size: 13px; font-weight: 900; color: #0500ff; text-transform: uppercase; letter-spacing: 0.03em; }
-
-    .filtros-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .filtro-pill { padding: 5px 11px; font-size: 11px; font-weight: 800; border-radius: 999px; border: 1px solid rgba(5, 0, 255, 0.22); background: rgba(255, 255, 255, 0.7); color: #1e293b; cursor: pointer; }
+    .filtros-row { display: flex; gap: 5px; flex-wrap: wrap; }
+    .filtro-pill { padding: 5px 10px; font-size: 11px; font-weight: 800; border-radius: 999px; border: 1px solid rgba(5, 0, 255, 0.2); background: rgba(255, 255, 255, 0.65); color: #1e293b; cursor: pointer; }
     .filtro-pill.activo { background: #0500ff; color: #ffffff; border-color: #0500ff; }
 
-    .paquete-item-box { background: rgba(255, 255, 255, 0.72); border: 1px dashed rgba(5, 0, 255, 0.35); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .grid-consejo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .card-miembro { background: rgba(255, 255, 255, 0.68); border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 18px; padding: 12px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
-    .card-miembro strong { font-size: 12px; font-weight: 900; color: #0f172a; line-height: 1.2; }
-    .card-miembro span { font-size: 10.5px; font-weight: 700; color: #0500ff; }
-
-    label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: #111111; }
-    input[type="text"], input[type="password"], input[type="tel"], input[type="file"], input[type="datetime-local"], select, textarea {
-      width: 100%; padding: 11px 14px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.78);
-      background: rgba(255, 255, 255, 0.68); color: #000000; font-family: 'Inter', sans-serif; font-size: 13.5px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9);
-    }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #111111; }
+    input[type="text"], input[type="password"], input[type="tel"], input[type="file"], input[type="datetime-local"], select, textarea { width: 100%; padding: 12px 15px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.56); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #000000; font-family: 'Inter', sans-serif; font-size: 14px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.9); transition: all 0.2s ease; }
     textarea { resize: vertical; min-height: 82px; }
-    input:focus, select:focus, textarea:focus { outline: none; background: #ffffff; border-color: rgba(5, 0, 255, 0.55); box-shadow: 0 0 0 4px rgba(5, 0, 255, 0.12); }
-
+    input:focus, select:focus, textarea:focus { outline: none; background: rgba(255, 255, 255, 0.85); border-color: rgba(5, 0, 255, 0.55); box-shadow: 0 0 0 4px rgba(5, 0, 255, 0.12); }
     .pin-wrapper { position: relative; display: flex; align-items: center; }
-    .pin-wrapper input { padding-right: 44px; }
-    .btn-ojo { position: absolute; right: 8px; width: 34px; height: 34px; padding: 0; border-radius: 999px; border: none; background: transparent; color: #333333; display: flex; align-items: center; justify-content: center; }
+    .pin-wrapper input { padding-right: 46px; }
+    .btn-ojo { position: absolute; right: 8px; width: 34px; height: 34px; padding: 0; border-radius: 999px; border: none; background: transparent; color: #333333; display: flex; align-items: center; justify-content: center; box-shadow: none; backdrop-filter: none; }
 
     @keyframes flujoLiquido { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-    @keyframes reboteSlime { 0% { transform: scale(0.88, 0.85) translateY(2px); } 40% { transform: scale(1.05, 1.04) translateY(-1px); } 100% { transform: scale(1, 1) translateY(0); } }
-    button { position: relative; overflow: hidden; padding: 12px 16px; border-radius: 999px; font-family: 'Inter', sans-serif; font-size: 13.5px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.25s ease, filter 0.2s ease; }
-    button.slime-bounce { animation: reboteSlime 0.45s cubic-bezier(0.25, 1, 0.5, 1); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    @keyframes destelloCristal { 0% { left: -120%; } 35%, 100% { left: 140%; } }
+    @keyframes reboteSlime { 0% { transform: scale(0.85, 0.82) translateY(3px); } 35% { transform: scale(1.06, 1.05) translateY(-1px); } 62% { transform: scale(0.96, 0.97) translateY(1px); } 82% { transform: scale(1.02, 1.01) translateY(0); } 100% { transform: scale(1, 1) translateY(0); } }
 
-    .btn-azul { background: linear-gradient(120deg, rgba(5, 0, 255, 0.9), rgba(0, 140, 255, 0.86), rgba(45, 30, 255, 0.92)); background-size: 240% 240%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.48); color: #ffffff; box-shadow: 0 8px 20px rgba(5, 0, 255, 0.25); }
-    .btn-verde { background: linear-gradient(120deg, rgba(22, 163, 74, 0.92), rgba(52, 211, 153, 0.88), rgba(16, 185, 129, 0.94)); background-size: 240% 240%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.55); color: #ffffff; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25); }
-    .btn-critico { background: linear-gradient(120deg, #e72125, #ff474b, #c8191d); background-size: 240% 240%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.45); color: #ffffff; box-shadow: 0 8px 18px rgba(231, 33, 37, 0.28); }
-    .btn-cristal { background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(15, 23, 42, 0.12); color: #111111; }
-    .btn-oscuro { background: linear-gradient(135deg, rgba(20, 20, 20, 0.88), rgba(0, 0, 0, 0.78)); border: 1px solid rgba(255, 255, 255, 0.24); color: #ffffff; }
-    .btn-mini { padding: 7px 12px; font-size: 11.5px; }
+    button { position: relative; overflow: hidden; padding: 13px 18px; border-radius: 999px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease; }
+    button:hover { transform: scale(1.02) translateY(-1px); filter: brightness(1.04); }
+    button.slime-bounce { animation: reboteSlime 0.52s cubic-bezier(0.25, 1, 0.5, 1); }
+    button:active { animation: none; transform: scale(0.85, 0.82) translateY(3px); transition: transform 0.08s ease-out; filter: brightness(0.94); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; animation: none; }
 
-    .modal-overlay { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(10, 14, 28, 0.62); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-    .modal-card { width: 100%; max-width: 370px; padding: 24px; border-radius: 26px; text-align: center; background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(242, 246, 255, 0.9)); border: 1px solid #ffffff; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .btn-azul { background: linear-gradient(120deg, rgba(5, 0, 255, 0.88), rgba(0, 140, 255, 0.82), rgba(45, 30, 255, 0.9), rgba(5, 0, 255, 0.88)); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.48); color: #ffffff; box-shadow: 0 10px 24px rgba(5, 0, 255, 0.28), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55); }
+    .btn-verde { background: linear-gradient(120deg, rgba(22, 163, 74, 0.9), rgba(52, 211, 153, 0.85), rgba(16, 185, 129, 0.92)); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.55); color: #ffffff; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28), inset 1px 1px 2px rgba(255, 255, 255, 0.55); }
+    .btn-critico { background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.45); color: #ffffff; box-shadow: 0 10px 22px rgba(231, 33, 37, 0.32), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45); }
+    .btn-amarillo { background: linear-gradient(120deg, #eab308, #facc15, #ca8a04); background-size: 220% 220%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.55); color: #1f1500; box-shadow: 0 8px 18px rgba(234, 179, 8, 0.28); }
+    .btn-cristal { background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.85); color: #111111; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05), inset 1px 1px 2px rgba(255, 255, 255, 0.9); }
+    .btn-oscuro { background: linear-gradient(135deg, rgba(20, 20, 20, 0.86), rgba(0, 0, 0, 0.76)); border: 1px solid rgba(255, 255, 255, 0.28); color: #ffffff; }
+    .btn-mini { padding: 8px 12px; font-size: 12px; }
+    .btn-azul::after, .btn-verde::after, .btn-critico::after { content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent); transform: skewX(-25deg); animation: destelloCristal 4.5s ease-in-out infinite; pointer-events: none; }
+
+    .bloque-info { background: rgba(255, 255, 255, 0.46); border: 1px solid rgba(255, 255, 255, 0.78); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.9); }
+    .bloque-info h4 { margin: 0; font-size: 13px; font-weight: 800; color: #0500ff; text-transform: uppercase; }
+    .lista-padron { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .fila-padron { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.8); gap: 8px; }
+    .badge-voto { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; flex-shrink: 0; }
+    .badge-voto.si { background: rgba(22, 163, 74, 0.16); color: #15803d; }
+    .badge-voto.no { background: rgba(231, 33, 37, 0.15); color: #e72125; }
+    .badge-voto.abst { background: rgba(0, 0, 0, 0.08); color: #555555; }
+
+    .card-resultado-puesto { background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.88); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .res-votos-pill { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(5, 0, 255, 0.12); color: #0500ff; flex-shrink: 0; }
+    .paquete-item-box { background: rgba(255, 255, 255, 0.58); border: 1px dashed rgba(5, 0, 255, 0.35); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+    .modal-overlay { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(10, 14, 28, 0.60); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); overflow-y: auto; }
+    .modal-card { width: 100%; max-width: 360px; padding: 24px; border-radius: 26px; text-align: center; background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(242, 246, 255, 0.88)); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22); display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .modal-card button { width: 100%; }
     .modal-card h3 { margin: 0; font-size: 18px; font-weight: 900; }
-    .modal-card p { margin: 0; font-size: 13px; color: #334155; line-height: 1.45; }
+    .modal-card p { margin: 0; font-size: 13px; color: #333333; line-height: 1.45; }
 
-    .pie-institucional { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 24px; text-align: center; }
-    .logo-cefix { width: 165px; max-width: 100%; height: auto; object-fit: contain; }
-    .leyenda-cargo { margin: 0; font-size: 11.5px; font-style: italic; color: #333333; line-height: 1.4; }
+    .pie-institucional { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 24px; text-align: center; }
+    .logo-cefix { width: 175px; max-width: 100%; height: auto; object-fit: contain; border-radius: 10px; }
+    .leyenda-cargo { margin: 0; font-size: 11.5px; font-weight: 500; font-style: italic; color: #333333; line-height: 1.4; }
+    .leyenda-cargo strong { font-style: normal; font-weight: 800; color: #000000; }
 
-    .overlay-maquinando { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(6, 10, 24, 0.74); backdrop-filter: blur(20px); }
-    .tarjeta-animacion { width: 100%; max-width: 340px; padding: 26px 22px; border-radius: 30px; text-align: center; background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(235, 243, 255, 0.88)); display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .escena-voto { position: relative; width: 200px; height: 155px; display: flex; align-items: center; justify-content: center; }
-    .titulo-anim { margin: 0; font-size: 18px; font-weight: 900; color: #0500ff; text-transform: uppercase; }
+    .overlay-maquinando { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(6, 10, 24, 0.74); backdrop-filter: blur(20px) saturate(165%); -webkit-backdrop-filter: blur(20px) saturate(165%); }
+    .tarjeta-animacion { width: 100%; max-width: 340px; padding: 28px 22px; border-radius: 30px; text-align: center; background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(235, 243, 255, 0.85)); border: 1.5px solid rgba(255, 255, 255, 0.92); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.34), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.95); display: flex; flex-direction: column; align-items: center; gap: 12px; overflow: hidden; }
+    .escena-voto { position: relative; width: 220px; height: 180px; display: flex; align-items: center; justify-content: center; }
+    .titulo-anim { margin: 0; font-size: 18.5px; font-weight: 900; color: #0500ff; text-transform: uppercase; letter-spacing: 0.02em; }
     .titulo-anim.verde { color: #15803d; }
     .subtitulo-anim { margin: 0; font-size: 12.5px; font-weight: 600; color: #334155; }
 
-    @keyframes boletaEntrando { 0% { transform: translateY(-20px); opacity: 0; } 25% { opacity: 1; } 75% { transform: translateY(44px); opacity: 1; } 100% { transform: translateY(50px); opacity: 0; } }
-    @keyframes ignicionCohete { 0% { transform: translateY(20px); opacity: 0; } 20% { transform: translateY(4px); opacity: 1; } 90% { transform: translateY(-220px); opacity: 1; } 100% { transform: translateY(-240px); opacity: 0; } }
-    @keyframes aparecerSello { 0%, 45% { opacity: 0; transform: scale(0.45); } 75% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
-    .boleta-bajando { animation: boletaEntrando 1.2s ease-in-out infinite; }
-    .cohete-vuelo { transform-origin: 110px 95px; animation: ignicionCohete 1.05s ease-in forwards; }
-    .sello-grupo { transform-origin: 110px 90px; animation: aparecerSello 1.1s ease-out forwards; }
+    @keyframes boletaEntrando { 0% { transform: translateY(-22px); opacity: 0; } 20% { transform: translateY(-10px); opacity: 1; } 72% { transform: translateY(48px); opacity: 1; } 85% { transform: translateY(54px); opacity: 0; } 100% { transform: translateY(-22px); opacity: 0; } }
+    @keyframes pulsoLinea { 0%, 30%, 100% { opacity: 0.25; } 65% { opacity: 0.9; } }
+    .boleta-bajando { animation: boletaEntrando 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .ranura-pulso { animation: pulsoLinea 1.3s ease-in-out infinite; }
+    @keyframes ignicionCohete { 0% { transform: translateY(24px) scale(0.85); opacity: 0; } 14% { transform: translateY(6px) scale(1); opacity: 1; } 20% { transform: translate(-1.5px, 6px); } 26% { transform: translate(1.5px, 5px); } 32% { transform: translate(-1.5px, 4px); } 38% { transform: translate(1px, 2px); opacity: 1; } 88% { transform: translateY(-240px) scale(0.95); opacity: 1; } 100% { transform: translateY(-260px) scale(0.9); opacity: 0; } }
+    @keyframes llamaPlasma { 0%, 100% { transform: scaleY(0.88) scaleX(0.92); opacity: 0.9; } 50% { transform: scaleY(1.22) scaleX(1.12); opacity: 1; } }
+    @keyframes estelaLuz { 0%, 34% { opacity: 0; transform: scaleY(0.1); } 58% { opacity: 0.85; transform: scaleY(1); } 100% { opacity: 0; transform: scaleY(1.15); } }
+    @keyframes chispasDespegue { 0%, 18% { opacity: 0; transform: translateY(0) scale(0.5); } 35% { opacity: 1; } 85% { opacity: 0; transform: translateY(48px) scale(0.15); } 100% { opacity: 0; } }
+    @keyframes aparecerSello { 0%, 48% { opacity: 0; transform: scale(0.45); } 72% { opacity: 1; transform: scale(1.08); } 85% { opacity: 1; transform: scale(0.97); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes trazoCheck { 0%, 56% { stroke-dashoffset: 80; } 100% { stroke-dashoffset: 0; } }
+    @keyframes ondaSello { 0%, 52% { opacity: 0; transform: scale(0.55); } 70% { opacity: 0.7; } 100% { opacity: 0; transform: scale(1.65); } }
+    .cohete-vuelo { transform-origin: 110px 95px; animation: ignicionCohete 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards; }
+    .flama-plasma { transform-origin: 110px 124px; animation: llamaPlasma 0.14s ease-in-out infinite; }
+    .estela-vuelo { transform-origin: 110px 150px; animation: estelaLuz 1.05s ease-out forwards; }
+    .chispa-item { animation: chispasDespegue 0.95s ease-out forwards; }
+    .sello-grupo { transform-origin: 110px 90px; animation: aparecerSello 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .check-path { stroke-dasharray: 80; stroke-dashoffset: 80; animation: trazoCheck 1.15s ease-out forwards; }
+    .onda-check { transform-origin: 110px 90px; animation: ondaSello 1.25s ease-out forwards; }
   </style>
 </head>
 <body>
   <div id="toastContainer"></div>
+  <span class="precarga-fuente" aria-hidden="true">SISEI CODI CEFIX</span>
 
   <header class="encabezado-logos">
-    <img src="logo-sisei.png" alt="SISEI" class="logo-sisei" onerror="const r=['logo-sisei.jpg','LOGO-SISEI.png']; const i=Number(this.dataset.i||0); if(i<r.length){this.dataset.i=i+1; this.src=r[i];}else{this.style.display='none';}">
-    <span class="badge-periodo">SISEI · Resoluciones del Consejo Directivo</span>
+    <img src="logo-sisei.png" alt="SISEI" class="logo-sisei" onerror="const r=['logo-sisei.jpg','LOGO-SISEI.png','LOGO-SISEI.JPG']; const i=Number(this.dataset.i||0); if(i<r.length){this.dataset.i=i+1; this.src=r[i];}else{this.style.display='none';}">
+    <span class="badge-periodo">Consejo Directivo · Resoluciones CODI</span>
   </header>
 
   <main class="contenido-central">
     <!-- LOGIN -->
     <section class="panel" id="panelLogin">
-      <div class="bloque-info" style="text-align:center;">
-        <h4>Acceso Restringido · Consejo Directivo</h4>
-        <p id="resumenLoginPublico" style="margin:0; font-size:12.5px; color:#334155;">Conectando con el servidor de resoluciones...</p>
+      <div class="caja-timer">
+        <div class="timer-etiqueta">Próximo Cierre de Resolución</div>
+        <div class="split-flap-row">
+          <span class="flap-prefix">T-</span>
+          <div class="flap-unit"><div class="flap-card" id="loginHH">--</div><small>HRS</small></div>
+          <span class="flap-sep">:</span>
+          <div class="flap-unit"><div class="flap-card" id="loginMM">--</div><small>MIN</small></div>
+          <span class="flap-sep">:</span>
+          <div class="flap-unit"><div class="flap-card azul" id="loginSS">--</div><small>SEG</small></div>
+        </div>
+        <div class="timer-fecha" id="fechaCierreLogin">Sincronizando telemetría...</div>
+        <div class="timer-estado abierta" id="estadoTimerLogin">● Conectando...</div>
       </div>
 
       <div>
-        <label for="loginMatricula">ID Interno (Ej. CX2)</label>
-        <input type="text" id="loginMatricula" placeholder="EJ. CX2" autocomplete="username" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()" onkeydown="if(event.key==='Enter') document.getElementById('loginPin').focus()">
+        <label for="loginMatricula">ID Interno (Ej. CX02)</label>
+        <input type="text" id="loginMatricula" placeholder="EJ. CX02" autocomplete="username" style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()" onkeydown="if(event.key==='Enter') document.getElementById('loginPin').focus()">
       </div>
 
       <div>
-        <label for="loginPin">PIN personal</label>
+        <label for="loginPin">PIN personal (4 dígitos)</label>
         <div class="pin-wrapper">
           <input type="password" id="loginPin" placeholder="••••" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="if(event.key==='Enter') iniciarSesion()">
           <button type="button" class="btn-ojo" onclick="togglePin()" aria-label="Mostrar u ocultar PIN">
-            <svg id="iconoOjo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <svg id="iconoOjo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
           </button>
         </div>
       </div>
@@ -249,45 +292,66 @@
       </div>
 
       <nav class="nav-tabs" id="navTabs">
-        <button type="button" class="tab-btn activo" id="tabVotar" onclick="cambiarVista('votar')">Solicitudes</button>
+        <button type="button" class="tab-btn activo" id="tabVotar" onclick="cambiarVista('votar')">Votar</button>
         <button type="button" class="tab-btn" id="tabPublico" onclick="cambiarVista('publico')">Público</button>
         <button type="button" class="tab-btn" id="tabConsejo" onclick="cambiarVista('consejo')">Consejo</button>
         <button type="button" class="tab-btn oculto" id="tabAdmin" onclick="cambiarVista('admin')">Admin</button>
       </nav>
 
-      <!-- VISTA VOTAR -->
-      <div id="vistaVotar" style="display:flex; flex-direction:column; gap:12px;">
-        <div class="filtros-row">
-          <button type="button" class="filtro-pill activo" id="fltVotarPend" onclick="setFiltroVotar('PENDIENTES', this)">Por votar</button>
-          <button type="button" class="filtro-pill" id="fltVotarTodas" onclick="setFiltroVotar('TODAS', this)">Todas</button>
+      <!-- VISTA VOTAR (LISTA DE FILAS + BOLETA INDIVIDUAL) -->
+      <div id="vistaVotar">
+        <div id="contenedorListaSolicitudes" class="lista-elecciones"></div>
+
+        <div id="contenedorBoleta" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="nav-boleta-pasos">
+            <button type="button" class="btn-cristal btn-mini" onclick="volverALista()">← Lista</button>
+            <strong id="tituloBoleta" style="font-size:13px; text-align:center; flex:1;"></strong>
+            <button type="button" class="btn-azul btn-mini" onclick="irASiguienteSolicitud()">Siguiente →</button>
+          </div>
+
+          <div class="caja-timer" style="padding:12px 10px;">
+            <div class="timer-etiqueta" id="boletaTimerEtiqueta">Tiempo límite de resolución</div>
+            <div class="split-flap-row">
+              <span class="flap-prefix">T-</span>
+              <div class="flap-unit"><div class="flap-card" id="bolHH">--</div><small>HRS</small></div>
+              <span class="flap-sep">:</span>
+              <div class="flap-unit"><div class="flap-card" id="bolMM">--</div><small>MIN</small></div>
+              <span class="flap-sep">:</span>
+              <div class="flap-unit"><div class="flap-card azul" id="bolSS">--</div><small>SEG</small></div>
+            </div>
+            <div class="timer-estado abierta" id="estadoTimerBoleta">● Votación abierta</div>
+          </div>
+
+          <div id="avisoPreviewAdmin" class="aviso-preview oculto">Modo Vista Previa (Administración) — Así ven los consejeros esta resolución.</div>
+          <div id="contextoBoleta" class="contexto-boleta"></div>
+
+          <div id="gridOpcionesVoto" class="grid-candidatos"></div>
+          <button type="button" class="btn-cristal" id="btnAbstenerse" onclick="abrirModalVoto('ABSTENCIÓN')">Abstenerme en esta resolución</button>
         </div>
-        <div id="listaSolicitudesVotar" style="display:flex; flex-direction:column; gap:12px;"></div>
       </div>
 
       <!-- VISTA PUBLICO -->
-      <div id="vistaPublico" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
-        <input type="text" id="buscadorPublico" placeholder="Buscar por código, paquete, título o miembro..." oninput="renderPublico()">
+      <div id="vistaPublico" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
+        <input type="text" id="buscadorPublico" placeholder="Buscar por código, paquete, título o consejero..." oninput="renderPublico()">
         <div class="filtros-row" id="filtrosPublico">
           <button type="button" class="filtro-pill activo" onclick="setFiltroPublico('TODAS', this)">Todas</button>
           <button type="button" class="filtro-pill" onclick="setFiltroPublico('ABIERTAS', this)">En curso</button>
           <button type="button" class="filtro-pill" onclick="setFiltroPublico('CERRADAS', this)">Cerradas</button>
           <button type="button" class="filtro-pill" onclick="setFiltroPublico('PAQUETE', this)">Paquetes</button>
         </div>
-        <div id="listaResultadosPublicos" style="display:flex; flex-direction:column; gap:14px;"></div>
+        <div id="listaResultadosPublicos" style="display:flex; flex-direction:column; gap:12px;"></div>
       </div>
 
       <!-- VISTA CONSEJO -->
-      <div id="vistaConsejo" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
+      <div id="vistaConsejo" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
           <h4>Padrón del Consejo Directivo</h4>
-          <p style="margin:0; font-size:12px; color:#475569;">Integrantes con derecho a voto en las resoluciones de SISEI · CODI.</p>
-          <div id="gridConsejoDirectivo" class="grid-consejo"></div>
+          <div id="gridConsejoDirectivo" class="grid-candidatos"></div>
         </div>
       </div>
 
       <!-- VISTA ADMIN -->
       <div id="vistaAdmin" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
-        <!-- CREAR SOLICITUD O PAQUETE -->
         <div class="bloque-info">
           <h4>1. Publicar Solicitud o Paquete de Reforma</h4>
           <div>
@@ -297,12 +361,10 @@
               <option value="PAQUETE">En Paquete — SOLI_DDMM_XXXX_CLAVE_CODI</option>
             </select>
           </div>
-
           <div id="wrapClavePaquete" class="oculto">
             <label for="solClavePaquete">Clave de paquete (4 caracteres, ej. RF01)</label>
             <input type="text" id="solClavePaquete" maxlength="4" placeholder="EJ. RF01" style="text-transform: uppercase;" oninput="this.value = this.value.replace(/[^a-zA-Z0-9]/g,'').toUpperCase()">
           </div>
-
           <div>
             <label for="solCierre">Tiempo límite de votación</label>
             <input type="datetime-local" id="solCierre">
@@ -313,22 +375,18 @@
               <button type="button" class="filtro-pill" onclick="setCierreRapido(48)">+48 h</button>
             </div>
           </div>
-
           <div id="contenedorItemsSolicitud" style="display:flex; flex-direction:column; gap:10px;"></div>
-
-          <button type="button" id="btnAgregarItemPaquete" class="btn-cristal btn-mini oculto" onclick="agregarFilaSolicitud()">+ Agregar otra solicitud a este paquete</button>
+          <button type="button" id="btnAgregarItemPaquete" class="btn-cristal btn-mini oculto" onclick="agregarFilaSolicitud()">+ Agregar otra solicitud al paquete</button>
           <button type="button" class="btn-azul" onclick="publicarSolicitudesAdmin()">Publicar y crear hoja(s) en Drive</button>
         </div>
 
-        <!-- CONTROL DE SOLICITUDES -->
         <div class="bloque-info">
-          <h4>2. Control de Tiempo y Cierre de Resoluciones</h4>
+          <h4>2. Control de Resoluciones y 2da Vuelta</h4>
           <div id="adminListaSolicitudes" style="display:flex; flex-direction:column; gap:8px;"></div>
         </div>
 
-        <!-- PADRON Y FOTOS DEL CONSEJO -->
         <div class="bloque-info">
-          <h4>3. Miembros del Consejo Directivo (Padrón y Foto 1:1)</h4>
+          <h4>3. Miembros del Consejo Directivo (Foto 1:1)</h4>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <div><label for="mId">ID Interno</label><input type="text" id="mId" placeholder="EJ. CX2" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()"></div>
             <div><label for="mPin">PIN</label><input type="text" id="mPin" placeholder="Ej. 1533" maxlength="6"></div>
@@ -347,8 +405,7 @@
           <div><label for="mTel">Teléfono (opcional)</label><input type="tel" id="mTel" placeholder="656 000 0000"></div>
           <div><label for="mFoto">Foto de perfil 1:1 (JPG o PNG)</label><input type="file" id="mFoto" accept="image/png, image/jpeg"></div>
           <button type="button" class="btn-azul" onclick="guardarMiembroAdmin()">Guardar / Actualizar perfil</button>
-
-          <div id="adminListaMiembros" style="display:flex; flex-direction:column; gap:6px; margin-top:6px;"></div>
+          <div id="adminListaMiembros" class="lista-padron" style="margin-top:6px;"></div>
         </div>
       </div>
     </section>
@@ -356,47 +413,67 @@
 
   <footer class="pie-institucional">
     <img src="cefix-logo.png" alt="CEFIX" class="logo-cefix" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='cefix-logo.jpg'}else{this.style.display='none'}">
-    <p class="leyenda-cargo">Sistema Electoral Electrónico Interno · <strong>Consejo Directivo CEFIX (CODI)</strong></p>
+    <p class="leyenda-cargo">Sistema Electoral Electrónico Interno · <strong>Consejo Directivo CEFIX (CODI)</strong>.</p>
   </footer>
 
-  <!-- MODAL CONFIRMAR VOTO -->
+  <!-- MODAL CONFIRMAR -->
   <div id="modalConfirmar" class="modal-overlay oculto">
     <div class="modal-card">
-      <h3>Confirmar resolución</h3>
-      <span id="modalCodigoPill" class="cod-pill"></span>
+      <h3>Confirmar voto</h3>
+      <span id="modalCodigoPill" class="cartel-estado curso"></span>
       <p id="textoModalConfirmar"></p>
-      <p style="font-size:11.5px; font-weight:700; color:#475569;">Tu voto será público, definitivo y sellado con folio criptográfico SHA-256.</p>
+      <p style="font-size:11.5px; font-weight:700; color:#555555;">Esta acción es definitiva, pública y se sellará con folio criptográfico SHA-256.</p>
       <button type="button" class="btn-verde" onclick="confirmarVotoDefinitivo()">Sí, emitir voto definitivo</button>
-      <button type="button" class="btn-cristal" onclick="cerrarModal()">Cancelar</button>
+      <button type="button" class="btn-cristal" onclick="cerrarModal()">No, regresar</button>
     </div>
   </div>
 
-  <!-- OVERLAY ANIMACION -->
+  <!-- ANIMACION URNA + COHETE ORIGINAL -->
   <div id="overlayAnimacion" class="overlay-maquinando oculto">
     <div class="tarjeta-animacion">
       <div class="escena-voto" id="escenaUrna">
-        <svg viewBox="0 0 220 180" width="200" height="155" fill="none">
+        <svg viewBox="0 0 220 180" width="220" height="180" fill="none">
           <defs><clipPath id="clipBoletaUrna"><rect x="45" y="0" width="130" height="86" /></clipPath></defs>
-          <rect x="46" y="84" width="128" height="72" rx="18" fill="rgba(255,255,255,0.75)" stroke="rgba(5,0,255,0.28)" stroke-width="2" />
-          <line x1="74" y1="86" x2="146" y2="86" stroke="#0500ff" stroke-width="3.5" stroke-linecap="round" />
-          <g clip-path="url(#clipBoletaUrna)"><g class="boleta-bajando"><rect x="84" y="34" width="52" height="54" rx="8" fill="#ffffff" stroke="rgba(5,0,255,0.4)" stroke-width="1.8" /><line x1="95" y1="52" x2="125" y2="52" stroke="#0500ff" stroke-width="2" stroke-linecap="round" /></g></g>
+          <rect x="46" y="84" width="128" height="72" rx="18" fill="rgba(255,255,255,0.65)" stroke="rgba(5,0,255,0.22)" stroke-width="1.8" />
+          <line x1="74" y1="86" x2="146" y2="86" stroke="#0500ff" stroke-width="3.5" stroke-linecap="round" class="ranura-pulso" />
+          <g clip-path="url(#clipBoletaUrna)"><g class="boleta-bajando"><rect x="84" y="34" width="52" height="54" rx="8" fill="#ffffff" stroke="rgba(5,0,255,0.35)" stroke-width="1.6" /><line x1="95" y1="50" x2="125" y2="50" stroke="#0500ff" stroke-width="2" stroke-linecap="round" opacity="0.7" /><line x1="95" y1="59" x2="118" y2="59" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" opacity="0.6" /></g></g>
         </svg>
       </div>
       <div class="escena-voto oculto" id="escenaExito">
-        <svg viewBox="0 0 220 180" width="200" height="155" fill="none">
+        <svg viewBox="0 0 220 180" width="220" height="180" fill="none">
+          <defs>
+            <linearGradient id="coheteCuerpo" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#e2e8f0" /><stop offset="45%" stop-color="#ffffff" /><stop offset="100%" stop-color="#cbd5e1" /></linearGradient>
+            <linearGradient id="coheteAzul" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0099ff" /><stop offset="100%" stop-color="#0500ff" /></linearGradient>
+            <linearGradient id="plasmaGrad" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#ffffff" /><stop offset="35%" stop-color="#38bdf8" /><stop offset="75%" stop-color="#0500ff" /><stop offset="100%" stop-color="rgba(5,0,255,0)" /></linearGradient>
+            <linearGradient id="estelaGrad" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="rgba(0, 210, 255, 0.75)" /><stop offset="100%" stop-color="rgba(5, 0, 255, 0)" /></linearGradient>
+            <linearGradient id="selloVerdeGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#22c55e" /><stop offset="100%" stop-color="#15803d" /></linearGradient>
+          </defs>
+          <rect class="estela-vuelo" x="103" y="24" width="14" height="136" rx="7" fill="url(#estelaGrad)" filter="blur(4px)" />
+          <circle class="chispa-item" cx="98" cy="128" r="2.6" fill="#38bdf8" style="animation-delay:0.05s" />
+          <circle class="chispa-item" cx="122" cy="130" r="2.4" fill="#0500ff" style="animation-delay:0.12s" />
+          <circle class="chispa-item" cx="106" cy="136" r="2.2" fill="#ffffff" style="animation-delay:0.18s" />
+          <circle class="chispa-item" cx="116" cy="134" r="2.8" fill="#60a5fa" style="animation-delay:0.08s" />
           <g class="cohete-vuelo">
-            <path d="M100 124 Q110 160, 120 124 Z" fill="#38bdf8" />
-            <path d="M110 42 C122 58, 124 88, 122 120 L98 120 C96 88, 98 58, 110 42 Z" fill="#ffffff" stroke="#0500ff" stroke-width="1.8" />
-            <path d="M110 42 C116 50, 120 59, 121.5 67 L98.5 67 C100 59, 104 50, 110 42 Z" fill="#0500ff" />
+            <path class="flama-plasma" d="M100 124 Q110 164, 120 124 Z" fill="url(#plasmaGrad)" />
+            <path class="flama-plasma" d="M105 124 Q110 148, 115 124 Z" fill="#ffffff" />
+            <path d="M97 104 L82 123 L97 120 Z" fill="url(#coheteAzul)" />
+            <path d="M123 104 L138 123 L123 120 Z" fill="url(#coheteAzul)" />
+            <path d="M110 42 C122 58, 124 88, 122 120 L98 120 C96 88, 98 58, 110 42 Z" fill="url(#coheteCuerpo)" stroke="rgba(5,0,255,0.22)" stroke-width="1.5" />
+            <path d="M110 42 C116 50, 120 59, 121.5 67 L98.5 67 C100 59, 104 50, 110 42 Z" fill="url(#coheteAzul)" />
+            <circle cx="110" cy="86" r="7.5" fill="#0500ff" stroke="#ffffff" stroke-width="2.2" />
+            <circle cx="108" cy="84" r="2.2" fill="#7dd3fc" />
+            <rect x="103" y="120" width="14" height="5" rx="2" fill="#1e293b" />
           </g>
+          <circle class="onda-check" cx="110" cy="90" r="36" stroke="#22c55e" stroke-width="4" fill="none" />
           <g class="sello-grupo">
-            <circle cx="110" cy="90" r="34" fill="#16a34a" />
-            <path d="M94 91 L105 102 L127 78" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="110" cy="90" r="36" fill="url(#selloVerdeGrad)" filter="drop-shadow(0 10px 20px rgba(22,163,74,0.38))" />
+            <circle cx="110" cy="90" r="32" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+            <path class="check-path" d="M93 91 L105 103 L128 77" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
           </g>
         </svg>
       </div>
-      <h3 class="titulo-anim" id="tituloAnim">PROCESANDO</h3>
-      <p class="subtitulo-anim" id="subtituloAnim">Conectando con SISEI · CODI...</p>
+      <h3 class="titulo-anim" id="tituloAnim">DEPOSITANDO VOTO</h3>
+      <p class="subtitulo-anim" id="subtituloAnim">Registrando en la urna electrónica...</p>
     </div>
   </div>
 
@@ -405,8 +482,7 @@
 
     let usuarioActivo = null, pinActivo = "";
     let estado = { padron: [], solicitudes: [], misVotos: {} };
-    let filtroVotar = "PENDIENTES", filtroPublico = "TODAS";
-    let votoPendiente = null;
+    let solicitudActiva = null, votoPendiente = null, filtroPublico = "TODAS";
 
     function toast(mensaje, tipo = "") {
       const cont = document.getElementById('toastContainer');
@@ -414,7 +490,7 @@
       div.className = `toast ${tipo}`;
       div.textContent = mensaje;
       cont.appendChild(div);
-      setTimeout(() => div.remove(), 3400);
+      setTimeout(() => div.remove(), 3200);
     }
 
     function escapeHtml(str) {
@@ -426,17 +502,22 @@
       return `<div class="foto-glass-marco ${sizeClass}">${foto ? `<img src="${foto}" alt="${escapeHtml(nombre)}" loading="lazy">` : `<div class="foto-glass-ini">${ini}</div>`}</div>`;
     }
 
-    function formatearSegundos(seg) {
-      const s = Math.max(0, Math.floor(seg));
-      const h = String(Math.floor(s / 3600)).padStart(2, '0');
-      const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-      const sc = String(s % 60).padStart(2, '0');
-      return `T- ${h}:${m}:${sc}`;
+    function animarPop(el) { el.classList.remove('pop-num'); void el.offsetWidth; el.classList.add('pop-num'); }
+
+    function setFlap(id, val, alerta) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.textContent !== val) { el.textContent = val; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+      if (id.endsWith('SS')) { el.classList.toggle('alerta', alerta); el.classList.toggle('azul', !alerta); }
     }
 
     function togglePin() {
       const inp = document.getElementById('loginPin');
-      inp.type = inp.type === 'password' ? 'text' : 'password';
+      const esPass = inp.type === 'password';
+      inp.type = esPass ? 'text' : 'password';
+      document.getElementById('iconoOjo').innerHTML = esPass
+        ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+        : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
     }
 
     function mostrarAnimacion(titulo, subtitulo) {
@@ -457,11 +538,44 @@
         const t = document.getElementById('tituloAnim');
         t.textContent = titulo; t.classList.add('verde');
         document.getElementById('subtituloAnim').textContent = subtitulo;
-        setTimeout(() => { document.getElementById('overlayAnimacion').classList.add('oculto'); resolve(); }, 1500);
+        setTimeout(() => { document.getElementById('overlayAnimacion').classList.add('oculto'); resolve(); }, 1600);
       });
     }
 
     function ocultarAnimacion() { document.getElementById('overlayAnimacion').classList.add('oculto'); }
+
+    // REGLA OFICIAL DE 2/3 Y SEGUNDA VUELTA
+    function evaluarResolucion(s) {
+      const total = s.conteo.total;
+      const umbral = total > 0 ? Math.ceil((2 * total) / 3) : 0;
+
+      if (s.abierta) {
+        return { texto: s.vuelta === 2 ? "EN CURSO · 2DA VUELTA" : "EN CURSO", clase: "curso", pasa2V: false, umbral };
+      }
+      if (total === 0) {
+        return s.vuelta === 2
+          ? { texto: "RECHAZADA (SIN VOTOS EN 2V)", clase: "invalido", pasa2V: false, umbral: 0 }
+          : { texto: "PASA A 2DA VUELTA", clase: "empate", pasa2V: true, umbral: 0 };
+      }
+
+      if (s.conteo.si >= umbral) {
+        return { texto: s.vuelta === 2 ? "APROBADA (2DA VUELTA)" : "APROBADA", clase: "electo", pasa2V: false, umbral };
+      }
+      if (s.conteo.no >= umbral) {
+        return { texto: s.vuelta === 2 ? "RECHAZADA (2DA VUELTA)" : "RECHAZADA", clase: "invalido", pasa2V: false, umbral };
+      }
+
+      // Si abstenciones >= 2/3 o ninguna opción alcanzó 2/3:
+      if (s.vuelta === 2) {
+        return { texto: "RECHAZADA (SIN 2/3 EN 2V)", clase: "invalido", pasa2V: false, umbral };
+      }
+      return { texto: "PASA A 2DA VUELTA", clase: "empate", pasa2V: true, umbral };
+    }
+
+    function extraerSiglaCorta(s) {
+      const partes = s.codigo.split("_");
+      return s.modo === "PAQUETE" ? (s.paquete || partes[3] || "PAQ") : `#${partes[2] || "0001"}`;
+    }
 
     async function llamarAPI(payload) {
       const res = await fetch(URL_SCRIPT, {
@@ -476,10 +590,7 @@
       estado.padron = data.padron || [];
       estado.solicitudes = data.solicitudes || [];
       estado.misVotos = data.misVotos || {};
-      const abiertas = estado.solicitudes.filter(s => s.abierta).length;
-      document.getElementById('resumenLoginPublico').textContent = abiertas
-        ? `Hay ${abiertas} solicitud(es) abiertas para votación del Consejo Directivo.`
-        : `No hay votaciones abiertas en este momento. Ingresa para consultar el histórico.`;
+      actualizarRelojesUI();
       if (usuarioActivo) renderizarTodo();
     }
 
@@ -488,7 +599,7 @@
         const data = await llamarAPI({ accion: "estadoPublico" });
         if (data.ok) aplicarEstado(data);
       } catch (e) {
-        document.getElementById('resumenLoginPublico').textContent = "Sin conexión con el servidor.";
+        document.getElementById('estadoTimerLogin').textContent = "● Sin conexión";
       }
     }
 
@@ -499,15 +610,62 @@
         if (usuarioActivo) {
           const data = await llamarAPI({ accion: "login", matricula: usuarioActivo.matricula, pin: pinActivo });
           if (data.ok) { usuarioActivo = data.usuario; aplicarEstado(data); }
-        } else {
-          await cargarEstadoInicial();
+        } else await cargarEstadoInicial();
+      } catch (e) { if (!silencioso) toast("Error al sincronizar", "err"); }
+      finally { if (btn && !silencioso) { btn.disabled = false; btn.textContent = "↻"; } }
+    }
+
+    function actualizarRelojesUI() {
+      // Reloj del Login (toma la solicitud abierta más próxima a cerrar)
+      const abiertas = estado.solicitudes.filter(s => s.abierta).sort((a, b) => a.segundosRestantes - b.segundosRestantes);
+      const prox = abiertas[0];
+      const segLogin = prox ? prox.segundosRestantes : 0;
+      const enAlertaLogin = !prox || segLogin <= 300;
+      setFlap('loginHH', String(Math.floor(segLogin / 3600)).padStart(2, '0'), enAlertaLogin);
+      setFlap('loginMM', String(Math.floor((segLogin % 3600) / 60)).padStart(2, '0'), enAlertaLogin);
+      setFlap('loginSS', String(segLogin % 60).padStart(2, '0'), enAlertaLogin);
+      const estLogin = document.getElementById('estadoTimerLogin');
+      estLogin.classList.remove('abierta', 'inminente', 'cerrada');
+      if (!prox) {
+        estLogin.classList.add('cerrada'); estLogin.textContent = "● Sin votaciones activas";
+        document.getElementById('fechaCierreLogin').textContent = "Ingresa para consultar resoluciones e histórico";
+      } else {
+        estLogin.classList.add(segLogin <= 300 ? 'inminente' : 'abierta');
+        estLogin.textContent = `● ${abiertas.length} resolución(es) abierta(s)`;
+        document.getElementById('fechaCierreLogin').textContent = `Próximo cierre: ${prox.codigo}`;
+      }
+
+      // Reloj de la Boleta abierta
+      if (solicitudActiva) {
+        const s = estado.solicitudes.find(x => x.codigo === solicitudActiva.codigo);
+        if (s) {
+          const seg = s.abierta ? s.segundosRestantes : 0;
+          const al = !s.abierta || seg <= 300;
+          setFlap('bolHH', String(Math.floor(seg / 3600)).padStart(2, '0'), al);
+          setFlap('bolMM', String(Math.floor((seg % 3600) / 60)).padStart(2, '0'), al);
+          setFlap('bolSS', String(seg % 60).padStart(2, '0'), al);
+          const estBol = document.getElementById('estadoTimerBoleta');
+          estBol.classList.remove('abierta', 'inminente', 'cerrada');
+          if (!s.abierta) { estBol.classList.add('cerrada'); estBol.textContent = "● Votación cerrada"; }
+          else if (seg <= 300) { estBol.classList.add('inminente'); estBol.textContent = "● Cierre inminente"; }
+          else { estBol.classList.add('abierta'); estBol.textContent = s.vuelta === 2 ? "● 2da Vuelta Abierta" : "● Votación abierta"; }
         }
-      } catch (e) {
-        if (!silencioso) toast("Error al sincronizar", "err");
-      } finally {
-        if (btn && !silencioso) { btn.disabled = false; btn.textContent = "↻"; }
       }
     }
+
+    setInterval(() => {
+      let huboCierre = false;
+      estado.solicitudes.forEach(s => {
+        if (s.abierta && s.segundosRestantes > 0) {
+          s.segundosRestantes--;
+          if (s.segundosRestantes === 0) huboCierre = true;
+        }
+      });
+      actualizarRelojesUI();
+      if (huboCierre) sincronizarEstado(true);
+    }, 1000);
+
+    setInterval(() => { if (usuarioActivo && document.visibilityState === 'visible') sincronizarEstado(true); }, 45000);
 
     async function iniciarSesion() {
       const mat = document.getElementById('loginMatricula').value.trim().toUpperCase();
@@ -522,7 +680,7 @@
         const esAdmin = usuarioActivo.rol === "ADMIN";
         document.getElementById('fotoUsuarioActivo').innerHTML = renderFoto(usuarioActivo.foto, usuarioActivo.nombre);
         document.getElementById('nombreUsuarioActivo').textContent = usuarioActivo.nombre;
-        document.getElementById('metaUsuarioActivo').textContent = `${usuarioActivo.id || usuarioActivo.matricula} · ${usuarioActivo.cargo}`;
+        document.getElementById('metaUsuarioActivo').textContent = `${usuarioActivo.matricula} · ${usuarioActivo.cargo}`;
         document.getElementById('navTabs').classList.toggle('con-admin', esAdmin);
         document.getElementById('tabAdmin').classList.toggle('oculto', !esAdmin);
         document.getElementById('panelLogin').classList.add('oculto');
@@ -530,15 +688,12 @@
         aplicarEstado(data);
         if (esAdmin) inicializarFormularioAdmin();
         cambiarVista('votar');
-      } catch (e) {
-        toast("Error de conexión con el servidor", "err");
-      } finally {
-        btn.disabled = false; btn.textContent = "Ingresar a SISEI · CODI";
-      }
+      } catch (e) { toast("Error de conexión con el servidor", "err"); }
+      finally { btn.disabled = false; btn.textContent = "Ingresar a SISEI · CODI"; }
     }
 
     function cerrarSesion() {
-      usuarioActivo = null; pinActivo = "";
+      usuarioActivo = null; pinActivo = ""; solicitudActiva = null;
       document.getElementById('loginPin').value = "";
       document.getElementById('panelPrincipal').classList.add('oculto');
       document.getElementById('panelLogin').classList.remove('oculto');
@@ -554,6 +709,7 @@
       const cap = vista.charAt(0).toUpperCase() + vista.slice(1);
       document.getElementById('vista' + cap).classList.remove('oculto');
       document.getElementById('tab' + cap).classList.add('activo');
+      volverALista();
     }
 
     function renderizarTodo() {
@@ -561,194 +717,127 @@
       const abiertas = estado.solicitudes.filter(s => s.abierta);
       const pendientes = abiertas.filter(s => !estado.misVotos[s.codigo]);
 
-      document.getElementById('kpiPendientes').textContent = usuarioActivo.rol === "ADMIN" ? estado.solicitudes.length : pendientes.length;
+      const el1 = document.getElementById('kpiPendientes'), el2 = document.getElementById('kpiActivas'), el3 = document.getElementById('kpiConsejo');
+      el1.textContent = usuarioActivo.rol === "ADMIN" ? estado.solicitudes.length : pendientes.length;
       document.getElementById('lblKpi1').textContent = usuarioActivo.rol === "ADMIN" ? "Total" : "Por votar";
-      document.getElementById('kpiActivas').textContent = abiertas.length;
-      document.getElementById('kpiConsejo').textContent = votantes.length;
+      el2.textContent = abiertas.length;
+      el3.textContent = votantes.length;
+      animarPop(el1); animarPop(el2); animarPop(el3);
 
-      renderVotar();
+      renderListaSolicitudes();
       renderPublico();
       renderConsejo();
       if (usuarioActivo.rol === "ADMIN") renderAdmin();
     }
 
-    function setFiltroVotar(f, btn) {
-      filtroVotar = f;
-      document.querySelectorAll('#vistaVotar .filtro-pill').forEach(b => b.classList.remove('activo'));
-      if (btn) btn.classList.add('activo');
-      renderVotar();
-    }
-
-    function renderVotar() {
-      const cont = document.getElementById('listaSolicitudesVotar');
+    // LISTA DE FILAS ESTILO SISEI ORIGINAL (OP, OV, Di, DA...)
+    function renderListaSolicitudes() {
+      const cont = document.getElementById('contenedorListaSolicitudes');
+      cont.innerHTML = "";
       const esAdmin = usuarioActivo.rol === "ADMIN";
-      let lista = estado.solicitudes;
-      if (filtroVotar === "PENDIENTES") {
-        lista = esAdmin ? lista.filter(s => s.abierta) : lista.filter(s => s.abierta && !estado.misVotos[s.codigo]);
-      }
 
-      if (!lista.length) {
-        cont.innerHTML = `<div class="bloque-info" style="text-align:center;"><p style="margin:0; font-size:13px; color:#475569;">${filtroVotar === "PENDIENTES" ? "No tienes solicitudes pendientes por votar." : "Aún no hay solicitudes registradas."}</p></div>`;
+      if (!estado.solicitudes.length) {
+        cont.innerHTML = `<div class="bloque-info" style="text-align:center;"><p style="margin:0; font-size:12.5px; color:#475569;">Aún no hay solicitudes registradas en el Consejo Directivo.</p></div>`;
         return;
       }
 
-      cont.innerHTML = lista.map(s => {
-        const miVoto = estado.misVotos[s.codigo];
-        const claseCard = miVoto ? "votada" : (!s.abierta ? "cerrada" : "");
-        const claseTimer = !s.abierta ? "cerrada" : (s.segundosRestantes <= 300 ? "urgente" : "abierta");
+      estado.solicitudes.forEach(s => {
+        const yaVoto = Boolean(estado.misVotos[s.codigo]);
+        const fila = document.createElement('div');
+        fila.className = `fila-eleccion ${yaVoto ? 'votada' : ''}`;
+        const sigla = extraerSiglaCorta(s);
+        const etiquetaSub = esAdmin
+          ? `${s.codigo} · ${s.abierta ? 'Abierta' : 'Cerrada'}`
+          : (yaVoto ? `✓ Votado: ${estado.misVotos[s.codigo].voto}` : (s.abierta ? `${s.codigo} · Pendiente` : `${s.codigo} · Cerrada`));
 
-        let accionHtml = "";
-        if (miVoto) {
-          const cls = miVoto.voto.includes("EN CONTRA") ? "no" : (miVoto.voto.includes("ABSTENCIÓN") ? "abst" : "");
-          accionHtml = `<div class="mi-voto-banner ${cls}"><span>✓ Tu voto: ${escapeHtml(miVoto.voto)}</span><span>${escapeHtml(miVoto.folio)}</span></div>`;
-        } else if (!s.abierta) {
-          accionHtml = `<div class="mi-voto-banner abst"><span>Votación cerrada</span><span>Sin voto emitido</span></div>`;
-        } else if (esAdmin) {
-          accionHtml = `<div class="mi-voto-banner" style="background:rgba(5,0,255,0.1); color:#0500ff;"><span>Modo Vista Previa (Admin)</span><span>${s.conteo.total} voto(s)</span></div>`;
-        } else {
-          accionHtml = `
-            <div class="botones-voto-grid">
-              <button type="button" class="btn-verde" onclick="abrirModalVoto('${s.codigo}','A FAVOR (SÍ)')">✓ A FAVOR<br>(SÍ)</button>
-              <button type="button" class="btn-critico" onclick="abrirModalVoto('${s.codigo}','EN CONTRA (NO)')">✕ EN CONTRA<br>(NO)</button>
-              <button type="button" class="btn-cristal" onclick="abrirModalVoto('${s.codigo}','ABSTENCIÓN')">—<br>ABSTENCIÓN</button>
-            </div>`;
-        }
+        const btnClase = esAdmin ? 'btn-cristal' : (yaVoto ? 'btn-verde' : (s.abierta ? 'btn-azul' : 'btn-cristal'));
+        const btnTexto = esAdmin ? 'Vista previa' : (yaVoto ? 'Votado' : (s.abierta ? 'Votar' : 'Cerrada'));
+        const disabled = !esAdmin && (yaVoto || !s.abierta);
 
-        return `
-          <article class="card-solicitud ${claseCard}">
-            <div class="sol-top-badges">
-              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                <span class="cod-pill">${escapeHtml(s.codigo)}</span>
-                ${s.modo === "PAQUETE" ? `<span class="paq-pill">Paquete ${escapeHtml(s.paquete)}</span>` : ""}
-              </div>
-              <span class="timer-mini ${claseTimer}" data-timer-codigo="${escapeHtml(s.codigo)}">${s.abierta ? formatearSegundos(s.segundosRestantes) : "CERRADA"}</span>
+        fila.innerHTML = `
+          <div class="eleccion-id">
+            <div class="sigla-badge">${escapeHtml(sigla)}<span class="sigla-equis"><span>✕</span><span>✕</span><span>✕</span></span></div>
+            <div style="min-width:0;">
+              <div class="eleccion-nombre">${escapeHtml(s.titulo)}${s.vuelta === 2 ? ' (2V)' : ''}</div>
+              <div class="eleccion-sub">${escapeHtml(etiquetaSub)}</div>
             </div>
-            <h3 class="sol-titulo">${escapeHtml(s.titulo)}</h3>
-            <div class="presenta-row">
-              ${renderFoto(s.presentaFoto, s.presentaNombre, "xs")}
-              <span>Presenta: <strong>${escapeHtml(s.presentaNombre)}</strong></span>
-            </div>
-            <p class="sol-texto">${escapeHtml(s.descripcion)}</p>
-            ${accionHtml}
-          </article>
+          </div>
+          <button type="button" class="${btnClase} btn-votar-mini" ${disabled ? 'disabled' : ''} onclick="abrirBoleta('${s.codigo}')">${btnTexto}</button>
         `;
-      }).join('');
-    }
-
-    function setFiltroPublico(f, btn) {
-      filtroPublico = f;
-      document.querySelectorAll('#filtrosPublico .filtro-pill').forEach(b => b.classList.remove('activo'));
-      if (btn) btn.classList.add('activo');
-      renderPublico();
-    }
-
-    function obtenerVeredicto(s) {
-      if (s.abierta) return { texto: "EN CURSO", clase: "curso" };
-      if (s.conteo.total === 0) return { texto: "SIN VOTOS", clase: "empate" };
-      if (s.conteo.si > s.conteo.no) return { texto: "APROBADA", clase: "aprobada" };
-      if (s.conteo.no > s.conteo.si) return { texto: "RECHAZADA", clase: "rechazada" };
-      return { texto: "EMPATE", clase: "empate" };
-    }
-
-    function renderPublico() {
-      const cont = document.getElementById('listaResultadosPublicos');
-      const q = (document.getElementById('buscadorPublico')?.value || "").trim().toUpperCase();
-
-      const filtradas = estado.solicitudes.filter(s => {
-        if (filtroPublico === "ABIERTAS" && !s.abierta) return false;
-        if (filtroPublico === "CERRADAS" && s.abierta) return false;
-        if (filtroPublico === "PAQUETE" && s.modo !== "PAQUETE") return false;
-        if (!q) return true;
-        const enVotos = s.votos.some(v => v.nombre.includes(q) || v.id.includes(q));
-        return s.codigo.includes(q) || s.paquete.includes(q) || s.titulo.toUpperCase().includes(q) || s.presentaNombre.includes(q) || enVotos;
+        cont.appendChild(fila);
       });
-
-      if (!filtradas.length) {
-        cont.innerHTML = `<div class="bloque-info" style="text-align:center;"><p style="margin:0; font-size:12.5px; color:#64748b;">Sin resoluciones que coincidan.</p></div>`;
-        return;
-      }
-
-      cont.innerHTML = filtradas.map(s => {
-        const ver = obtenerVeredicto(s);
-        const tot = s.conteo.total || 1;
-        const pctSi = Math.round((s.conteo.si / tot) * 100);
-        const pctNo = Math.round((s.conteo.no / tot) * 100);
-        const pctAb = Math.round((s.conteo.abst / tot) * 100);
-
-        const filasNominales = s.votos.length === 0
-          ? `<div style="font-size:11.5px; color:#64748b; text-align:center; padding:6px;">Sin votos registrados aún.</div>`
-          : s.votos.map(v => {
-              const cls = v.voto.includes("A FAVOR") ? "si" : (v.voto.includes("EN CONTRA") ? "no" : "abst");
-              return `
-                <div class="fila-nominal">
-                  <div class="fila-nominal-izq">
-                    ${renderFoto(v.foto, v.nombre, "xs")}
-                    <div style="min-width:0;">
-                      <strong style="display:block; color:#0f172a;">${escapeHtml(v.nombre)}</strong>
-                      <span style="font-size:10px; color:#64748b;">${escapeHtml(v.id)} · ${escapeHtml(v.cargo)}</span>
-                    </div>
-                  </div>
-                  <span class="badge-sentido ${cls}">${escapeHtml(v.voto)}</span>
-                </div>`;
-            }).join('');
-
-        return `
-          <article class="card-solicitud">
-            <div class="sol-top-badges">
-              <span class="cod-pill">${escapeHtml(s.codigo)}</span>
-              <span class="veredicto-pill ${ver.clase}">${ver.texto}</span>
-            </div>
-            <h3 class="sol-titulo">${escapeHtml(s.titulo)}</h3>
-            <div class="presenta-row">
-              ${renderFoto(s.presentaFoto, s.presentaNombre, "xs")}
-              <span>Presenta: <strong>${escapeHtml(s.presentaNombre)}</strong></span>
-            </div>
-
-            <div class="res-bar-item">
-              <div class="res-bar-top"><span>A favor (SÍ)</span><span>${s.conteo.si} (${s.conteo.total ? pctSi : 0}%)</span></div>
-              <div class="res-bar-track"><div class="res-bar-fill si" style="width:${s.conteo.total ? pctSi : 0}%"></div></div>
-            </div>
-            <div class="res-bar-item">
-              <div class="res-bar-top"><span>En contra (NO)</span><span>${s.conteo.no} (${s.conteo.total ? pctNo : 0}%)</span></div>
-              <div class="res-bar-track"><div class="res-bar-fill no" style="width:${s.conteo.total ? pctNo : 0}%"></div></div>
-            </div>
-            <div class="res-bar-item">
-              <div class="res-bar-top"><span>Abstención</span><span>${s.conteo.abst} (${s.conteo.total ? pctAb : 0}%)</span></div>
-              <div class="res-bar-track"><div class="res-bar-fill abst" style="width:${s.conteo.total ? pctAb : 0}%"></div></div>
-            </div>
-
-            <div style="font-size:11px; font-weight:800; color:#0500ff; text-transform:uppercase; margin-top:4px;">Votación Pública Nominal (${s.conteo.total})</div>
-            <div class="lista-nominal">${filasNominales}</div>
-
-            <button type="button" class="btn-oscuro btn-mini" onclick="descargarActaResolucion('${s.codigo}')">Descargar Acta de Resolución (PDF)</button>
-          </article>
-        `;
-      }).join('');
     }
 
-    function renderConsejo() {
-      const grid = document.getElementById('gridConsejoDirectivo');
-      const miembros = estado.padron.filter(p => p.rol !== "ADMIN");
-      if (!miembros.length) {
-        grid.innerHTML = `<p style="grid-column:1/-1; font-size:12px; color:#64748b; text-align:center;">Aún no hay miembros del Consejo Directivo registrados.</p>`;
-        return;
-      }
-      grid.innerHTML = miembros.map(m => `
-        <div class="card-miembro">
-          ${renderFoto(m.foto, m.nombre, "lg")}
-          <strong>${escapeHtml(m.nombre)}</strong>
-          <span>${escapeHtml(m.cargo)}</span>
-          <small style="font-size:10px; color:#64748b; font-weight:700;">ID: ${escapeHtml(m.id)}</small>
+    function abrirBoleta(codigo) {
+      const s = estado.solicitudes.find(x => x.codigo === codigo);
+      if (!s) return;
+      solicitudActiva = s;
+      const esAdmin = usuarioActivo.rol === "ADMIN";
+      const yaVoto = Boolean(estado.misVotos[s.codigo]);
+
+      document.getElementById('contenedorListaSolicitudes').classList.add('oculto');
+      document.getElementById('contenedorBoleta').classList.remove('oculto');
+      document.getElementById('tituloBoleta').textContent = s.codigo;
+      document.getElementById('avisoPreviewAdmin').classList.toggle('oculto', !esAdmin);
+      document.getElementById('btnAbstenerse').classList.toggle('oculto', esAdmin || yaVoto || !s.abierta);
+
+      document.getElementById('contextoBoleta').innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            ${renderFoto(s.presentaFoto, s.presentaNombre, 'xs')}
+            <div style="text-align:left;">
+              <div style="font-size:10.5px; font-weight:800; color:#0500ff; text-transform:uppercase;">Presenta la solicitud</div>
+              <strong style="font-size:12.5px; color:#0f172a;">${escapeHtml(s.presentaNombre)}</strong>
+            </div>
+          </div>
+          <div style="font-size:15px; font-weight:900; color:#000000; line-height:1.25;">${escapeHtml(s.titulo)}</div>
+          <div style="font-size:12.5px; color:#1e293b; white-space:pre-wrap; background:rgba(255,255,255,0.65); padding:10px 12px; border-radius:12px;">${escapeHtml(s.descripcion)}</div>
+          <em style="font-size:11px; color:#475569; text-align:center;">Requiere mayoría calificada de dos terceras partes (2/3) para aprobación o rechazo definitivo.</em>
         </div>
-      `).join('');
+      `;
+
+      const grid = document.getElementById('gridOpcionesVoto');
+      grid.innerHTML = "";
+      const bloqueado = esAdmin || yaVoto || !s.abierta;
+
+      const cardSi = document.createElement('div');
+      cardSi.className = `card-candidato card-fideico-si ${bloqueado ? 'solo-preview' : ''}`;
+      if (!bloqueado) cardSi.onclick = () => abrirModalVoto('A FAVOR (SÍ)');
+      cardSi.innerHTML = `<div class="fideico-icono-box"><span class="fideico-grande">✓</span><span class="fideico-sub">A FAVOR</span></div><div class="fideico-titulo-card">VOTAR SÍ</div>`;
+      grid.appendChild(cardSi);
+
+      const cardNo = document.createElement('div');
+      cardNo.className = `card-candidato card-fideico-no ${bloqueado ? 'solo-preview' : ''}`;
+      if (!bloqueado) cardNo.onclick = () => abrirModalVoto('EN CONTRA (NO)');
+      cardNo.innerHTML = `<div class="fideico-icono-box"><span class="fideico-grande">✕</span><span class="fideico-sub">EN CONTRA</span></div><div class="fideico-titulo-card">VOTAR NO</div>`;
+      grid.appendChild(cardNo);
+
+      actualizarRelojesUI();
     }
 
-    function abrirModalVoto(codigo, voto) {
-      const sol = estado.solicitudes.find(s => s.codigo === codigo);
-      if (!sol) return;
-      votoPendiente = { codigo, voto };
-      document.getElementById('modalCodigoPill').textContent = codigo;
-      document.getElementById('textoModalConfirmar').innerHTML = `¿Confirmas tu voto en <strong>${escapeHtml(sol.titulo)}</strong> como:<br><strong style="color:#0500ff; font-size:15px;">${escapeHtml(voto)}</strong>?`;
+    function volverALista() {
+      solicitudActiva = null;
+      document.getElementById('contenedorBoleta').classList.add('oculto');
+      document.getElementById('contenedorListaSolicitudes').classList.remove('oculto');
+    }
+
+    function irASiguienteSolicitud() {
+      if (!estado.solicitudes.length) return;
+      const idx = solicitudActiva ? estado.solicitudes.findIndex(x => x.codigo === solicitudActiva.codigo) : -1;
+      for (let step = 1; step <= estado.solicitudes.length; step++) {
+        const next = estado.solicitudes[(idx + step) % estado.solicitudes.length];
+        if (usuarioActivo.rol === "ADMIN" || (next.abierta && !estado.misVotos[next.codigo])) {
+          abrirBoleta(next.codigo); return;
+        }
+      }
+      volverALista();
+    }
+
+    function abrirModalVoto(voto) {
+      if (!solicitudActiva) return;
+      votoPendiente = { codigo: solicitudActiva.codigo, voto };
+      document.getElementById('modalCodigoPill').textContent = solicitudActiva.codigo;
+      document.getElementById('textoModalConfirmar').innerHTML = `¿Confirmas tu voto en <strong>${escapeHtml(solicitudActiva.titulo)}</strong> como:<br><strong style="color:#0500ff; font-size:15px;">${escapeHtml(voto)}</strong>?`;
       document.getElementById('modalConfirmar').classList.remove('oculto');
     }
 
@@ -757,7 +846,7 @@
     async function confirmarVotoDefinitivo() {
       if (!votoPendiente || !usuarioActivo) return;
       const pend = votoPendiente; cerrarModal();
-      mostrarAnimacion("SELLANDO VOTO", `Registrando en hoja ${pend.codigo}...`);
+      mostrarAnimacion("DEPOSITANDO VOTO", `Sellando tu voto en ${pend.codigo}...`);
       try {
         const data = await llamarAPI({
           accion: "votarResolucion",
@@ -769,9 +858,91 @@
         if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
         await mostrarExitoVuelo("¡VOTO REGISTRADO!", `Folio: ${data.folio}`);
         aplicarEstado(data);
-      } catch (e) {
-        ocultarAnimacion(); toast("Error al registrar voto", "err");
+        volverALista();
+      } catch (e) { ocultarAnimacion(); toast("Error al registrar el voto", "err"); }
+    }
+
+    function setFiltroPublico(f, btn) {
+      filtroPublico = f;
+      document.querySelectorAll('#filtrosPublico .filtro-pill').forEach(b => b.classList.remove('activo'));
+      if (btn) btn.classList.add('activo');
+      renderPublico();
+    }
+
+    function renderPublico() {
+      const cont = document.getElementById('listaResultadosPublicos');
+      const q = (document.getElementById('buscadorPublico')?.value || "").trim().toUpperCase();
+
+      const filtradas = estado.solicitudes.filter(s => {
+        if (filtroPublico === "ABIERTAS" && !s.abierta) return false;
+        if (filtroPublico === "CERRADAS" && s.abierta) return false;
+        if (filtroPublico === "PAQUETE" && s.modo !== "PAQUETE") return false;
+        if (!q) return true;
+        return s.codigo.includes(q) || s.paquete.includes(q) || s.titulo.toUpperCase().includes(q) || s.presentaNombre.includes(q) || s.votos.some(v => v.nombre.includes(q) || v.id.includes(q));
+      });
+
+      if (!filtradas.length) {
+        cont.innerHTML = `<div class="bloque-info" style="text-align:center;"><p style="margin:0; font-size:12px; color:#555;">Sin resoluciones que coincidan.</p></div>`;
+        return;
       }
+
+      cont.innerHTML = filtradas.map(s => {
+        const res = evaluarResolucion(s);
+        const tot = s.conteo.total || 1;
+        const pctSi = s.conteo.total ? Math.round((s.conteo.si / tot) * 100) : 0;
+        const pctNo = s.conteo.total ? Math.round((s.conteo.no / tot) * 100) : 0;
+        const pctAb = s.conteo.total ? Math.round((s.conteo.abst / tot) * 100) : 0;
+
+        const filasNom = !s.votos.length
+          ? `<div style="font-size:11.5px; color:#64748b; text-align:center;">Sin votos registrados aún.</div>`
+          : s.votos.map(v => {
+              const cls = v.voto.includes("A FAVOR") ? "si" : (v.voto.includes("EN CONTRA") ? "no" : "abst");
+              return `
+                <div class="fila-padron">
+                  <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                    ${renderFoto(v.foto, v.nombre, "xs")}
+                    <div style="min-width:0;">
+                      <strong style="display:block; font-size:11.5px;">${escapeHtml(v.nombre)}</strong>
+                      <span style="font-size:10px; color:#555;">${escapeHtml(v.id)} · ${escapeHtml(v.cargo)}</span>
+                    </div>
+                  </div>
+                  <span class="badge-voto ${cls}">${escapeHtml(v.voto)}</span>
+                </div>`;
+            }).join('');
+
+        return `
+          <div class="card-resultado-puesto">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong style="font-size:12px; color:#0500ff;">${escapeHtml(s.codigo)}</strong>
+              <span class="cartel-estado ${res.clase}">${res.texto}</span>
+            </div>
+            <div style="font-size:13.5px; font-weight:800; color:#0f172a;">${escapeHtml(s.titulo)}</div>
+            <div style="font-size:11px; color:#475569;">Presenta: <strong>${escapeHtml(s.presentaNombre)}</strong> · Requiere 2/3 (${res.umbral || '—'} de ${s.conteo.total})</div>
+
+            <div class="res-bar-item"><div class="res-bar-top"><span>A favor (SÍ)</span><span class="res-votos-pill">${s.conteo.si}/${s.conteo.total} (${pctSi}%)</span></div><div class="res-bar-track"><div class="res-bar-fill ganador" style="width:${pctSi}%"></div></div></div>
+            <div class="res-bar-item"><div class="res-bar-top"><span>En contra (NO)</span><span class="res-votos-pill">${s.conteo.no}/${s.conteo.total} (${pctNo}%)</span></div><div class="res-bar-track"><div class="res-bar-fill rojo" style="width:${pctNo}%"></div></div></div>
+            <div class="res-bar-item"><div class="res-bar-top"><span>Abstención</span><span class="res-votos-pill">${s.conteo.abst}/${s.conteo.total} (${pctAb}%)</span></div><div class="res-bar-track"><div class="res-bar-fill gris" style="width:${pctAb}%"></div></div></div>
+
+            <div style="font-size:11px; font-weight:800; color:#0500ff; text-transform:uppercase; margin-top:4px;">Registro Público Nominal</div>
+            <div class="lista-padron">${filasNom}</div>
+            <button type="button" class="btn-oscuro btn-mini" onclick="descargarActaResolucion('${s.codigo}')">Descargar Acta Oficial (PDF)</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderConsejo() {
+      const grid = document.getElementById('gridConsejoDirectivo');
+      const miembros = estado.padron.filter(p => p.rol !== "ADMIN");
+      grid.innerHTML = !miembros.length
+        ? `<p style="grid-column:1/-1; font-size:12px; color:#555; text-align:center;">Sin miembros registrados.</p>`
+        : miembros.map(m => `
+          <div class="card-candidato solo-preview" style="align-items:center;">
+            ${renderFoto(m.foto, m.nombre, "lg")}
+            <div style="font-size:12px; font-weight:800; color:#000;">${escapeHtml(m.nombre)}</div>
+            <div style="font-size:10.5px; font-weight:700; color:#0500ff;">${escapeHtml(m.cargo)}</div>
+          </div>
+        `).join('');
     }
 
     /* ================= ADMIN ================= */
@@ -788,10 +959,10 @@
     }
 
     function toggleModoSolicitud() {
-      const esPaquete = document.getElementById('solModo').value === "PAQUETE";
-      document.getElementById('wrapClavePaquete').classList.toggle('oculto', !esPaquete);
-      document.getElementById('btnAgregarItemPaquete').classList.toggle('oculto', !esPaquete);
-      if (!esPaquete) {
+      const esPaq = document.getElementById('solModo').value === "PAQUETE";
+      document.getElementById('wrapClavePaquete').classList.toggle('oculto', !esPaq);
+      document.getElementById('btnAgregarItemPaquete').classList.toggle('oculto', !esPaq);
+      if (!esPaq) {
         const cont = document.getElementById('contenedorItemsSolicitud');
         while (cont.children.length > 1) cont.lastElementChild.remove();
       }
@@ -800,8 +971,7 @@
     function agregarFilaSolicitud() {
       const cont = document.getElementById('contenedorItemsSolicitud');
       const idx = cont.children.length + 1;
-      const opcionesPadron = estado.padron.map(p => `<option value="${escapeHtml(p.id)}|${escapeHtml(p.nombre)}">${escapeHtml(p.nombre)} (${escapeHtml(p.cargo)})</option>`).join('');
-
+      const opciones = estado.padron.map(p => `<option value="${escapeHtml(p.id)}|${escapeHtml(p.nombre)}">${escapeHtml(p.nombre)} (${escapeHtml(p.cargo)})</option>`).join('');
       const box = document.createElement('div');
       box.className = "paquete-item-box";
       box.innerHTML = `
@@ -810,21 +980,12 @@
           ${idx > 1 ? `<button type="button" class="btn-critico btn-mini" style="padding:3px 9px; font-size:10.5px;" onclick="this.closest('.paquete-item-box').remove()">Quitar</button>` : ""}
         </div>
         <div>
-          <label>Quién presenta la solicitud</label>
-          <select class="inp-presenta-sel">
-            <option value="">— Seleccionar del Consejo (o escribir abajo) —</option>
-            ${opcionesPadron}
-          </select>
-          <input type="text" class="inp-presenta-txt" placeholder="O escribe nombre/órgano si es externo..." style="margin-top:6px; text-transform:uppercase;">
+          <label>Quién presenta</label>
+          <select class="inp-presenta-sel"><option value="">— Seleccionar del Consejo —</option>${opciones}</select>
+          <input type="text" class="inp-presenta-txt" placeholder="O escribir manualmente..." style="margin-top:6px; text-transform:uppercase;">
         </div>
-        <div>
-          <label>Título corto / Asunto</label>
-          <input type="text" class="inp-sol-titulo" placeholder="Ej. Aprobación de presupuesto para vuelo de prueba">
-        </div>
-        <div>
-          <label>Texto completo de lo que se solicita</label>
-          <textarea class="inp-sol-desc" placeholder="Describe detalladamente la solicitud o reforma a someter a votación..."></textarea>
-        </div>
+        <div><label>Título corto</label><input type="text" class="inp-sol-titulo" placeholder="Ej. Creación del proyecto BRS3K"></div>
+        <div><label>Texto de la solicitud</label><textarea class="inp-sol-desc" placeholder="Describe detalladamente la solicitud..."></textarea></div>
       `;
       cont.appendChild(box);
     }
@@ -836,63 +997,46 @@
       if (!cierreVal) { toast("Define la fecha y hora límite", "err"); return; }
       if (modo === "PAQUETE" && clavePaquete.length !== 4) { toast("La clave de paquete debe tener 4 caracteres", "err"); return; }
 
-      const cajas = Array.from(document.querySelectorAll('.paquete-item-box'));
-      const solicitudes = cajas.map(box => {
+      const solicitudes = Array.from(document.querySelectorAll('.paquete-item-box')).map(box => {
         const selVal = box.querySelector('.inp-presenta-sel').value;
         const txtVal = box.querySelector('.inp-presenta-txt').value.trim().toUpperCase();
         let presentaId = "", presentaNombre = txtVal || "CONSEJO DIRECTIVO";
-        if (selVal) {
-          const [idP, nomP] = selVal.split("|");
-          presentaId = idP; presentaNombre = nomP;
-        }
-        return {
-          presentaId,
-          presentaNombre,
-          titulo: box.querySelector('.inp-sol-titulo').value.trim(),
-          descripcion: box.querySelector('.inp-sol-desc').value.trim()
-        };
+        if (selVal) { const [idP, nomP] = selVal.split("|"); presentaId = idP; presentaNombre = nomP; }
+        return { presentaId, presentaNombre, titulo: box.querySelector('.inp-sol-titulo').value.trim(), descripcion: box.querySelector('.inp-sol-desc').value.trim() };
       }).filter(x => x.titulo && x.descripcion);
 
-      if (!solicitudes.length) { toast("Completa al menos una solicitud (título y texto)", "err"); return; }
-
-      mostrarAnimacion("PUBLICANDO RESOLUCIÓN", "Generando código(s) y creando hoja(s) en Google Sheets...");
+      if (!solicitudes.length) { toast("Completa título y texto de la solicitud", "err"); return; }
+      mostrarAnimacion("PUBLICANDO RESOLUCIÓN", "Creando hoja(s) en Google Sheets...");
       try {
-        const data = await llamarAPI({
-          accion: "adminCrearSolicitud",
-          matricula: usuarioActivo.matricula,
-          pin: pinActivo,
-          modo,
-          clavePaquete,
-          cierreIso: new Date(cierreVal).toISOString(),
-          solicitudes
-        });
+        const data = await llamarAPI({ accion: "adminCrearSolicitud", matricula: usuarioActivo.matricula, pin: pinActivo, modo, clavePaquete, cierreIso: new Date(cierreVal).toISOString(), solicitudes });
         if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
         document.getElementById('contenedorItemsSolicitud').innerHTML = "";
         agregarFilaSolicitud();
-        await mostrarExitoVuelo("¡PUBLICADO EN SISEI!", `${data.codigos.length} resolución(es) creadas`);
+        await mostrarExitoVuelo("¡PUBLICADO!", `${data.codigos.length} resolución(es) listas`);
         aplicarEstado(data);
-      } catch (e) {
-        ocultarAnimacion(); toast("Error al publicar solicitud", "err");
-      }
+      } catch (e) { ocultarAnimacion(); toast("Error al publicar", "err"); }
     }
 
     async function adminControlSolicitud(codigo, subaccion, minutos = 0) {
-      if (subaccion === "cerrar" && !confirm(`¿Cerrar la votación de ${codigo} ahora mismo?`)) return;
-      mostrarAnimacion("ACTUALIZANDO", `Aplicando cambio en ${codigo}...`);
+      if (subaccion === "cerrar" && !confirm(`¿Cerrar la votación de ${codigo} ahora?`)) return;
+      mostrarAnimacion("ACTUALIZANDO", `Modificando ${codigo}...`);
       try {
-        const data = await llamarAPI({
-          accion: "adminConfigSolicitud",
-          matricula: usuarioActivo.matricula,
-          pin: pinActivo,
-          codigo,
-          subaccion,
-          minutos
-        });
+        const data = await llamarAPI({ accion: "adminConfigSolicitud", matricula: usuarioActivo.matricula, pin: pinActivo, codigo, subaccion, minutos });
         ocultarAnimacion();
         if (!data.ok) { toast(data.mensaje, "err"); return; }
-        aplicarEstado(data);
-        toast("Resolución actualizada", "ok");
+        aplicarEstado(data); toast("Resolución actualizada", "ok");
       } catch (e) { ocultarAnimacion(); toast("Error al actualizar", "err"); }
+    }
+
+    async function convocarSegundaVuelta(codigo) {
+      if (!confirm(`¿Convocar 2da Vuelta definitiva (24 h) para ${codigo}?`)) return;
+      mostrarAnimacion("CONVOCANDO 2DA VUELTA", "Creando nueva hoja de resolución definitiva...");
+      try {
+        const data = await llamarAPI({ accion: "adminConvocarSegundaVuelta", matricula: usuarioActivo.matricula, pin: pinActivo, codigo, horas: 24 });
+        if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
+        await mostrarExitoVuelo("¡2DA VUELTA ABIERTA!", `Código: ${data.codigo}`);
+        aplicarEstado(data);
+      } catch (e) { ocultarAnimacion(); toast("Error al convocar 2da vuelta", "err"); }
     }
 
     function comprimirFoto(file) {
@@ -901,8 +1045,7 @@
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const size = 600, canvas = document.createElement('canvas');
-            canvas.width = size; canvas.height = size;
+            const size = 600, canvas = document.createElement('canvas'); canvas.width = size; canvas.height = size;
             const minSide = Math.min(img.width, img.height);
             canvas.getContext('2d').drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
             resolve({ base64: canvas.toDataURL('image/jpeg', 0.85).split(',')[1], mime: 'image/jpeg' });
@@ -914,34 +1057,22 @@
     }
 
     async function guardarMiembroAdmin() {
-      const idMiembro = document.getElementById('mId').value.trim().toUpperCase();
-      const nombre = document.getElementById('mNombre').value.trim().toUpperCase();
-      const pinMiembro = document.getElementById('mPin').value.trim();
-      const cargo = document.getElementById('mCargo').value.trim().toUpperCase();
-      const telefono = document.getElementById('mTel').value.trim();
-      const rol = document.getElementById('mRol').value;
-      const file = document.getElementById('mFoto').files[0];
-
+      const idMiembro = document.getElementById('mId').value.trim().toUpperCase(), nombre = document.getElementById('mNombre').value.trim().toUpperCase(), pinMiembro = document.getElementById('mPin').value.trim(), cargo = document.getElementById('mCargo').value.trim().toUpperCase(), telefono = document.getElementById('mTel').value.trim(), rol = document.getElementById('mRol').value, file = document.getElementById('mFoto').files[0];
       if (!idMiembro || !nombre || !pinMiembro) { toast("ID, nombre y PIN son obligatorios", "err"); return; }
-      mostrarAnimacion("GUARDANDO PERFIL", "Subiendo foto 1:1 y actualizando padrón...");
+      mostrarAnimacion("GUARDANDO PERFIL", "Subiendo foto 1:1 a Drive...");
       try {
         let fotoBase64 = "", fotoMime = "";
         if (file) { const r = await comprimirFoto(file); fotoBase64 = r.base64; fotoMime = r.mime; }
-        const data = await llamarAPI({
-          accion: "adminGuardarMiembro",
-          matricula: usuarioActivo.matricula,
-          pin: pinActivo,
-          idMiembro, nombre, pinMiembro, cargo, telefono, rol, fotoBase64, fotoMime
-        });
+        const data = await llamarAPI({ accion: "adminGuardarMiembro", matricula: usuarioActivo.matricula, pin: pinActivo, idMiembro, nombre, pinMiembro, cargo, telefono, rol, fotoBase64, fotoMime });
         if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
         ['mId','mNombre','mPin','mCargo','mTel','mFoto'].forEach(id => document.getElementById(id).value = "");
-        await mostrarExitoVuelo("¡PERFIL GUARDADO!", `${idMiembro} actualizado en el padrón`);
+        await mostrarExitoVuelo("¡PERFIL GUARDADO!", `${idMiembro} actualizado`);
         aplicarEstado(data);
       } catch (e) { ocultarAnimacion(); toast("Error al guardar miembro", "err"); }
     }
 
     async function eliminarMiembroAdmin(idMiembro) {
-      if (!confirm(`¿Eliminar a ${idMiembro} del padrón del Consejo Directivo?`)) return;
+      if (!confirm(`¿Eliminar a ${idMiembro} del padrón?`)) return;
       mostrarAnimacion("ELIMINANDO", "Actualizando padrón...");
       try {
         const data = await llamarAPI({ accion: "adminEliminarMiembro", matricula: usuarioActivo.matricula, pin: pinActivo, idMiembro });
@@ -954,33 +1085,34 @@
     function renderAdmin() {
       const listaSol = document.getElementById('adminListaSolicitudes');
       listaSol.innerHTML = !estado.solicitudes.length
-        ? `<p style="margin:0; font-size:12px; color:#64748b;">No hay solicitudes creadas.</p>`
-        : estado.solicitudes.map(s => `
-          <div class="fila-nominal" style="flex-direction:column; align-items:stretch; gap:8px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <strong style="color:#0500ff;">${escapeHtml(s.codigo)}</strong>
-              <span class="badge-sentido ${s.abierta ? 'si' : 'abst'}">${s.abierta ? 'ABIERTA' : 'CERRADA'}</span>
-            </div>
-            <div style="font-size:12px; font-weight:700;">${escapeHtml(s.titulo)}</div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn-cristal btn-mini" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',30)">+30 min</button>
-              <button type="button" class="btn-verde btn-mini" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',720)">+12 h</button>
-              ${s.abierta ? `<button type="button" class="btn-critico btn-mini" onclick="adminControlSolicitud('${s.codigo}','cerrar')">Cerrar ahora</button>` : ""}
-            </div>
-          </div>
-        `).join('');
+        ? `<p style="margin:0; font-size:12px; color:#555;">No hay solicitudes creadas.</p>`
+        : estado.solicitudes.map(s => {
+            const res = evaluarResolucion(s);
+            const yaTiene2V = estado.solicitudes.some(x => x.codigo === `${s.codigo}_2V`);
+            return `
+              <div class="card-resultado-puesto">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <strong style="font-size:12px; color:#0500ff;">${escapeHtml(s.codigo)}</strong>
+                  <span class="cartel-estado ${res.clase}">${res.texto}</span>
+                </div>
+                <div style="font-size:12px; font-weight:700;">${escapeHtml(s.titulo)}</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn-cristal btn-mini" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',30)">+30 min</button>
+                  <button type="button" class="btn-verde btn-mini" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',720)">+12 h</button>
+                  ${s.abierta ? `<button type="button" class="btn-critico btn-mini" onclick="adminControlSolicitud('${s.codigo}','cerrar')">Cerrar ahora</button>` : ""}
+                  ${res.pasa2V && !yaTiene2V ? `<button type="button" class="btn-amarillo btn-mini" onclick="convocarSegundaVuelta('${s.codigo}')">Convocar 2da Vuelta</button>` : ""}
+                </div>
+              </div>
+            `;
+          }).join('');
 
-      const listaM = document.getElementById('adminListaMiembros');
-      listaM.innerHTML = estado.padron.map(m => `
-        <div class="fila-nominal">
-          <div class="fila-nominal-izq">
+      document.getElementById('adminListaMiembros').innerHTML = estado.padron.map(m => `
+        <div class="fila-padron">
+          <div style="display:flex; align-items:center; gap:8px;">
             ${renderFoto(m.foto, m.nombre, "xs")}
-            <div>
-              <strong>${escapeHtml(m.id)} · ${escapeHtml(m.nombre)}</strong>
-              <div style="font-size:10px; color:#64748b;">${escapeHtml(m.cargo)} · ${escapeHtml(m.rol)}</div>
-            </div>
+            <div><strong>${escapeHtml(m.id)} · ${escapeHtml(m.nombre)}</strong><div style="font-size:10px; color:#555;">${escapeHtml(m.cargo)} · ${escapeHtml(m.rol)}</div></div>
           </div>
-          <button type="button" class="btn-critico btn-mini" style="padding:4px 9px; font-size:10.5px;" onclick="eliminarMiembroAdmin('${m.id}')">Eliminar</button>
+          <button type="button" class="btn-critico btn-mini" style="padding:4px 10px; font-size:11px;" onclick="eliminarMiembroAdmin('${m.id}')">Eliminar</button>
         </div>
       `).join('');
     }
@@ -989,21 +1121,20 @@
       const s = estado.solicitudes.find(x => x.codigo === codigo);
       if (!s) return;
       const { jsPDF } = window.jspdf, doc = new jsPDF();
-      const ver = obtenerVeredicto(s);
+      const res = evaluarResolucion(s);
       doc.setFont("helvetica", "bold"); doc.setFontSize(15);
       doc.text(`ACTA DE RESOLUCIÓN — ${s.codigo}`, 14, 20);
       doc.setFont("helvetica", "normal"); doc.setFontSize(10);
-      doc.text(`Consejo Directivo CEFIX · SISEI CODI`, 14, 27);
-      doc.text(`Modalidad: ${s.modo}${s.paquete ? " (Paquete " + s.paquete + ")" : ""} | Estado: ${ver.texto}`, 14, 33);
-      doc.text(`Presentada por: ${s.presentaNombre}`, 14, 39);
-      doc.text(`Emitido el: ${new Date().toLocaleString('es-MX')}`, 14, 45);
+      doc.text(`Consejo Directivo CEFIX · SISEI CODI | Vuelta: ${s.vuelta === 2 ? '2da Vuelta' : '1ra Vuelta'}`, 14, 27);
+      doc.text(`Estatus: ${res.texto} (Regla 2/3: requiere ${res.umbral} de ${s.conteo.total})`, 14, 33);
+      doc.text(`Presentada por: ${s.presentaNombre} | Emitido: ${new Date().toLocaleString('es-MX')}`, 14, 39);
 
-      doc.setFont("helvetica", "bold"); doc.text("ASUNTO:", 14, 55);
+      doc.setFont("helvetica", "bold"); doc.text("ASUNTO:", 14, 49);
       doc.setFont("helvetica", "normal");
       const titLines = doc.splitTextToSize(s.titulo, 180);
-      doc.text(titLines, 14, 61);
+      doc.text(titLines, 14, 55);
 
-      let y = 61 + titLines.length * 5 + 4;
+      let y = 55 + titLines.length * 5 + 4;
       doc.setFont("helvetica", "bold"); doc.text("SOLICITUD:", 14, y); y += 6;
       doc.setFont("helvetica", "normal");
       const descLines = doc.splitTextToSize(s.descripcion, 180);
@@ -1011,40 +1142,18 @@
       y += descLines.length * 5 + 8;
 
       doc.setFont("helvetica", "bold");
-      doc.text(`RESULTADOS: A favor (SÍ): ${s.conteo.si} | En contra (NO): ${s.conteo.no} | Abstención: ${s.conteo.abst}`, 14, y);
-      y += 8;
+      doc.text(`CONTEO: A favor (SÍ): ${s.conteo.si} | En contra (NO): ${s.conteo.no} | Abstención: ${s.conteo.abst}`, 14, y); y += 8;
       doc.text("REGISTRO NOMINAL PÚBLICO:", 14, y); y += 6;
       doc.setFont("helvetica", "normal");
-      if (!s.votos.length) {
-        doc.text("- Sin votos registrados.", 18, y);
-      } else {
-        s.votos.forEach(v => {
-          if (y > 275) { doc.addPage(); y = 20; }
-          doc.text(`- ${v.id} | ${v.nombre} (${v.cargo}): ${v.voto} [${v.folio}]`, 16, y);
-          y += 6;
-        });
-      }
+      if (!s.votos.length) doc.text("- Sin votos registrados.", 18, y);
+      else s.votos.forEach(v => {
+        if (y > 275) { doc.addPage(); y = 20; }
+        doc.text(`- ${v.id} | ${v.nombre} (${v.cargo}): ${v.voto} [${v.folio}]`, 16, y);
+        y += 6;
+      });
       doc.save(`Acta_${s.codigo}.pdf`);
     }
 
-    // Reloj en vivo para todas las tarjetas
-    setInterval(() => {
-      let huboCierre = false;
-      estado.solicitudes.forEach(s => {
-        if (s.abierta && s.segundosRestantes > 0) {
-          s.segundosRestantes--;
-          const el = document.querySelector(`[data-timer-codigo="${s.codigo}"]`);
-          if (el) {
-            el.textContent = formatearSegundos(s.segundosRestantes);
-            el.classList.toggle('urgente', s.segundosRestantes <= 300);
-          }
-          if (s.segundosRestantes === 0) huboCierre = true;
-        }
-      });
-      if (huboCierre) sincronizarEstado(true);
-    }, 1000);
-
-    setInterval(() => { if (usuarioActivo && document.visibilityState === 'visible') sincronizarEstado(true); }, 45000);
     document.addEventListener('pointerup', e => { const btn = e.target.closest('button'); if (!btn || btn.disabled || btn.classList.contains('btn-ojo')) return; btn.classList.remove('slime-bounce'); void btn.offsetWidth; btn.classList.add('slime-bounce'); });
     cargarEstadoInicial();
   </script>
