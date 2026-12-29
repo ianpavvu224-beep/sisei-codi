@@ -69,7 +69,7 @@
     @keyframes reboteSlime { 0% { transform: scale(0.85, 0.82) translateY(3px); } 35% { transform: scale(1.06, 1.05) translateY(-1px); } 62% { transform: scale(0.96, 0.97) translateY(1px); } 82% { transform: scale(1.02, 1.01) translateY(0); } 100% { transform: scale(1, 1) translateY(0); } }
     @keyframes desplegarDetalle { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* BALIZAS DE LANZAMIENTO (SOLO EN VISTA PÚBLICO) */
+    /* BALIZAS DE LANZAMIENTO */
     @keyframes radarOnda { 0% { transform: scale(0.8); opacity: 0.95; } 70% { transform: scale(2.8); opacity: 0; } 100% { transform: scale(2.8); opacity: 0; } }
     @keyframes nucleoLatido { 0%, 100% { transform: scale(1); filter: brightness(1.1); } 50% { transform: scale(1.25); filter: brightness(1.45); } }
     @keyframes alertaRojaPulso {
@@ -87,8 +87,8 @@
     .beacon-ring.r2 { animation-delay: 0.45s; }
     .beacon-wrap.rojo .beacon-core { background: #ffffff; box-shadow: 0 0 10px #ffffff, 0 0 18px #ff2a2a; animation-duration: 0.75s; }
     .beacon-wrap.rojo .beacon-ring { border-color: #ffffff; animation-duration: 1.0s; }
-    .beacon-wrap.indigo .beacon-core { background: #c4b5fd; box-shadow: 0 0 10px #c4b5fd; animation-duration: 1.15s; }
-    .beacon-wrap.indigo .beacon-ring { border-color: #e0e7ff; animation-duration: 1.35s; }
+    .beacon-wrap.dorado .beacon-core { background: #fef08a; box-shadow: 0 0 10px #fef08a; animation-duration: 1.15s; }
+    .beacon-wrap.dorado .beacon-ring { border-color: #ffffff; animation-duration: 1.35s; }
 
     /* BARRA DE SESIÓN */
     .barra-sesion { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 0, 0, 0.08); padding-bottom: 12px; gap: 8px; }
@@ -125,15 +125,38 @@
     .timer-estado.abierta { background: rgba(22, 163, 74, 0.15); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.38); }
     .timer-estado.inminente, .timer-estado.cerrada { background: rgba(231, 33, 37, 0.14); color: #e72125; border: 1px solid rgba(231, 33, 37, 0.38); }
 
-    /* KPIS LIMPIOS */
-    .resumen-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .dato-resumen { background: linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34)); border: 1px solid rgba(255, 255, 255, 0.88); border-radius: 16px; padding: 12px 6px 10px 6px; text-align: center; box-shadow: 0 6px 14px rgba(15, 23, 42, 0.04), inset 1px 1px 1.5px rgba(255, 255, 255, 0.95); }
-    .dato-resumen strong { display: block; font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; background: linear-gradient(135deg, #0f172a, #334155); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-    .dato-resumen strong.ok { background: linear-gradient(135deg, #16a34a, #059669, #34d399); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
-    .dato-resumen strong.azul { background: linear-gradient(135deg, #0500ff, #0099ff, #38bdf8); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
-    .dato-resumen strong.pend { background: linear-gradient(135deg, #dc2626, #ef4444, #f97316); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    /* KPIS REDISEÑADOS (NÚMEROS GRANDES CON RESPLANDOR CRISTALINO) */
+    .resumen-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .dato-resumen {
+      position: relative; overflow: hidden;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.86), rgba(241, 246, 255, 0.56));
+      border: 1.2px solid rgba(255, 255, 255, 0.96);
+      border-radius: 20px; padding: 13px 8px 11px 8px;
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06), inset 0 1.5px 0 rgba(255, 255, 255, 1);
+    }
+    .dato-resumen::before {
+      content: ""; position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+      width: 64px; height: 34px; border-radius: 50%; filter: blur(16px); opacity: 0.32; pointer-events: none;
+    }
+    .dato-resumen.kpi-rojo::before { background: #ef4444; }
+    .dato-resumen.kpi-azul::before { background: #0500ff; }
+    .dato-resumen.kpi-verde::before { background: #10b981; }
+    .dato-resumen strong {
+      position: relative; display: inline-block;
+      font-family: 'Blinker', sans-serif; font-size: 36px; font-weight: 800; line-height: 0.95;
+      letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+      background: linear-gradient(135deg, #0f172a, #334155); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .dato-resumen strong.ok { background: linear-gradient(135deg, #047857, #10b981, #34d399); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
+    .dato-resumen strong.azul { background: linear-gradient(135deg, #0500ff, #0284c7, #38bdf8); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
+    .dato-resumen strong.pend { background: linear-gradient(135deg, #b91c1c, #ef4444, #f97316); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     .dato-resumen strong.pop-num { animation: popNumero 0.35s ease-out; }
-    .dato-resumen span { display: block; margin-top: 3px; font-size: 10px; font-weight: 700; color: #333333; text-transform: uppercase; }
+    .dato-resumen span {
+      position: relative; display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 9px; font-weight: 800; color: #334155; text-transform: uppercase; letter-spacing: 0.06em;
+      background: rgba(15, 23, 42, 0.05);
+    }
 
     /* CÁPSULA DE PESTAÑAS Y FILTROS */
     .nav-tabs, .filtros-capsula {
@@ -213,9 +236,9 @@
     .res-acordeon.est-electo::before { background: linear-gradient(180deg, #16a34a, #12f2a1); box-shadow: 0 0 12px rgba(22, 163, 74, 0.42); }
     .res-acordeon.est-electo { background: linear-gradient(145deg, rgba(240, 253, 244, 0.88), rgba(255, 255, 255, 0.68)); border-color: rgba(22, 163, 74, 0.35); }
 
-    /* ESTATUS: 2DA VUELTA (NUEVO COLOR ÍNDIGO / VIOLETA ELÉCTRICO) */
-    .res-acordeon.est-segunda::before { background: linear-gradient(180deg, #4f46e5, #8b5cf6); box-shadow: 0 0 12px rgba(99, 102, 241, 0.45); }
-    .res-acordeon.est-segunda { background: linear-gradient(145deg, rgba(238, 242, 255, 0.90), rgba(245, 243, 255, 0.72)); border-color: rgba(99, 102, 241, 0.42); }
+    /* ESTATUS: 2DA VUELTA (ÁMBAR DORADO REFINADO) */
+    .res-acordeon.est-segunda::before { background: linear-gradient(180deg, #b45309, #f59e0b, #fbbf24); box-shadow: 0 0 12px rgba(217, 119, 6, 0.45); }
+    .res-acordeon.est-segunda { background: linear-gradient(145deg, rgba(255, 251, 235, 0.92), rgba(254, 243, 199, 0.56)); border-color: rgba(217, 119, 6, 0.45); }
 
     /* ESTATUS: RECHAZADA (ROJO DRAMÁTICO) */
     .res-acordeon.est-invalido {
@@ -254,17 +277,11 @@
 
     .res-detalle { padding: 12px 14px 14px 18px; display: flex; flex-direction: column; gap: 9px; border-top: 1px dashed rgba(15, 23, 42, 0.12); background: linear-gradient(180deg, rgba(255, 255, 255, 0.50), rgba(248, 250, 252, 0.78)); animation: desplegarDetalle 0.24s ease-out; }
 
-    .historial-v1-box { background: rgba(238, 242, 255, 0.65); border: 1px solid rgba(99, 102, 241, 0.22); border-radius: 14px; padding: 9px 11px; font-size: 11.5px; }
-    .historial-v1-box summary { cursor: pointer; font-weight: 800; color: #4338ca; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .historial-v1-box { background: rgba(255, 251, 235, 0.72); border: 1px solid rgba(217, 119, 6, 0.28); border-radius: 14px; padding: 9px 11px; font-size: 11.5px; }
+    .historial-v1-box summary { cursor: pointer; font-weight: 800; color: #92400e; list-style: none; display: flex; justify-content: space-between; align-items: center; }
 
     /* PANEL DE CONTROL RELAJADO (ADMIN) */
-    .ctrl-card {
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      border-radius: 18px; padding: 13px 14px;
-      display: flex; flex-direction: column; gap: 10px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-    }
+    .ctrl-card { background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 18px; padding: 13px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03); }
     .ctrl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .ctrl-cod { font-size: 10.5px; font-weight: 800; color: #475569; letter-spacing: 0.03em; }
     .ctrl-tit { font-size: 13.5px; font-weight: 800; color: #0f172a; line-height: 1.25; margin-top: 2px; }
@@ -273,20 +290,26 @@
     .ctrl-pill.curso { background: rgba(5, 0, 255, 0.09); color: #0500ff; }
     .ctrl-pill.electo { background: rgba(22, 163, 74, 0.12); color: #15803d; }
     .ctrl-pill.invalido { background: rgba(220, 38, 38, 0.11); color: #b91c1c; }
-    .ctrl-pill.segunda { background: rgba(99, 102, 241, 0.14); color: #4338ca; }
+    .ctrl-pill.segunda { background: rgba(217, 119, 6, 0.15); color: #92400e; }
 
     .ctrl-actions { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid rgba(15, 23, 42, 0.06); }
     .btn-quiet { padding: 6px 11px; font-size: 11.5px; font-weight: 700; border-radius: 10px; border: 1px solid rgba(15, 23, 42, 0.10); background: rgba(248, 250, 252, 0.9); color: #1e293b; box-shadow: none; backdrop-filter: none; }
     .btn-quiet:hover { background: #ffffff; border-color: rgba(5, 0, 255, 0.3); color: #0500ff; transform: translateY(-1px); }
     .btn-quiet-danger { padding: 6px 11px; font-size: 11.5px; font-weight: 700; border-radius: 10px; border: 1px solid rgba(220, 38, 38, 0.24); background: rgba(254, 242, 242, 0.9); color: #b91c1c; box-shadow: none; backdrop-filter: none; }
     .btn-quiet-danger:hover { background: #dc2626; color: #ffffff; }
-    .btn-quiet-indigo { padding: 6px 12px; font-size: 11.5px; font-weight: 800; border-radius: 10px; border: 1px solid rgba(79, 70, 229, 0.30); background: linear-gradient(120deg, #4f46e5, #6366f1); color: #ffffff; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.22); }
+    .btn-quiet-ambar { padding: 6px 12px; font-size: 11.5px; font-weight: 800; border-radius: 10px; border: 1px solid rgba(180, 83, 9, 0.35); background: linear-gradient(120deg, #b45309, #d97706); color: #ffffff; box-shadow: 0 4px 10px rgba(180, 83, 9, 0.24); }
+
+    /* PERMISOS DE VOTACIÓN EN PADRÓN */
+    .permisos-box { background: rgba(255, 255, 255, 0.68); border: 1px solid rgba(5, 0, 255, 0.16); border-radius: 16px; padding: 11px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .permisos-lista { max-height: 155px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; border-top: 1px dashed rgba(15, 23, 42, 0.10); }
+    .perm-item { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; color: #1e293b; cursor: pointer; margin: 0; }
+    .perm-item input { width: 16px; height: 16px; accent-color: #0500ff; flex-shrink: 0; }
 
     /* AUDITORÍA Y REPORTES */
     .audit-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .audit-stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .audit-stat { background: rgba(255, 255, 255, 0.75); border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 14px; padding: 9px 4px; text-align: center; }
-    .audit-stat strong { display: block; font-size: 18px; font-weight: 900; color: #0f172a; line-height: 1.1; }
+    .audit-stat { background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 14px; padding: 9px 4px; text-align: center; }
+    .audit-stat strong { display: block; font-family: 'Blinker', sans-serif; font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1; }
     .audit-stat span { display: block; font-size: 9px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-top: 2px; }
 
     /* MARCO DE FOTO LIQUID GLASS */
@@ -318,7 +341,7 @@
     /* CARTELES DE ESTATUS */
     .cartel-estado { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; font-family: 'Blinker', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
     .cartel-estado.electo { background: linear-gradient(120deg, #16a34a, #10b981); color: #ffffff; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.32); }
-    .cartel-estado.segunda { background: linear-gradient(120deg, #4f46e5, #7c3aed); color: #ffffff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.36); }
+    .cartel-estado.segunda { background: linear-gradient(120deg, #b45309, #d97706, #f59e0b); background-size: 200% 200%; animation: flujoLiquido 4s ease infinite; color: #ffffff; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.42); }
     .cartel-estado.invalido { background: linear-gradient(120deg, #991b1b, #dc2626, #ff2a2a); background-size: 200% 200%; animation: flujoLiquido 3.5s ease infinite; color: #ffffff; box-shadow: 0 4px 16px rgba(220, 38, 38, 0.55); }
     .cartel-estado.curso { background: linear-gradient(120deg, #0500ff, #008cff); color: #ffffff; animation: brilloBadgeLanzamiento 2s ease-in-out infinite; }
 
@@ -358,7 +381,6 @@
     .btn-azul { background: linear-gradient(120deg, rgba(5, 0, 255, 0.90), rgba(0, 145, 255, 0.86), rgba(45, 30, 255, 0.92), rgba(5, 0, 255, 0.90)); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.50); color: #ffffff; box-shadow: 0 10px 24px rgba(5, 0, 255, 0.26), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55); }
     .btn-verde { background: linear-gradient(120deg, rgba(22, 163, 74, 0.92), rgba(52, 211, 153, 0.86), rgba(16, 185, 129, 0.94)); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.55); color: #ffffff; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28), inset 1px 1px 2px rgba(255, 255, 255, 0.55); }
     .btn-critico { background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.50); color: #ffffff; box-shadow: 0 10px 22px rgba(231, 33, 37, 0.30), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45); }
-    .btn-indigo { background: linear-gradient(120deg, #4f46e5, #7c3aed, #6366f1); background-size: 220% 220%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.55); color: #ffffff; box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28); }
     .btn-cristal { background: rgba(255, 255, 255, 0.70); border: 1px solid rgba(255, 255, 255, 0.90); color: #000000; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05), inset 1px 1px 2px rgba(255, 255, 255, 0.96); }
     .btn-oscuro { background: linear-gradient(135deg, rgba(20, 20, 20, 0.88), rgba(0, 0, 0, 0.78)); border: 1px solid rgba(255, 255, 255, 0.3); color: #ffffff; }
     .btn-mini { padding: 8px 12px; font-size: 12px; }
@@ -477,12 +499,11 @@
       </div>
 
       <div class="resumen-kpis">
-        <div class="dato-resumen"><strong id="kpiPendientes" class="pend">0</strong><span id="lblKpi1">Por votar</span></div>
-        <div class="dato-resumen"><strong id="kpiActivas" class="azul">0</strong><span>Abiertas</span></div>
-        <div class="dato-resumen"><strong id="kpiConsejo" class="ok">0</strong><span>Consejeros</span></div>
+        <div class="dato-resumen kpi-rojo"><strong id="kpiPendientes" class="pend">0</strong><span id="lblKpi1">Por votar</span></div>
+        <div class="dato-resumen kpi-azul"><strong id="kpiActivas" class="azul">0</strong><span>Abiertas</span></div>
+        <div class="dato-resumen kpi-verde"><strong id="kpiConsejo" class="ok">0</strong><span>Consejeros</span></div>
       </div>
 
-      <!-- PESTAÑAS DINÁMICAS SEGÚN ROL: VOTANTE (3), AUDITOR (4), ADMIN (5) -->
       <nav class="nav-tabs" id="navTabs">
         <button type="button" class="tab-btn" id="tabVotar" onclick="cambiarVista('votar')">Votar</button>
         <button type="button" class="tab-btn oculto" id="tabAuditoria" onclick="cambiarVista('auditoria')">Auditoría</button>
@@ -526,7 +547,7 @@
         </div>
       </div>
 
-      <!-- 2. VISTA PÚBLICO (CON ARCHIVO +7 DÍAS Y BUSCADOR GLOBAL) -->
+      <!-- 2. VISTA PÚBLICO -->
       <div id="vistaPublico" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <input type="text" id="buscadorPublico" placeholder="Buscar en toda la base (código, paquete, cargo, nombre)..." oninput="renderPublico()">
         <div class="filtros-capsula cinco" id="filtrosPublico">
@@ -550,16 +571,13 @@
         </div>
       </div>
 
-      <!-- 4. VISTA AUDITORÍA (EXCLUSIVA PERFIL AUDITOR) -->
+      <!-- 4. VISTA AUDITORÍA -->
       <div id="vistaAuditoria" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
           <h4>Consola Especializada de Auditoría y Consultas</h4>
           <input type="text" id="auditSearch" placeholder="Buscar por código, título, folio SHA-256 o texto..." oninput="renderAuditoria()">
           <div class="audit-grid-2">
-            <div>
-              <label for="auditPaquete">Paquete / Grupo</label>
-              <select id="auditPaquete" onchange="renderAuditoria()"></select>
-            </div>
+            <div><label for="auditPaquete">Paquete / Grupo</label><select id="auditPaquete" onchange="renderAuditoria()"></select></div>
             <div>
               <label for="auditEstatus">Estatus</label>
               <select id="auditEstatus" onchange="renderAuditoria()">
@@ -571,17 +589,12 @@
               </select>
             </div>
           </div>
-          <div>
-            <label for="auditConsejero">Auditar historial de un Consejero</label>
-            <select id="auditConsejero" onchange="renderAuditoria()"></select>
-          </div>
+          <div><label for="auditConsejero">Auditar historial de un Consejero</label><select id="auditConsejero" onchange="renderAuditoria()"></select></div>
           <label style="display:flex; align-items:center; gap:8px; font-size:12px; cursor:pointer; margin:0;">
             <input type="checkbox" id="auditIncluirArchivo" checked onchange="renderAuditoria()" style="width:16px; height:16px; accent-color:#0500ff;">
             Incluir resoluciones archivadas (+7 días)
           </label>
-
           <div class="audit-stat-row" id="auditKpis"></div>
-
           <div class="audit-grid-2">
             <button type="button" class="btn-azul btn-mini" onclick="descargarResumenEjecutivoPDF()">Resumen PDF</button>
             <button type="button" class="btn-oscuro btn-mini" onclick="exportarAuditoriaCSV()">Exportar CSV</button>
@@ -599,7 +612,7 @@
         </div>
       </div>
 
-      <!-- 5. VISTA BITÁCORA (EXCLUSIVA AUDITOR) -->
+      <!-- 5. VISTA BITÁCORA -->
       <div id="vistaBitacora" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
           <h4>Bitácora de Movimientos del Sistema</h4>
@@ -653,15 +666,29 @@
         </div>
       </div>
 
-      <!-- 8. ADMIN · PADRÓN -->
+      <!-- 8. ADMIN · PADRÓN (CON BASE DE DATOS PRECARGADA + PERMISOS GRANULARES) -->
       <div id="vistaPadron" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
           <h4>Registrar Miembro o Perfil (Foto 1:1)</h4>
+
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <div><label for="mId">ID Interno</label><input type="text" id="mId" placeholder="EJ. CX2" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()"></div>
-            <div><label for="mPin">PIN</label><input type="text" id="mPin" placeholder="Ej. 1533" maxlength="6"></div>
+            <div>
+              <label for="mId">ID Interno (Base CEFIX)</label>
+              <input type="text" id="mId" list="listaBaseIds" placeholder="EJ. CX2" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase(); sincronizarDesdeId()" onchange="sincronizarDesdeId()">
+              <datalist id="listaBaseIds"></datalist>
+            </div>
+            <div>
+              <label for="mPin">PIN</label>
+              <input type="text" id="mPin" placeholder="Ej. 1533" maxlength="6">
+            </div>
           </div>
-          <div><label for="mNombre">Nombre completo</label><input type="text" id="mNombre" placeholder="EJ. IAN PABLO REYES RAMÍREZ" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()"></div>
+
+          <div>
+            <label for="mNombre">Nombre completo (Autocompleta ID, PIN y Tel.)</label>
+            <input type="text" id="mNombre" list="listaBaseNombres" placeholder="SELECCIONA O ESCRIBE EL NOMBRE..." style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase(); sincronizarDesdeNombre()" onchange="sincronizarDesdeNombre()">
+            <datalist id="listaBaseNombres"></datalist>
+          </div>
+
           <div>
             <label for="mCargo">Cargo en Consejo Directivo</label>
             <select id="mCargo">
@@ -685,17 +712,28 @@
               </optgroup>
             </select>
           </div>
+
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <div>
               <label for="mRol">Rol en SISEI</label>
-              <select id="mRol">
+              <select id="mRol" onchange="toggleBloquePermisosRol()">
                 <option value="VOTANTE">VOTANTE (Consejero)</option>
                 <option value="AUDITOR">AUDITOR (Consultas)</option>
                 <option value="ADMIN">ADMIN (Operador)</option>
               </select>
             </div>
-            <div><label for="mTel">Teléfono (opcional)</label><input type="tel" id="mTel" placeholder="656 000 0000"></div>
+            <div><label for="mTel">Teléfono</label><input type="tel" id="mTel" placeholder="656 000 0000"></div>
           </div>
+
+          <!-- PERMISOS GRANULARES DE VOTACIÓN -->
+          <div class="permisos-box" id="bloquePermisosVoto">
+            <label class="perm-item" style="font-weight:800; color:#0500ff;">
+              <input type="checkbox" id="permTodas" checked onchange="toggleListaPermisos()">
+              <span>Puede votar en TODAS las resoluciones</span>
+            </label>
+            <div id="listaPermisosEspecificos" class="permisos-lista oculto"></div>
+          </div>
+
           <div><label for="mFoto">Foto cuadrada 1:1 (JPG o PNG)</label><input type="file" id="mFoto" accept="image/png, image/jpeg"></div>
           <button type="button" class="btn-azul" onclick="guardarMiembroAdmin()">Guardar / Actualizar perfil</button>
           <div id="adminListaMiembros" class="lista-padron" style="margin-top:6px;"></div>
@@ -752,6 +790,33 @@
   <script>
     const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbwTsoSI7lUw_6DDkM2T4LmwKFXfNLXUuA_q4h8IIKuHmiXzyAVTFGFy4UxXTJ7Y0OtqCQ/exec";
 
+    // BASE DE DATOS MAESTRA CEFIX (AUTOCOMPLETADO BIDIRECCIONAL EN PADRÓN)
+    const BASE_MAESTRA_CEFIX = [
+      { id: "CX1",   nombre: "DIEGO ALBERTO ORTIZ DAVALOS",      pin: "7380", tel: "656 797 7930" },
+      { id: "CX2",   nombre: "IAN PABLO REYES RAMÍREZ",          pin: "1533", tel: "656 278 4337" },
+      { id: "CX3",   nombre: "ISABELLA MAPULA ORTIZ",            pin: "3393", tel: "656 341 4460" },
+      { id: "CX5",   nombre: "AZUL MARÍA PADILLA DEL REAL",      pin: "3234", tel: "656 761 2562" },
+      { id: "CX7",   nombre: "KARINA MEDELLIN RODRIGUEZ",        pin: "1708", tel: "656 745 7733" },
+      { id: "CX10",  nombre: "JOSE EDUARDO ANDRADE SUAREZ",      pin: "2007", tel: "656 594 3859" },
+      { id: "CX11",  nombre: "JOB ABRAHAM ESTRELLA DURÁN",       pin: "5983", tel: "656 280 6033" },
+      { id: "CX12",  nombre: "DANIEL AARON ASISTENTE AVILA",     pin: "3028", tel: "656 603 6185" },
+      { id: "CX14",  nombre: "DAFNE LORENA DELGADO LUNA",        pin: "1802", tel: "656 320 4833" },
+      { id: "CX15",  nombre: "JOSUE LEONARDO OLIVA SALAS",       pin: "4321", tel: "656 267 0249" },
+      { id: "CX16",  nombre: "CESAR EMILIANO CUEVAS MORALES",    pin: "3108", tel: "656 127 7410" },
+      { id: "CX17",  nombre: "ANGEL OMAR MINOR ARZATE",          pin: "2906", tel: "656 580 9243" },
+      { id: "CX18",  nombre: "GAEL EDUARDO ALATRISTE DE LIRA",   pin: "1407", tel: "656 426 9161" },
+      { id: "CX19",  nombre: "MILAN JESUS TORRES LARA",          pin: "2643", tel: "656 574 0840" },
+      { id: "CX24",  nombre: "MEXTLI YARETZI BELTRÁN LOYA",      pin: "2016", tel: "656 609 4164" },
+      { id: "CX25",  nombre: "BRISA NAYDELIN SALINAS RODRIGUEZ", pin: "1405", tel: "656 228 1384" },
+      { id: "CX26",  nombre: "DANIA MARIA JIMENEZ ESPINOZA",     pin: "1127", tel: "656 298 4232" },
+      { id: "CX27",  nombre: "DEREK FAVELA LEMUS",               pin: "6595", tel: "656 350 4511" },
+      { id: "CX30",  nombre: "ALEYDIS SUGEY SERVIN TLAZALO",     pin: "1221", tel: "656 644 6594" },
+      { id: "CX31",  nombre: "LUIS EMILIANO LÓPEZ MEZA",         pin: "2606", tel: "656 392 0062" },
+      { id: "CX33",  nombre: "EMMANUEL DOMINGUEZ GARCIA",        pin: "1921", tel: "656 345 5890" },
+      { id: "CX35",  nombre: "ARET AMAIRANY MARTINEZ LEAL",      pin: "2111", tel: "656 436 6257" },
+      { id: "ADMIN", nombre: "COMISIÓN ELECTORAL",               pin: "7615", tel: "656 278 4337" }
+    ];
+
     const PALETA_PAQUETES = [
       { grad: "linear-gradient(120deg, #7c3aed, #a855f7, #6366f1)", bar: "linear-gradient(180deg, #7c3aed, #a855f7)", tint: "rgba(124, 58, 237, 0.08)" },
       { grad: "linear-gradient(120deg, #0284c7, #06b6d4, #38bdf8)", bar: "linear-gradient(180deg, #0284c7, #06b6d4)", tint: "rgba(6, 182, 212, 0.09)" },
@@ -777,6 +842,18 @@
 
     function renderBaliza(tipo) {
       return `<span class="beacon-wrap ${tipo}"><span class="beacon-ring"></span><span class="beacon-ring r2"></span><span class="beacon-core"></span></span>`;
+    }
+
+    function usuarioPuedeVotarEn(s) {
+      if (!usuarioActivo) return false;
+      if (usuarioActivo.rol === "ADMIN") return true;
+      if (usuarioActivo.rol !== "VOTANTE") return false;
+      const p = String(usuarioActivo.permisos || "TODAS").trim().toUpperCase();
+      if (!p || p === "TODAS") return true;
+      const lista = p.split(",").map(x => x.trim()).filter(Boolean);
+      if (lista.includes(s.codigo.toUpperCase())) return true;
+      if (s.paquete && lista.includes("PAQ:" + s.paquete.toUpperCase())) return true;
+      return false;
     }
 
     let usuarioActivo = null, pinActivo = "";
@@ -840,7 +917,7 @@
       if (total === 0) {
         return s.vuelta === 2
           ? { texto: "RECHAZADA", clave: "RECHAZADA", clase: "invalido", pasa2V: false, umbral: 0, baliza: "rojo" }
-          : { texto: "2DA VUELTA", clave: "2DA VUELTA", clase: "segunda", pasa2V: true, umbral: 0, baliza: "indigo" };
+          : { texto: "2DA VUELTA", clave: "2DA VUELTA", clase: "segunda", pasa2V: true, umbral: 0, baliza: "dorado" };
       }
       if (s.conteo.si >= umbral) {
         return { texto: s.vuelta === 2 ? "APROBADA (2V)" : "APROBADA", clave: "APROBADA", clase: "electo", pasa2V: false, umbral, baliza: "" };
@@ -851,12 +928,89 @@
       if (s.vuelta === 2) {
         return { texto: "RECHAZADA (2V)", clave: "RECHAZADA", clase: "invalido", pasa2V: false, umbral, baliza: "rojo" };
       }
-      return { texto: "2DA VUELTA", clave: "2DA VUELTA", clase: "segunda", pasa2V: true, umbral, baliza: "indigo" };
+      return { texto: "2DA VUELTA", clave: "2DA VUELTA", clase: "segunda", pasa2V: true, umbral, baliza: "dorado" };
     }
 
     function extraerSiglaCorta(s) {
       const partes = s.codigo.split("_");
       return s.modo === "PAQUETE" ? (s.paquete || partes[3] || "PAQ") : `#${partes[2] || "0001"}`;
+    }
+
+    /* ================= AUTOCOMPLETADO BASE MAESTRA CEFIX ================= */
+    function poblarDatalistsBase() {
+      document.getElementById('listaBaseIds').innerHTML = BASE_MAESTRA_CEFIX.map(p => `<option value="${p.id}">${p.nombre}</option>`).join('');
+      document.getElementById('listaBaseNombres').innerHTML = BASE_MAESTRA_CEFIX.map(p => `<option value="${p.nombre}">${p.id}</option>`).join('');
+    }
+
+    function sincronizarDesdeId() {
+      const id = document.getElementById('mId').value.trim().toUpperCase();
+      const reg = BASE_MAESTRA_CEFIX.find(p => p.id === id);
+      if (reg) {
+        document.getElementById('mNombre').value = reg.nombre;
+        document.getElementById('mPin').value = reg.pin;
+        document.getElementById('mTel').value = reg.tel;
+      }
+    }
+
+    function sincronizarDesdeNombre() {
+      const nom = document.getElementById('mNombre').value.trim().toUpperCase();
+      const reg = BASE_MAESTRA_CEFIX.find(p => p.nombre.toUpperCase() === nom);
+      if (reg) {
+        document.getElementById('mId').value = reg.id;
+        document.getElementById('mPin').value = reg.pin;
+        document.getElementById('mTel').value = reg.tel;
+      }
+    }
+
+    function toggleBloquePermisosRol() {
+      const esVotante = document.getElementById('mRol').value === "VOTANTE";
+      document.getElementById('bloquePermisosVoto').classList.toggle('oculto', !esVotante);
+    }
+
+    function toggleListaPermisos() {
+      const todas = document.getElementById('permTodas').checked;
+      document.getElementById('listaPermisosEspecificos').classList.toggle('oculto', todas);
+    }
+
+    function renderOpcionesPermisos(seleccionados = []) {
+      const cont = document.getElementById('listaPermisosEspecificos');
+      const paquetes = Array.from(new Set(estado.solicitudes.map(s => s.paquete).filter(Boolean))).sort();
+      const indiv = estado.solicitudes.filter(s => s.modo !== "PAQUETE");
+
+      let html = "";
+      if (paquetes.length) {
+        html += `<div style="font-size:10px; font-weight:900; color:#475569; text-transform:uppercase;">Paquetes completos</div>`;
+        html += paquetes.map(p => {
+          const val = `PAQ:${p}`;
+          return `<label class="perm-item"><input type="checkbox" class="chk-perm-item" value="${escapeHtml(val)}" ${seleccionados.includes(val) ? 'checked' : ''}><span>Paquete <strong>${escapeHtml(p)}</strong></span></label>`;
+        }).join('');
+      }
+      if (indiv.length) {
+        html += `<div style="font-size:10px; font-weight:900; color:#475569; text-transform:uppercase; margin-top:4px;">Solicitudes individuales</div>`;
+        html += indiv.map(s => `<label class="perm-item"><input type="checkbox" class="chk-perm-item" value="${escapeHtml(s.codigo)}" ${seleccionados.includes(s.codigo) ? 'checked' : ''}><span><strong>${escapeHtml(s.codigo)}</strong> · ${escapeHtml(s.titulo)}</span></label>`).join('');
+      }
+      cont.innerHTML = html || `<span style="font-size:11px; color:#64748b;">Publica primero un paquete o solicitud para asignar permisos específicos.</span>`;
+    }
+
+    function cargarMiembroParaEditar(id) {
+      const m = estado.padron.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('mId').value = m.id;
+      document.getElementById('mNombre').value = m.nombre;
+      document.getElementById('mPin').value = m.pin || (BASE_MAESTRA_CEFIX.find(b => b.id === m.id)?.pin || "");
+      document.getElementById('mTel').value = m.tel || "";
+      document.getElementById('mRol').value = m.rol || "VOTANTE";
+      const selCargo = document.getElementById('mCargo');
+      for (const opt of selCargo.options) {
+        if (opt.value.toUpperCase() === m.cargo.toUpperCase()) { selCargo.value = opt.value; break; }
+      }
+      toggleBloquePermisosRol();
+      const esTodas = !m.permisos || m.permisos === "TODAS";
+      document.getElementById('permTodas').checked = esTodas;
+      renderOpcionesPermisos(esTodas ? [] : m.permisos.split(",").map(x => x.trim()));
+      toggleListaPermisos();
+      toast(`Editando perfil de ${m.id}`, "ok");
+      document.getElementById('vistaPadron').scrollIntoView({ behavior: 'smooth' });
     }
 
     async function llamarAPI(payload) {
@@ -967,7 +1121,6 @@
           ? "OPERACIÓN DEL SISTEMA · ADMIN"
           : (esAuditor ? `PERFIL DE AUDITORÍA · ${usuarioActivo.matricula}` : `${usuarioActivo.matricula} · ${usuarioActivo.cargo}`);
 
-        // Configurar barra de pestañas por perfil
         const nav = document.getElementById('navTabs');
         nav.className = "nav-tabs" + (esAdmin ? " cinco" : (esAuditor ? " cuatro" : ""));
         document.getElementById('tabVotar').classList.toggle('oculto', esAuditor);
@@ -1011,7 +1164,7 @@
     function renderizarTodo() {
       const votantes = estado.padron.filter(p => p.rol === "VOTANTE");
       const abiertas = estado.solicitudes.filter(s => s.abierta);
-      const pendientes = abiertas.filter(s => !estado.misVotos[s.codigo]);
+      const pendientes = abiertas.filter(s => usuarioPuedeVotarEn(s) && !estado.misVotos[s.codigo]);
 
       const el1 = document.getElementById('kpiPendientes'), el2 = document.getElementById('kpiActivas'), el3 = document.getElementById('kpiConsejo');
       el1.textContent = usuarioActivo.rol === "VOTANTE" ? pendientes.length : estado.solicitudes.length;
@@ -1023,7 +1176,7 @@
       renderListaSolicitudes();
       renderPublico();
       renderConsejo();
-      if (usuarioActivo.rol === "ADMIN") renderAdmin();
+      if (usuarioActivo.rol === "ADMIN") { renderAdmin(); renderOpcionesPermisos(); }
       if (usuarioActivo.rol === "AUDITOR") { poblarFiltrosAuditoria(); renderAuditoria(); renderBitacora(); }
     }
 
@@ -1031,10 +1184,10 @@
       const cont = document.getElementById('contenedorListaSolicitudes');
       cont.innerHTML = "";
       const esAdmin = usuarioActivo.rol === "ADMIN";
-      const visibles = estado.solicitudes.filter(s => !s.archivada);
+      const visibles = estado.solicitudes.filter(s => !s.archivada && usuarioPuedeVotarEn(s));
 
       if (!visibles.length) {
-        cont.innerHTML = `<div class="bloque-info" style="text-align:center;"><p style="margin:0; font-size:12.5px; color:#475569;">No hay resoluciones recientes. Consulta el histórico en la pestaña Público.</p></div>`;
+        cont.innerHTML = `<div class="bloque-info" style="text-align:center;"><p style="margin:0; font-size:12.5px; color:#475569;">No tienes resoluciones habilitadas para votar en este momento.</p></div>`;
         return;
       }
 
@@ -1126,7 +1279,7 @@
     }
 
     function irASiguienteSolicitud() {
-      const lista = estado.solicitudes.filter(s => !s.archivada);
+      const lista = estado.solicitudes.filter(s => !s.archivada && usuarioPuedeVotarEn(s));
       if (!lista.length) return;
       const idx = solicitudActiva ? lista.findIndex(x => x.codigo === solicitudActiva.codigo) : -1;
       for (let step = 1; step <= lista.length; step++) {
@@ -1208,7 +1361,7 @@
         <details class="historial-v1-box">
           <summary><span>Historial · 1ra Vuelta (${s.conteoV1.total} votos)</span><span>▾</span></summary>
           <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
-            <div style="font-size:11px; color:#312e81; font-weight:700;">SÍ: ${s.conteoV1.si} · NO: ${s.conteoV1.no} · Abstención: ${s.conteoV1.abst}</div>
+            <div style="font-size:11px; color:#78350f; font-weight:700;">SÍ: ${s.conteoV1.si} · NO: ${s.conteoV1.no} · Abstención: ${s.conteoV1.abst}</div>
             ${renderListaVotos(s.votosV1 || [])}
           </div>
         </details>
@@ -1266,7 +1419,6 @@
       const tituloEl = document.getElementById('tituloPublicoLista');
 
       const filtradas = estado.solicitudes.filter(s => {
-        // Si el usuario escribe en el buscador, busca en TODA la base incluyendo archivo
         if (q) {
           const enVotos = s.votos.some(v => v.nombre.includes(q) || v.id.includes(q) || v.cargo.includes(q));
           return s.codigo.includes(q) || s.paquete.includes(q) || s.titulo.toUpperCase().includes(q) || s.presentaNombre.includes(q) || enVotos;
@@ -1304,7 +1456,7 @@
         `).join('');
     }
 
-    /* ================= PERFIL ESPECIALIZADO: AUDITORÍA ================= */
+    /* ================= PERFIL AUDITOR ================= */
     function poblarFiltrosAuditoria() {
       const selPaq = document.getElementById('auditPaquete');
       const valPaq = selPaq.value || "TODOS";
@@ -1360,10 +1512,9 @@
         <div class="audit-stat"><strong>${filtradas.length}</strong><span>Total</span></div>
         <div class="audit-stat"><strong style="color:#15803d;">${aprob}</strong><span>Aprob.</span></div>
         <div class="audit-stat"><strong style="color:#dc2626;">${rech}</strong><span>Rechaz.</span></div>
-        <div class="audit-stat"><strong style="color:#4f46e5;">${seg}</strong><span>2ª Vuelta</span></div>
+        <div class="audit-stat"><strong style="color:#d97706;">${seg}</strong><span>2ª Vuelta</span></div>
       `;
 
-      // Participación por consejero sobre el conjunto filtrado
       const consejeros = estado.padron.filter(p => p.rol === "VOTANTE");
       document.getElementById('auditTablaParticipacion').innerHTML = consejeros.map(c => {
         let si = 0, no = 0, ab = 0;
@@ -1575,13 +1726,23 @@
             file = document.getElementById('mFoto').files[0];
 
       if (!idMiembro || !nombre || !pinMiembro) { toast("ID, nombre y PIN son obligatorios", "err"); return; }
-      mostrarAnimacion("GUARDANDO PERFIL", "Subiendo foto 1:1 a Drive...");
+
+      let permisos = "TODAS";
+      if (rol === "VOTANTE" && !document.getElementById('permTodas').checked) {
+        const sel = Array.from(document.querySelectorAll('.chk-perm-item:checked')).map(c => c.value);
+        if (!sel.length) { toast("Selecciona al menos un paquete o solicitud, o marca TODAS", "err"); return; }
+        permisos = sel.join(",");
+      }
+
+      mostrarAnimacion("GUARDANDO PERFIL", "Actualizando padrón y permisos...");
       try {
         let fotoBase64 = "", fotoMime = "";
         if (file) { const r = await comprimirFoto(file); fotoBase64 = r.base64; fotoMime = r.mime; }
-        const data = await llamarAPI({ accion: "adminGuardarMiembro", matricula: usuarioActivo.matricula, pin: pinActivo, idMiembro, nombre, pinMiembro, cargo, telefono, rol, fotoBase64, fotoMime });
+        const data = await llamarAPI({ accion: "adminGuardarMiembro", matricula: usuarioActivo.matricula, pin: pinActivo, idMiembro, nombre, pinMiembro, cargo, telefono, rol, permisos, fotoBase64, fotoMime });
         if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
         ['mId','mNombre','mPin','mTel','mFoto'].forEach(id => document.getElementById(id).value = "");
+        document.getElementById('permTodas').checked = true;
+        toggleListaPermisos();
         await mostrarExitoVuelo("¡PERFIL GUARDADO!", `${idMiembro} actualizado`);
         aplicarEstado(data);
       } catch (e) { ocultarAnimacion(); toast("Error al guardar miembro", "err"); }
@@ -1598,7 +1759,6 @@
       } catch (e) { ocultarAnimacion(); toast("Error al eliminar", "err"); }
     }
 
-    // PANEL DE CONTROL LIMPIO Y SIN DISTRACCIONES
     function renderAdmin() {
       const listaSol = document.getElementById('adminListaSolicitudes');
       const filtradas = estado.solicitudes.filter(s => {
@@ -1632,22 +1792,30 @@
                   <button type="button" class="btn-quiet" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',30)">+30 min</button>
                   <button type="button" class="btn-quiet" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',720)">+12 h</button>
                   ${s.abierta ? `<button type="button" class="btn-quiet-danger" onclick="adminControlSolicitud('${s.codigo}','cerrar')">Cerrar</button>` : ""}
-                  ${res.pasa2V ? `<button type="button" class="btn-quiet-indigo" onclick="convocarSegundaVuelta('${s.codigo}')">Abrir 2da Vuelta</button>` : ""}
+                  ${res.pasa2V ? `<button type="button" class="btn-quiet-ambar" onclick="convocarSegundaVuelta('${s.codigo}')">Abrir 2da Vuelta</button>` : ""}
                   <button type="button" class="btn-quiet" style="margin-left:auto;" onclick="descargarActaResolucion('${s.codigo}')">Acta PDF</button>
                 </div>
               </div>
             `;
           }).join('');
 
-      document.getElementById('adminListaMiembros').innerHTML = estado.padron.map(m => `
-        <div class="fila-padron">
-          <div style="display:flex; align-items:center; gap:8px;">
-            ${renderFoto(m.foto, m.nombre, "xs")}
-            <div><strong>${escapeHtml(m.id)} · ${escapeHtml(m.nombre)}</strong><div style="font-size:10px; color:#555;">${escapeHtml(m.cargo)} · ${escapeHtml(m.rol)}</div></div>
-          </div>
-          <button type="button" class="btn-quiet-danger" style="padding:4px 10px; font-size:11px;" onclick="eliminarMiembroAdmin('${m.id}')">Eliminar</button>
-        </div>
-      `).join('');
+      document.getElementById('adminListaMiembros').innerHTML = estado.padron.map(m => {
+        const permTxt = (m.rol === "VOTANTE" && m.permisos && m.permisos !== "TODAS") ? ` · Restringido (${m.permisos.split(',').length})` : "";
+        return `
+          <div class="fila-padron">
+            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+              ${renderFoto(m.foto, m.nombre, "xs")}
+              <div style="min-width:0;">
+                <strong style="display:block; font-size:11.5px;">${escapeHtml(m.id)} · ${escapeHtml(m.nombre)}</strong>
+                <div style="font-size:10px; color:#555;">${escapeHtml(m.cargo)} · ${escapeHtml(m.rol)}${escapeHtml(permTxt)}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:5px; flex-shrink:0;">
+              <button type="button" class="btn-quiet" style="padding:4px 8px; font-size:10.5px;" onclick="cargarMiembroParaEditar('${m.id}')">Editar</button>
+              <button type="button" class="btn-quiet-danger" style="padding:4px 8px; font-size:10.5px;" onclick="eliminarMiembroAdmin('${m.id}')">✕</button>
+            </div>
+          </div>`;
+      }).join('');
     }
 
     function descargarActaResolucion(codigo) {
@@ -1751,6 +1919,7 @@
       btn.classList.remove('slime-bounce'); void btn.offsetWidth; btn.classList.add('slime-bounce');
     });
 
+    poblarDatalistsBase();
     mejorarCamposPassword();
     cargarEstadoInicial();
   </script>
