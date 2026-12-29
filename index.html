@@ -34,7 +34,7 @@
     .oculto { display: none !important; }
     .precarga-fuente { position: absolute; opacity: 0; pointer-events: none; font-family: 'Blinker', sans-serif; font-weight: 800; }
 
-    /* TOASTS LIQUID GLASS */
+    /* TOASTS */
     #toastContainer { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 12000; display: flex; flex-direction: column; gap: 8px; width: min(92vw, 380px); pointer-events: none; }
     .toast { padding: 12px 16px; border-radius: 18px; font-size: 13px; font-weight: 700; color: #ffffff; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22); text-align: center; animation: toastIn 0.28s ease-out; }
     .toast.ok { background: linear-gradient(120deg, rgba(22, 163, 74, 0.94), rgba(16, 185, 129, 0.94)); }
@@ -54,9 +54,10 @@
       border-radius: 30px;
       box-shadow: 0 22px 44px rgba(15, 23, 42, 0.09), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.98), inset -1.5px -1.5px 3px rgba(5, 0, 255, 0.05), inset 0 0 26px rgba(255, 255, 255, 0.28);
     }
-    .encabezado-logos { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 16px 22px; }
+    .encabezado-logos { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 16px 22px; }
     .logo-sisei { display: block; max-width: 230px; max-height: 78px; object-fit: contain; border-radius: 10px; user-select: none; }
-    .badge-periodo { display: inline-block; padding: 4px 13px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #0500ff; background: rgba(5, 0, 255, 0.09); border: 1px solid rgba(5, 0, 255, 0.22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8); }
+    .badge-periodo { display: inline-block; padding: 4px 13px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #0500ff; background: rgba(5, 0, 255, 0.09); border: 1px solid rgba(5, 0, 255, 0.22); }
+    .rango-periodo-sub { font-size: 10.5px; font-weight: 600; color: #475569; }
     .contenido-central { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
     .panel { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
 
@@ -89,6 +90,13 @@
     .beacon-wrap.rojo .beacon-ring { border-color: #ffffff; animation-duration: 1.0s; }
     .beacon-wrap.dorado .beacon-core { background: #fef08a; box-shadow: 0 0 10px #fef08a; animation-duration: 1.15s; }
     .beacon-wrap.dorado .beacon-ring { border-color: #ffffff; animation-duration: 1.35s; }
+
+    /* BADGES DE PRIORIDAD */
+    .prio-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2.5px 8px; border-radius: 999px; font-family: 'Blinker', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+    .prio-badge.urgente { background: linear-gradient(120deg, #dc2626, #f97316); color: #ffffff; box-shadow: 0 3px 10px rgba(220, 38, 38, 0.38); border: 1px solid rgba(255,255,255,0.65); }
+    .prio-badge.prioritaria { background: linear-gradient(120deg, #0284c7, #2563eb); color: #ffffff; box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28); border: 1px solid rgba(255,255,255,0.65); }
+    .fila-eleccion.es-urgente { border: 1.5px solid rgba(220, 38, 38, 0.55); background: linear-gradient(135deg, rgba(254, 226, 226, 0.72), rgba(255, 255, 255, 0.78)); box-shadow: 0 10px 22px rgba(220, 38, 38, 0.14), inset 0 1px 0 rgba(255,255,255,0.96); }
+    .res-acordeon.es-urgente { border: 1.5px solid rgba(220, 38, 38, 0.48); }
 
     /* BARRA DE SESIÓN */
     .barra-sesion { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 0, 0, 0.08); padding-bottom: 12px; gap: 8px; }
@@ -125,7 +133,7 @@
     .timer-estado.abierta { background: rgba(22, 163, 74, 0.15); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.38); }
     .timer-estado.inminente, .timer-estado.cerrada { background: rgba(231, 33, 37, 0.14); color: #e72125; border: 1px solid rgba(231, 33, 37, 0.38); }
 
-    /* KPIS REDISEÑADOS (NÚMEROS GRANDES CON RESPLANDOR CRISTALINO) */
+    /* KPIS REDISEÑADOS */
     .resumen-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .dato-resumen {
       position: relative; overflow: hidden;
@@ -135,10 +143,7 @@
       text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px;
       box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06), inset 0 1.5px 0 rgba(255, 255, 255, 1);
     }
-    .dato-resumen::before {
-      content: ""; position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
-      width: 64px; height: 34px; border-radius: 50%; filter: blur(16px); opacity: 0.32; pointer-events: none;
-    }
+    .dato-resumen::before { content: ""; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 64px; height: 34px; border-radius: 50%; filter: blur(16px); opacity: 0.32; pointer-events: none; }
     .dato-resumen.kpi-rojo::before { background: #ef4444; }
     .dato-resumen.kpi-azul::before { background: #0500ff; }
     .dato-resumen.kpi-verde::before { background: #10b981; }
@@ -152,11 +157,7 @@
     .dato-resumen strong.azul { background: linear-gradient(135deg, #0500ff, #0284c7, #38bdf8); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloNumeros 4s ease infinite; }
     .dato-resumen strong.pend { background: linear-gradient(135deg, #b91c1c, #ef4444, #f97316); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     .dato-resumen strong.pop-num { animation: popNumero 0.35s ease-out; }
-    .dato-resumen span {
-      position: relative; display: inline-block; padding: 2px 8px; border-radius: 999px;
-      font-size: 9px; font-weight: 800; color: #334155; text-transform: uppercase; letter-spacing: 0.06em;
-      background: rgba(15, 23, 42, 0.05);
-    }
+    .dato-resumen span { position: relative; display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 9px; font-weight: 800; color: #334155; text-transform: uppercase; letter-spacing: 0.06em; background: rgba(15, 23, 42, 0.05); }
 
     /* CÁPSULA DE PESTAÑAS Y FILTROS */
     .nav-tabs, .filtros-capsula {
@@ -167,38 +168,13 @@
     }
     .nav-tabs.cuatro, .filtros-capsula.cuatro { grid-template-columns: repeat(4, 1fr); }
     .nav-tabs.cinco, .filtros-capsula.cinco { grid-template-columns: repeat(5, 1fr); }
-    .tab-btn, .filtro-pill {
-      padding: 8px 3px; font-size: 10px; font-weight: 800; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      background: rgba(255, 255, 255, 0.62); color: #1e293b;
-      box-shadow: none;
-    }
-    .tab-btn.activo, .filtro-pill.activo {
-      background: linear-gradient(120deg, rgba(5, 0, 255, 0.92), rgba(0, 140, 255, 0.88));
-      color: #ffffff; border-color: rgba(255, 255, 255, 0.52);
-      box-shadow: 0 6px 14px rgba(5, 0, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    }
+    .tab-btn, .filtro-pill { padding: 8px 3px; font-size: 10px; font-weight: 800; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.65); background: rgba(255, 255, 255, 0.62); color: #1e293b; box-shadow: none; }
+    .tab-btn.activo, .filtro-pill.activo { background: linear-gradient(120deg, rgba(5, 0, 255, 0.92), rgba(0, 140, 255, 0.88)); color: #ffffff; border-color: rgba(255, 255, 255, 0.52); box-shadow: 0 6px 14px rgba(5, 0, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
 
     /* CÁPSULA CRISTALINA DE PAQUETE */
-    .paq-chip-cristal {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 2.5px 9px; border-radius: 999px;
-      font-family: 'Blinker', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.05em;
-      text-transform: uppercase; color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-    .paq-chip-suave {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 8px; border-radius: 999px;
-      font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
-      color: #334155; background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.08);
-    }
-    .badge-archivo {
-      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
-      font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
-      background: rgba(100, 116, 139, 0.14); color: #475569;
-    }
+    .paq-chip-cristal { display: inline-flex; align-items: center; gap: 4px; padding: 2.5px 9px; border-radius: 999px; font-family: 'Blinker', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.72); box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+    .paq-chip-suave { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #334155; background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.08); }
+    .badge-archivo { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(100, 116, 139, 0.14); color: #475569; }
 
     /* FILAS DE SOLICITUDES (VISTA VOTAR) */
     .lista-elecciones { display: flex; flex-direction: column; gap: 10px; }
@@ -216,43 +192,22 @@
     /* ACORDEÓN DE RESULTADOS (VISTA PÚBLICO) */
     .res-acordeon {
       position: relative; overflow: hidden;
-      background:
-        radial-gradient(circle at 95% 10%, rgba(255, 255, 255, 0.85), transparent 50%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.80) 0%, rgba(244, 248, 255, 0.60) 100%);
+      background: radial-gradient(circle at 95% 10%, rgba(255, 255, 255, 0.85), transparent 50%), linear-gradient(145deg, rgba(255, 255, 255, 0.80) 0%, rgba(244, 248, 255, 0.60) 100%);
       backdrop-filter: blur(16px) saturate(165%); -webkit-backdrop-filter: blur(16px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.94); border-radius: 20px;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
     }
-    .res-acordeon::before {
-      content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4.5px;
-      border-radius: 0 6px 6px 0;
-      background: var(--paq-grad, linear-gradient(180deg, #0500ff, #00b8ff));
-      box-shadow: 0 0 10px rgba(5, 0, 255, 0.32);
-    }
-
-    /* ESTATUS: APROBADA */
+    .res-acordeon::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4.5px; border-radius: 0 6px 6px 0; background: var(--paq-grad, linear-gradient(180deg, #0500ff, #00b8ff)); box-shadow: 0 0 10px rgba(5, 0, 255, 0.32); }
     .res-acordeon.est-electo::before { background: linear-gradient(180deg, #16a34a, #12f2a1); box-shadow: 0 0 12px rgba(22, 163, 74, 0.42); }
     .res-acordeon.est-electo { background: linear-gradient(145deg, rgba(240, 253, 244, 0.88), rgba(255, 255, 255, 0.68)); border-color: rgba(22, 163, 74, 0.35); }
-
-    /* ESTATUS: 2DA VUELTA (ÁMBAR DORADO REFINADO) */
     .res-acordeon.est-segunda::before { background: linear-gradient(180deg, #b45309, #f59e0b, #fbbf24); box-shadow: 0 0 12px rgba(217, 119, 6, 0.45); }
     .res-acordeon.est-segunda { background: linear-gradient(145deg, rgba(255, 251, 235, 0.92), rgba(254, 243, 199, 0.56)); border-color: rgba(217, 119, 6, 0.45); }
-
-    /* ESTATUS: RECHAZADA (ROJO DRAMÁTICO) */
-    .res-acordeon.est-invalido {
-      background:
-        radial-gradient(circle at 88% 12%, rgba(255, 60, 60, 0.28), transparent 48%),
-        linear-gradient(145deg, rgba(254, 215, 215, 0.92) 0%, rgba(254, 235, 235, 0.84) 55%, rgba(255, 245, 245, 0.88) 100%);
-      border: 1.5px solid rgba(220, 38, 38, 0.72);
-      animation: alertaRojaPulso 2.6s ease-in-out infinite;
-    }
+    .res-acordeon.est-invalido { background: radial-gradient(circle at 88% 12%, rgba(255, 60, 60, 0.28), transparent 48%), linear-gradient(145deg, rgba(254, 215, 215, 0.92) 0%, rgba(254, 235, 235, 0.84) 55%, rgba(255, 245, 245, 0.88) 100%); border: 1.5px solid rgba(220, 38, 38, 0.72); animation: alertaRojaPulso 2.6s ease-in-out infinite; }
     .res-acordeon.est-invalido::before { width: 6px; background: linear-gradient(180deg, #991b1b, #ef4444, #ff2a2a); box-shadow: 0 0 16px rgba(239, 68, 68, 0.85); }
     .res-acordeon.est-invalido .res-sum-tit { color: #7f1d1d; }
     .res-acordeon.est-invalido .res-sum-cod { color: #b91c1c; }
     .res-acordeon.est-invalido .res-sum-meta { color: #991b1b; font-weight: 700; }
-
     .res-acordeon:hover { transform: translateY(-2px); }
     .res-acordeon[open] { transform: none; }
     .res-acordeon summary { list-style: none; cursor: pointer; padding: 13px 14px 11px 18px; display: flex; flex-direction: column; gap: 9px; user-select: none; }
@@ -264,19 +219,15 @@
     .res-sum-tit { font-size: 14px; font-weight: 900; color: #0f172a; line-height: 1.24; letter-spacing: -0.01em; }
     .res-sum-meta { font-size: 11px; font-weight: 600; color: #475569; }
     .res-sum-der { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
-
     .res-chevron-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #334155; background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.08); transition: all 0.2s ease; }
     .res-chevron-arrow { display: inline-block; transition: transform 0.25s ease; }
     .res-acordeon[open] .res-chevron-pill { background: rgba(5, 0, 255, 0.10); color: #0500ff; border-color: rgba(5, 0, 255, 0.20); }
     .res-acordeon[open] .res-chevron-arrow { transform: rotate(180deg); }
-
     .mini-progress-track { width: 100%; height: 4px; border-radius: 999px; background: rgba(15, 23, 42, 0.08); overflow: hidden; display: flex; }
     .mini-seg-si { background: linear-gradient(90deg, #16a34a, #22c55e); height: 100%; transition: width 0.5s ease; }
     .mini-seg-no { background: linear-gradient(90deg, #dc2626, #ff3b3b); height: 100%; transition: width 0.5s ease; }
     .mini-seg-ab { background: #94a3b8; height: 100%; transition: width 0.5s ease; }
-
     .res-detalle { padding: 12px 14px 14px 18px; display: flex; flex-direction: column; gap: 9px; border-top: 1px dashed rgba(15, 23, 42, 0.12); background: linear-gradient(180deg, rgba(255, 255, 255, 0.50), rgba(248, 250, 252, 0.78)); animation: desplegarDetalle 0.24s ease-out; }
-
     .historial-v1-box { background: rgba(255, 251, 235, 0.72); border: 1px solid rgba(217, 119, 6, 0.28); border-radius: 14px; padding: 9px 11px; font-size: 11.5px; }
     .historial-v1-box summary { cursor: pointer; font-weight: 800; color: #92400e; list-style: none; display: flex; justify-content: space-between; align-items: center; }
 
@@ -291,13 +242,13 @@
     .ctrl-pill.electo { background: rgba(22, 163, 74, 0.12); color: #15803d; }
     .ctrl-pill.invalido { background: rgba(220, 38, 38, 0.11); color: #b91c1c; }
     .ctrl-pill.segunda { background: rgba(217, 119, 6, 0.15); color: #92400e; }
-
-    .ctrl-actions { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid rgba(15, 23, 42, 0.06); }
+    .ctrl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding-top: 6px; border-top: 1px solid rgba(15, 23, 42, 0.06); }
     .btn-quiet { padding: 6px 11px; font-size: 11.5px; font-weight: 700; border-radius: 10px; border: 1px solid rgba(15, 23, 42, 0.10); background: rgba(248, 250, 252, 0.9); color: #1e293b; box-shadow: none; backdrop-filter: none; }
     .btn-quiet:hover { background: #ffffff; border-color: rgba(5, 0, 255, 0.3); color: #0500ff; transform: translateY(-1px); }
     .btn-quiet-danger { padding: 6px 11px; font-size: 11.5px; font-weight: 700; border-radius: 10px; border: 1px solid rgba(220, 38, 38, 0.24); background: rgba(254, 242, 242, 0.9); color: #b91c1c; box-shadow: none; backdrop-filter: none; }
     .btn-quiet-danger:hover { background: #dc2626; color: #ffffff; }
     .btn-quiet-ambar { padding: 6px 12px; font-size: 11.5px; font-weight: 800; border-radius: 10px; border: 1px solid rgba(180, 83, 9, 0.35); background: linear-gradient(120deg, #b45309, #d97706); color: #ffffff; box-shadow: 0 4px 10px rgba(180, 83, 9, 0.24); }
+    .sel-prio-mini { width: auto !important; padding: 5px 8px !important; font-size: 11px !important; font-weight: 700; border-radius: 10px !important; background: rgba(248,250,252,0.95) !important; border: 1px solid rgba(15,23,42,0.12) !important; }
 
     /* PERMISOS DE VOTACIÓN EN PADRÓN */
     .permisos-box { background: rgba(255, 255, 255, 0.68); border: 1px solid rgba(5, 0, 255, 0.16); border-radius: 16px; padding: 11px 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -312,7 +263,7 @@
     .audit-stat strong { display: block; font-family: 'Blinker', sans-serif; font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1; }
     .audit-stat span { display: block; font-size: 9px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-top: 2px; }
 
-    /* MARCO DE FOTO LIQUID GLASS */
+    /* MARCO DE FOTO */
     .foto-glass-marco { padding: 5px; border-radius: 18px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(219, 234, 254, 0.48)); border: 1.5px solid rgba(255, 255, 255, 0.96); box-shadow: 0 8px 18px rgba(5, 0, 255, 0.10); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .foto-glass-marco img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; display: block; }
     .foto-glass-marco.xs img { width: 34px; height: 34px; border-radius: 9px; }
@@ -323,7 +274,7 @@
     .foto-glass-marco.mini .foto-glass-ini { width: 52px; height: 52px; font-size: 19px; border-radius: 11px; }
     .foto-glass-marco.lg .foto-glass-ini { width: 76px; height: 76px; font-size: 26px; border-radius: 14px; }
 
-    /* TARJETAS DE VOTO (SÍ / NO) */
+    /* TARJETAS DE VOTO */
     .grid-candidatos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .card-candidato { background: rgba(255, 255, 255, 0.42); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 20px; padding: 10px; text-align: center; cursor: pointer; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06), inset 1px 1px 2px rgba(255, 255, 255, 0.92); transition: transform 0.2s ease, filter 0.2s ease; }
     .card-candidato:hover { transform: translateY(-2px); filter: brightness(1.04); }
@@ -368,7 +319,7 @@
     .btn-ojo { position: absolute; right: 8px; z-index: 3; width: 34px; height: 34px; padding: 0; border-radius: 999px; border: none; background: transparent; color: #334155; display: flex; align-items: center; justify-content: center; box-shadow: none; backdrop-filter: none; }
     .btn-password-clear { position: absolute; right: 44px; z-index: 3; width: 28px; height: 28px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.9); border: 1px solid rgba(15,23,42,0.12); color: #475569; font-size: 17px; line-height: 1; }
 
-    /* BOTONES LIQUID GLASS + POLVO CÓSMICO */
+    /* BOTONES */
     button { position: relative; overflow: hidden; padding: 13px 18px; border-radius: 999px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; backdrop-filter: blur(16px) saturate(165%); -webkit-backdrop-filter: blur(16px) saturate(165%); -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease; }
     button:hover { transform: scale(1.02) translateY(-1px); filter: brightness(1.04); }
     button.slime-bounce { animation: reboteSlime 0.52s cubic-bezier(0.25, 1, 0.5, 1); }
@@ -392,6 +343,7 @@
 
     .lista-padron { max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
     .fila-padron { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 8px 10px; border-radius: 13px; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03); gap: 8px; }
+    .fila-padron.baja { opacity: 0.65; background: rgba(254, 242, 242, 0.78); border-color: rgba(220, 38, 38, 0.25); }
     .badge-voto { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; flex-shrink: 0; }
     .badge-voto.si { background: rgba(22, 163, 74, 0.16); color: #15803d; }
     .badge-voto.no { background: rgba(231, 33, 37, 0.15); color: #e72125; }
@@ -447,7 +399,8 @@
 
   <header class="encabezado-logos">
     <img src="logo-sisei.png" alt="SISEI" class="logo-sisei" onerror="const r=['logo-sisei.jpg','LOGO-SISEI.png','LOGO-SISEI.JPG']; const i=Number(this.dataset.i||0); if(i<r.length){this.dataset.i=i+1; this.src=r[i];}else{this.style.display='none';}">
-    <span class="badge-periodo">Consejo Directivo · Resoluciones CODI</span>
+    <span class="badge-periodo" id="badgePeriodoHeader">Consejo Directivo · Periodo --</span>
+    <span class="rango-periodo-sub" id="rangoPeriodoHeader"></span>
   </header>
 
   <main class="contenido-central">
@@ -566,7 +519,7 @@
       <!-- 3. VISTA CONSEJO -->
       <div id="vistaConsejo" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
-          <h4>Padrón del Consejo Directivo</h4>
+          <h4 id="tituloConsejoPeriodo">Padrón Activo del Consejo Directivo</h4>
           <div id="gridConsejoDirectivo" class="grid-candidatos"></div>
         </div>
       </div>
@@ -604,6 +557,11 @@
         <details class="bloque-info">
           <summary style="cursor:pointer; font-size:12px; font-weight:900; color:#0500ff; text-transform:uppercase; list-style:none;">▾ Participación por Consejero (Resumen)</summary>
           <div id="auditTablaParticipacion" class="lista-padron" style="margin-top:8px;"></div>
+        </details>
+
+        <details class="bloque-info">
+          <summary style="cursor:pointer; font-size:12px; font-weight:900; color:#0500ff; text-transform:uppercase; list-style:none;">▾ Historial de Cargos y Bajas por Periodo</summary>
+          <div id="auditHistorialCargos" class="lista-padron" style="margin-top:8px;"></div>
         </details>
 
         <div class="bloque-info">
@@ -661,15 +619,35 @@
           <button type="button" class="filtro-pill" onclick="setFiltroControl('ARCHIVO', this)">Archivo</button>
         </div>
         <div class="bloque-info">
-          <h4>Gestión de Resoluciones y Actas</h4>
+          <h4>Gestión de Resoluciones, Prioridad y Actas</h4>
           <div id="adminListaSolicitudes" style="display:flex; flex-direction:column; gap:9px;"></div>
         </div>
       </div>
 
-      <!-- 8. ADMIN · PADRÓN (CON BASE DE DATOS PRECARGADA + PERMISOS GRANULARES) -->
+      <!-- 8. ADMIN · PADRÓN POR PERIODO -->
       <div id="vistaPadron" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
-          <h4>Registrar Miembro o Perfil (Foto 1:1)</h4>
+          <h4>Registrar / Programar Cargo por Periodo</h4>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div>
+              <label for="mPeriodo">Periodo CEFIX</label>
+              <select id="mPeriodo">
+                <option value="26-2">26-2 (1 Jul – 31 Dic 2026)</option>
+                <option value="27-1">27-1 (1 Ene – 30 Jun 2027)</option>
+                <option value="27-2">27-2 (1 Jul – 31 Dic 2027)</option>
+                <option value="GLOBAL">GLOBAL (Admin / Auditor)</option>
+              </select>
+            </div>
+            <div>
+              <label for="mRol">Rol en SISEI</label>
+              <select id="mRol" onchange="toggleBloquePermisosRol()">
+                <option value="VOTANTE">VOTANTE (Consejero)</option>
+                <option value="AUDITOR">AUDITOR (Consultas)</option>
+                <option value="ADMIN">ADMIN (Operador)</option>
+              </select>
+            </div>
+          </div>
 
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <div>
@@ -677,10 +655,7 @@
               <input type="text" id="mId" list="listaBaseIds" placeholder="EJ. CX2" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase(); sincronizarDesdeId()" onchange="sincronizarDesdeId()">
               <datalist id="listaBaseIds"></datalist>
             </div>
-            <div>
-              <label for="mPin">PIN</label>
-              <input type="text" id="mPin" placeholder="Ej. 1533" maxlength="6">
-            </div>
+            <div><label for="mPin">PIN</label><input type="text" id="mPin" placeholder="Ej. 1533" maxlength="6"></div>
           </div>
 
           <div>
@@ -714,18 +689,10 @@
           </div>
 
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <div>
-              <label for="mRol">Rol en SISEI</label>
-              <select id="mRol" onchange="toggleBloquePermisosRol()">
-                <option value="VOTANTE">VOTANTE (Consejero)</option>
-                <option value="AUDITOR">AUDITOR (Consultas)</option>
-                <option value="ADMIN">ADMIN (Operador)</option>
-              </select>
-            </div>
             <div><label for="mTel">Teléfono</label><input type="tel" id="mTel" placeholder="656 000 0000"></div>
+            <div><label for="mFoto">Foto 1:1 (JPG/PNG)</label><input type="file" id="mFoto" accept="image/png, image/jpeg"></div>
           </div>
 
-          <!-- PERMISOS GRANULARES DE VOTACIÓN -->
           <div class="permisos-box" id="bloquePermisosVoto">
             <label class="perm-item" style="font-weight:800; color:#0500ff;">
               <input type="checkbox" id="permTodas" checked onchange="toggleListaPermisos()">
@@ -734,10 +701,25 @@
             <div id="listaPermisosEspecificos" class="permisos-lista oculto"></div>
           </div>
 
-          <div><label for="mFoto">Foto cuadrada 1:1 (JPG o PNG)</label><input type="file" id="mFoto" accept="image/png, image/jpeg"></div>
-          <button type="button" class="btn-azul" onclick="guardarMiembroAdmin()">Guardar / Actualizar perfil</button>
-          <div id="adminListaMiembros" class="lista-padron" style="margin-top:6px;"></div>
+          <button type="button" class="btn-azul" onclick="guardarMiembroAdmin()">Guardar / Programar perfil</button>
+
+          <div style="margin-top:6px;">
+            <label for="filtroPeriodoPadron">Ver padrón del periodo:</label>
+            <select id="filtroPeriodoPadron" onchange="renderAdmin()">
+              <option value="TODOS">Todos los periodos</option>
+              <option value="26-2">Periodo 26-2</option>
+              <option value="27-1">Periodo 27-1 (1 Ene – 30 Jun 2027)</option>
+              <option value="27-2">Periodo 27-2 (1 Jul – 31 Dic 2027)</option>
+              <option value="GLOBAL">GLOBAL (Admin / Auditor)</option>
+            </select>
+          </div>
+          <div id="adminListaMiembros" class="lista-padron"></div>
         </div>
+
+        <details class="bloque-info">
+          <summary style="cursor:pointer; font-size:12px; font-weight:900; color:#0500ff; text-transform:uppercase; list-style:none;">▾ Historial de Cargos y Bajas</summary>
+          <div id="adminHistorialCargos" class="lista-padron" style="margin-top:8px;"></div>
+        </details>
       </div>
     </section>
   </main>
@@ -790,7 +772,6 @@
   <script>
     const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbwTsoSI7lUw_6DDkM2T4LmwKFXfNLXUuA_q4h8IIKuHmiXzyAVTFGFy4UxXTJ7Y0OtqCQ/exec";
 
-    // BASE DE DATOS MAESTRA CEFIX (AUTOCOMPLETADO BIDIRECCIONAL EN PADRÓN)
     const BASE_MAESTRA_CEFIX = [
       { id: "CX1",   nombre: "DIEGO ALBERTO ORTIZ DAVALOS",      pin: "7380", tel: "656 797 7930" },
       { id: "CX2",   nombre: "IAN PABLO REYES RAMÍREZ",          pin: "1533", tel: "656 278 4337" },
@@ -826,6 +807,23 @@
       { grad: "linear-gradient(120deg, #4338ca, #6366f1, #818cf8)", bar: "linear-gradient(180deg, #4338ca, #818cf8)", tint: "rgba(99, 102, 241, 0.09)" }
     ];
 
+    const PESO_PRIORIDAD = { URGENTE: 3, PRIORITARIA: 2, NORMAL: 1 };
+
+    function ordenarPorPrioridad(lista) {
+      return lista.slice().sort((a, b) => {
+        const pa = PESO_PRIORIDAD[a.prioridad] || 1;
+        const pb = PESO_PRIORIDAD[b.prioridad] || 1;
+        if (pb !== pa) return pb - pa;
+        return 0;
+      });
+    }
+
+    function renderBadgePrioridad(prio) {
+      if (prio === "URGENTE") return `<span class="prio-badge urgente">⚡ URGENTE</span>`;
+      if (prio === "PRIORITARIA") return `<span class="prio-badge prioritaria">★ PRIORITARIA</span>`;
+      return "";
+    }
+
     function obtenerEstiloPaquete(clave) {
       if (!clave) return null;
       let hash = 0;
@@ -857,7 +855,7 @@
     }
 
     let usuarioActivo = null, pinActivo = "";
-    let estado = { padron: [], solicitudes: [], misVotos: {}, bitacora: [] };
+    let estado = { periodoActual: "26-2", periodoRango: "", padron: [], solicitudes: [], misVotos: {}, bitacora: [], historialCargos: [] };
     let solicitudActiva = null, votoPendiente = null;
     let filtroPublico = "RECIENTES", filtroControl = "ACTIVAS";
 
@@ -906,7 +904,6 @@
 
     function ocultarAnimacion() { document.getElementById('overlayAnimacion').classList.add('oculto'); }
 
-    // REGLA OFICIAL DE DOS TERCERAS PARTES (2/3) Y SEGUNDA VUELTA
     function evaluarResolucion(s) {
       const total = s.conteo.total;
       const umbral = total > 0 ? Math.ceil((2 * total) / 3) : 0;
@@ -936,7 +933,7 @@
       return s.modo === "PAQUETE" ? (s.paquete || partes[3] || "PAQ") : `#${partes[2] || "0001"}`;
     }
 
-    /* ================= AUTOCOMPLETADO BASE MAESTRA CEFIX ================= */
+    /* ================= AUTOCOMPLETADO BASE MAESTRA ================= */
     function poblarDatalistsBase() {
       document.getElementById('listaBaseIds').innerHTML = BASE_MAESTRA_CEFIX.map(p => `<option value="${p.id}">${p.nombre}</option>`).join('');
       document.getElementById('listaBaseNombres').innerHTML = BASE_MAESTRA_CEFIX.map(p => `<option value="${p.nombre}">${p.id}</option>`).join('');
@@ -963,8 +960,11 @@
     }
 
     function toggleBloquePermisosRol() {
-      const esVotante = document.getElementById('mRol').value === "VOTANTE";
+      const rol = document.getElementById('mRol').value;
+      const esVotante = rol === "VOTANTE";
       document.getElementById('bloquePermisosVoto').classList.toggle('oculto', !esVotante);
+      if (!esVotante) document.getElementById('mPeriodo').value = "GLOBAL";
+      else if (document.getElementById('mPeriodo').value === "GLOBAL") document.getElementById('mPeriodo').value = estado.periodoActual;
     }
 
     function toggleListaPermisos() {
@@ -992,9 +992,10 @@
       cont.innerHTML = html || `<span style="font-size:11px; color:#64748b;">Publica primero un paquete o solicitud para asignar permisos específicos.</span>`;
     }
 
-    function cargarMiembroParaEditar(id) {
-      const m = estado.padron.find(x => x.id === id);
+    function cargarMiembroParaEditar(id, periodo) {
+      const m = estado.padron.find(x => x.id === id && x.periodo === periodo);
       if (!m) return;
+      document.getElementById('mPeriodo').value = m.periodo || estado.periodoActual;
       document.getElementById('mId').value = m.id;
       document.getElementById('mNombre').value = m.nombre;
       document.getElementById('mPin').value = m.pin || (BASE_MAESTRA_CEFIX.find(b => b.id === m.id)?.pin || "");
@@ -1009,7 +1010,7 @@
       document.getElementById('permTodas').checked = esTodas;
       renderOpcionesPermisos(esTodas ? [] : m.permisos.split(",").map(x => x.trim()));
       toggleListaPermisos();
-      toast(`Editando perfil de ${m.id}`, "ok");
+      toast(`Editando ${m.id} (${m.periodo})`, "ok");
       document.getElementById('vistaPadron').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -1023,10 +1024,17 @@
     }
 
     function aplicarEstado(data) {
+      estado.periodoActual = data.periodoActual || "26-2";
+      estado.periodoRango = data.periodoRango || "";
       estado.padron = data.padron || [];
       estado.solicitudes = data.solicitudes || [];
       estado.misVotos = data.misVotos || {};
       estado.bitacora = data.bitacora || [];
+      estado.historialCargos = data.historialCargos || [];
+
+      document.getElementById('badgePeriodoHeader').textContent = `Consejo Directivo · Periodo ${estado.periodoActual}`;
+      document.getElementById('rangoPeriodoHeader').textContent = estado.periodoRango;
+
       actualizarRelojesUI();
       if (usuarioActivo) renderizarTodo();
     }
@@ -1047,6 +1055,7 @@
         if (usuarioActivo) {
           const data = await llamarAPI({ accion: "login", matricula: usuarioActivo.matricula, pin: pinActivo });
           if (data.ok) { usuarioActivo = data.usuario; aplicarEstado(data); }
+          else { toast(data.mensaje, "err"); cerrarSesion(); }
         } else await cargarEstadoInicial();
       } catch (e) { if (!silencioso) toast("Error al sincronizar", "err"); }
       finally { if (btn && !silencioso) { btn.disabled = false; btn.textContent = "↻"; } }
@@ -1118,7 +1127,7 @@
         document.getElementById('fotoUsuarioActivo').innerHTML = renderFoto(usuarioActivo.foto, usuarioActivo.nombre);
         document.getElementById('nombreUsuarioActivo').textContent = esAdmin ? "ADMINISTRACIÓN SISEI" : usuarioActivo.nombre;
         document.getElementById('metaUsuarioActivo').textContent = esAdmin
-          ? "OPERACIÓN DEL SISTEMA · ADMIN"
+          ? `OPERACIÓN DEL SISTEMA · ${data.periodoActual}`
           : (esAuditor ? `PERFIL DE AUDITORÍA · ${usuarioActivo.matricula}` : `${usuarioActivo.matricula} · ${usuarioActivo.cargo}`);
 
         const nav = document.getElementById('navTabs');
@@ -1161,8 +1170,12 @@
       volverALista();
     }
 
+    function obtenerConsejerosActivosPeriodo() {
+      return estado.padron.filter(p => p.rol === "VOTANTE" && p.estatus === "ACTIVO" && p.periodo === estado.periodoActual);
+    }
+
     function renderizarTodo() {
-      const votantes = estado.padron.filter(p => p.rol === "VOTANTE");
+      const votantesActivos = obtenerConsejerosActivosPeriodo();
       const abiertas = estado.solicitudes.filter(s => s.abierta);
       const pendientes = abiertas.filter(s => usuarioPuedeVotarEn(s) && !estado.misVotos[s.codigo]);
 
@@ -1170,7 +1183,7 @@
       el1.textContent = usuarioActivo.rol === "VOTANTE" ? pendientes.length : estado.solicitudes.length;
       document.getElementById('lblKpi1').textContent = usuarioActivo.rol === "VOTANTE" ? "Por votar" : "Total";
       el2.textContent = abiertas.length;
-      el3.textContent = votantes.length;
+      el3.textContent = votantesActivos.length;
       animarPop(el1); animarPop(el2); animarPop(el3);
 
       renderListaSolicitudes();
@@ -1184,7 +1197,7 @@
       const cont = document.getElementById('contenedorListaSolicitudes');
       cont.innerHTML = "";
       const esAdmin = usuarioActivo.rol === "ADMIN";
-      const visibles = estado.solicitudes.filter(s => !s.archivada && usuarioPuedeVotarEn(s));
+      const visibles = ordenarPorPrioridad(estado.solicitudes.filter(s => !s.archivada && usuarioPuedeVotarEn(s)));
 
       if (!visibles.length) {
         cont.innerHTML = `<div class="bloque-info" style="text-align:center;"><p style="margin:0; font-size:12.5px; color:#475569;">No tienes resoluciones habilitadas para votar en este momento.</p></div>`;
@@ -1195,15 +1208,15 @@
         const yaVoto = Boolean(estado.misVotos[s.codigo]);
         const paqSt = s.modo === "PAQUETE" ? obtenerEstiloPaquete(s.paquete) : null;
         const fila = document.createElement('div');
-        fila.className = `fila-eleccion ${yaVoto ? 'votada' : ''}`;
-        if (paqSt && !yaVoto) fila.style.background = `linear-gradient(135deg, ${paqSt.tint}, rgba(255,255,255,0.68))`;
+        fila.className = `fila-eleccion ${yaVoto ? 'votada' : ''} ${s.prioridad === 'URGENTE' && !yaVoto ? 'es-urgente' : ''}`;
+        if (paqSt && !yaVoto && s.prioridad !== 'URGENTE') fila.style.background = `linear-gradient(135deg, ${paqSt.tint}, rgba(255,255,255,0.68))`;
 
         const sigla = extraerSiglaCorta(s);
         const etiquetaSub = esAdmin
           ? `${s.codigo} · ${s.abierta ? 'Abierta' : 'Cerrada'}`
           : (yaVoto ? `✓ Votado (${s.vuelta}V): ${estado.misVotos[s.codigo].voto}` : (s.abierta ? `${s.codigo} · Pendiente` : `${s.codigo} · Cerrada`));
 
-        const btnClase = esAdmin ? 'btn-cristal' : (yaVoto ? 'btn-verde' : (s.abierta ? 'btn-azul' : 'btn-cristal'));
+        const btnClase = esAdmin ? 'btn-cristal' : (yaVoto ? 'btn-verde' : (s.abierta ? (s.prioridad === 'URGENTE' ? 'btn-critico' : 'btn-azul') : 'btn-cristal'));
         const btnTexto = esAdmin ? 'Vista previa' : (yaVoto ? 'Votado' : (s.abierta ? 'Votar' : 'Cerrada'));
         const disabled = !esAdmin && (yaVoto || !s.abierta);
 
@@ -1211,7 +1224,10 @@
           <div class="eleccion-id">
             <div class="sigla-badge">${escapeHtml(sigla)}<span class="sigla-equis"><span>✕</span><span>✕</span><span>✕</span></span></div>
             <div style="min-width:0;">
-              ${s.modo === "PAQUETE" ? `<div style="margin-bottom:2px;">${renderBadgePaquete(s.paquete)}</div>` : ""}
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:2px;">
+                ${renderBadgePrioridad(s.prioridad)}
+                ${s.modo === "PAQUETE" ? renderBadgePaquete(s.paquete) : ""}
+              </div>
               <div class="eleccion-nombre">${escapeHtml(s.titulo)}${s.vuelta === 2 ? ' (2ª Vuelta)' : ''}</div>
               <div class="eleccion-sub">${escapeHtml(etiquetaSub)}</div>
             </div>
@@ -1245,7 +1261,10 @@
                 <strong style="font-size:12.5px; color:#0f172a;">${escapeHtml(s.presentaNombre)}</strong>
               </div>
             </div>
-            ${s.modo === "PAQUETE" ? renderBadgePaquete(s.paquete) : ""}
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              ${renderBadgePrioridad(s.prioridad)}
+              ${s.modo === "PAQUETE" ? renderBadgePaquete(s.paquete) : ""}
+            </div>
           </div>
           <div style="font-size:15px; font-weight:900; color:#000000; line-height:1.25;">${escapeHtml(s.titulo)}${s.vuelta === 2 ? ' · 2DA VUELTA DEFINITIVA' : ''}</div>
           <div style="font-size:12.5px; color:#1e293b; white-space:pre-wrap; background:rgba(255,255,255,0.68); padding:10px 12px; border-radius:12px;">${escapeHtml(s.descripcion)}</div>
@@ -1279,7 +1298,7 @@
     }
 
     function irASiguienteSolicitud() {
-      const lista = estado.solicitudes.filter(s => !s.archivada && usuarioPuedeVotarEn(s));
+      const lista = ordenarPorPrioridad(estado.solicitudes.filter(s => !s.archivada && usuarioPuedeVotarEn(s)));
       if (!lista.length) return;
       const idx = solicitudActiva ? lista.findIndex(x => x.codigo === solicitudActiva.codigo) : -1;
       for (let step = 1; step <= lista.length; step++) {
@@ -1368,17 +1387,18 @@
       ` : "";
 
       return `
-        <details class="res-acordeon est-${res.clase}" ${styleExtra}>
+        <details class="res-acordeon est-${res.clase} ${s.prioridad === 'URGENTE' ? 'es-urgente' : ''}" ${styleExtra}>
           <summary>
             <div class="res-sum-top">
               <div class="res-sum-izq">
                 <div class="res-cod-row">
+                  ${renderBadgePrioridad(s.prioridad)}
                   <span class="res-sum-cod">${escapeHtml(s.codigo)}</span>
                   ${s.modo === 'PAQUETE' ? renderBadgePaquete(s.paquete) : ''}
                   ${s.archivada ? `<span class="badge-archivo">Archivada</span>` : ''}
                 </div>
                 <span class="res-sum-tit">${escapeHtml(s.titulo)}</span>
-                <span class="res-sum-meta">${s.vuelta === 2 ? '2ª Vuelta · ' : ''}${s.conteo.total} ${s.conteo.total === 1 ? 'voto' : 'votos'} · Req. 2/3 (${res.umbral || '—'})</span>
+                <span class="res-sum-meta">${s.periodo ? `Per. ${s.periodo} · ` : ''}${s.vuelta === 2 ? '2ª Vuelta · ' : ''}${s.conteo.total} ${s.conteo.total === 1 ? 'voto' : 'votos'} · Req. 2/3 (${res.umbral || '—'})</span>
               </div>
               <div class="res-sum-der">
                 <span class="cartel-estado ${res.clase}">${res.baliza ? renderBaliza(res.baliza) : ''}${res.texto}</span>
@@ -1418,10 +1438,10 @@
       const q = (document.getElementById('buscadorPublico')?.value || "").trim().toUpperCase();
       const tituloEl = document.getElementById('tituloPublicoLista');
 
-      const filtradas = estado.solicitudes.filter(s => {
+      let filtradas = estado.solicitudes.filter(s => {
         if (q) {
           const enVotos = s.votos.some(v => v.nombre.includes(q) || v.id.includes(q) || v.cargo.includes(q));
-          return s.codigo.includes(q) || s.paquete.includes(q) || s.titulo.toUpperCase().includes(q) || s.presentaNombre.includes(q) || enVotos;
+          return s.codigo.includes(q) || s.paquete.includes(q) || s.titulo.toUpperCase().includes(q) || s.presentaNombre.includes(q) || s.prioridad.includes(q) || enVotos;
         }
         if (filtroPublico === "ARCHIVO") return s.archivada;
         if (s.archivada) return false;
@@ -1430,6 +1450,7 @@
         if (filtroPublico === "PAQUETE") return s.modo === "PAQUETE";
         return true;
       });
+      filtradas = ordenarPorPrioridad(filtradas);
 
       tituloEl.textContent = q
         ? `Resultados en Base Histórica (${filtradas.length})`
@@ -1444,9 +1465,10 @@
 
     function renderConsejo() {
       const grid = document.getElementById('gridConsejoDirectivo');
-      const miembros = estado.padron.filter(p => p.rol === "VOTANTE");
+      document.getElementById('tituloConsejoPeriodo').textContent = `Consejo Directivo Activo · Periodo ${estado.periodoActual}`;
+      const miembros = obtenerConsejerosActivosPeriodo();
       grid.innerHTML = !miembros.length
-        ? `<p style="grid-column:1/-1; font-size:12px; color:#555; text-align:center;">Sin consejeros registrados.</p>`
+        ? `<p style="grid-column:1/-1; font-size:12px; color:#555; text-align:center;">Sin consejeros activos en el periodo ${estado.periodoActual}.</p>`
         : miembros.map(m => `
           <div class="card-candidato solo-preview" style="align-items:center;">
             ${renderFoto(m.foto, m.nombre, "lg")}
@@ -1454,6 +1476,21 @@
             <div style="font-size:10.5px; font-weight:700; color:#0500ff;">${escapeHtml(m.cargo)}</div>
           </div>
         `).join('');
+    }
+
+    function renderHistorialCargosHtml() {
+      const lista = estado.historialCargos || [];
+      if (!lista.length) return `<p style="margin:0; font-size:12px; color:#64748b; text-align:center;">Sin movimientos históricos de cargos aún.</p>`;
+      return lista.map(h => `
+        <div class="fila-padron ${h.estatus === 'BAJA' ? 'baja' : ''}" style="flex-direction:column; align-items:flex-start; gap:3px;">
+          <div style="display:flex; justify-content:space-between; width:100%; font-size:10.5px;">
+            <strong style="color:${h.estatus === 'BAJA' ? '#dc2626' : '#0500ff'};">${escapeHtml(h.id)} · ${escapeHtml(h.periodo)} · ${escapeHtml(h.estatus)}</strong>
+            <span style="color:#64748b;">${new Date(h.fecha).toLocaleDateString('es-MX')}</span>
+          </div>
+          <div style="font-size:11.5px; font-weight:700; color:#0f172a;">${escapeHtml(h.nombre)} — ${escapeHtml(h.cargo)}</div>
+          ${h.motivo ? `<div style="font-size:10.5px; color:#475569;">Nota: ${escapeHtml(h.motivo)}</div>` : ''}
+        </div>
+      `).join('');
     }
 
     /* ================= PERFIL AUDITOR ================= */
@@ -1467,9 +1504,10 @@
 
       const selCons = document.getElementById('auditConsejero');
       const valCons = selCons.value || "TODOS";
-      const consejeros = estado.padron.filter(p => p.rol === "VOTANTE");
+      const unicos = {};
+      estado.padron.filter(p => p.rol === "VOTANTE").forEach(c => { unicos[c.id] = c; });
       selCons.innerHTML = `<option value="TODOS">— Todos los consejeros —</option>` +
-        consejeros.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.id)} · ${escapeHtml(c.nombre)} (${escapeHtml(c.cargo)})</option>`).join('');
+        Object.values(unicos).map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.id)} · ${escapeHtml(c.nombre)}</option>`).join('');
       selCons.value = valCons;
     }
 
@@ -1480,7 +1518,7 @@
       const cons = document.getElementById('auditConsejero')?.value || "TODOS";
       const incArch = document.getElementById('auditIncluirArchivo')?.checked ?? true;
 
-      return estado.solicitudes.filter(s => {
+      return ordenarPorPrioridad(estado.solicitudes.filter(s => {
         if (!incArch && s.archivada) return false;
         if (paq === "INDIVIDUAL" && s.modo !== "INDIVIDUAL") return false;
         if (paq !== "TODOS" && paq !== "INDIVIDUAL" && s.paquete !== paq) return false;
@@ -1495,7 +1533,7 @@
           if (!(s.codigo.includes(q) || s.titulo.toUpperCase().includes(q) || s.descripcion.toUpperCase().includes(q) || s.paquete.includes(q) || enVotos)) return false;
         }
         return true;
-      });
+      }));
     }
 
     function renderAuditoria() {
@@ -1515,7 +1553,7 @@
         <div class="audit-stat"><strong style="color:#d97706;">${seg}</strong><span>2ª Vuelta</span></div>
       `;
 
-      const consejeros = estado.padron.filter(p => p.rol === "VOTANTE");
+      const consejeros = obtenerConsejerosActivosPeriodo();
       document.getElementById('auditTablaParticipacion').innerHTML = consejeros.map(c => {
         let si = 0, no = 0, ab = 0;
         filtradas.forEach(s => {
@@ -1534,6 +1572,7 @@
           </div>`;
       }).join('');
 
+      document.getElementById('auditHistorialCargos').innerHTML = renderHistorialCargosHtml();
       document.getElementById('auditResultadosTitulo').textContent = `Resultados de Consulta (${filtradas.length})`;
       document.getElementById('auditListaResultados').innerHTML = !filtradas.length
         ? `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Sin coincidencias con los filtros actuales.</p>`
@@ -1571,7 +1610,7 @@
         if (y > 265) { doc.addPage(); y = 20; }
         const ev = evaluarResolucion(s);
         doc.setFont("helvetica", "bold"); doc.setFontSize(10.5);
-        doc.text(`${idx + 1}. ${s.codigo} — ${ev.texto}`, 14, y); y += 5;
+        doc.text(`${idx + 1}. ${s.codigo} [${s.prioridad}] — ${ev.texto}`, 14, y); y += 5;
         doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
         const tit = doc.splitTextToSize(`Asunto: ${s.titulo} (Presenta: ${s.presentaNombre})`, 180);
         doc.text(tit, 16, y); y += tit.length * 4.5;
@@ -1584,10 +1623,10 @@
     function exportarAuditoriaCSV() {
       const filtradas = obtenerFiltradasAuditoria();
       if (!filtradas.length) { toast("No hay datos para exportar", "err"); return; }
-      const filas = [["CODIGO", "MODO", "PAQUETE", "VUELTA", "ESTATUS", "TITULO", "PRESENTA", "SI", "NO", "ABSTENCION", "TOTAL", "ARCHIVADA"]];
+      const filas = [["CODIGO", "PERIODO", "PRIORIDAD", "MODO", "PAQUETE", "VUELTA", "ESTATUS", "TITULO", "PRESENTA", "SI", "NO", "ABSTENCION", "TOTAL", "ARCHIVADA"]];
       filtradas.forEach(s => {
         const ev = evaluarResolucion(s);
-        filas.push([s.codigo, s.modo, s.paquete, s.vuelta, ev.texto, `"${s.titulo.replace(/"/g, '""')}"`, `"${s.presentaNombre}"`, s.conteo.si, s.conteo.no, s.conteo.abst, s.conteo.total, s.archivada ? "SI" : "NO"]);
+        filas.push([s.codigo, s.periodo, s.prioridad, s.modo, s.paquete, s.vuelta, ev.texto, `"${s.titulo.replace(/"/g, '""')}"`, `"${s.presentaNombre}"`, s.conteo.si, s.conteo.no, s.conteo.abst, s.conteo.total, s.archivada ? "SI" : "NO"]);
       });
       const csv = "\uFEFF" + filas.map(r => r.join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -1608,6 +1647,7 @@
 
     function inicializarFormularioAdmin() {
       setCierreRapido(24);
+      document.getElementById('mPeriodo').value = estado.periodoActual;
       const cont = document.getElementById('contenedorItemsSolicitud');
       if (!cont.children.length) agregarFilaSolicitud();
     }
@@ -1631,13 +1671,21 @@
     function agregarFilaSolicitud() {
       const cont = document.getElementById('contenedorItemsSolicitud');
       const idx = cont.children.length + 1;
-      const opciones = estado.padron.filter(p => p.rol === "VOTANTE").map(p => `<option value="${escapeHtml(p.id)}|${escapeHtml(p.nombre)}">${escapeHtml(p.nombre)} (${escapeHtml(p.cargo)})</option>`).join('');
+      const opciones = obtenerConsejerosActivosPeriodo().map(p => `<option value="${escapeHtml(p.id)}|${escapeHtml(p.nombre)}">${escapeHtml(p.nombre)} (${escapeHtml(p.cargo)})</option>`).join('');
       const box = document.createElement('div');
       box.className = "paquete-item-box";
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="font-size:12px; color:#0500ff;">Solicitud #${idx}</strong>
           ${idx > 1 ? `<button type="button" class="btn-quiet-danger" onclick="this.closest('.paquete-item-box').remove()">Quitar</button>` : ""}
+        </div>
+        <div>
+          <label>Prioridad</label>
+          <select class="inp-sol-prio">
+            <option value="NORMAL">Normal</option>
+            <option value="PRIORITARIA">★ Prioritaria</option>
+            <option value="URGENTE">⚡ Urgente (Máxima prioridad)</option>
+          </select>
         </div>
         <div>
           <label>Quién presenta</label>
@@ -1662,7 +1710,12 @@
         const txtVal = box.querySelector('.inp-presenta-txt').value.trim().toUpperCase();
         let presentaId = "", presentaNombre = txtVal || "CONSEJO DIRECTIVO";
         if (selVal) { const [idP, nomP] = selVal.split("|"); presentaId = idP; presentaNombre = nomP; }
-        return { presentaId, presentaNombre, titulo: box.querySelector('.inp-sol-titulo').value.trim(), descripcion: box.querySelector('.inp-sol-desc').value.trim() };
+        return {
+          prioridad: box.querySelector('.inp-sol-prio').value,
+          presentaId, presentaNombre,
+          titulo: box.querySelector('.inp-sol-titulo').value.trim(),
+          descripcion: box.querySelector('.inp-sol-desc').value.trim()
+        };
       }).filter(x => x.titulo && x.descripcion);
 
       if (!solicitudes.length) { toast("Completa título y texto de la solicitud", "err"); return; }
@@ -1677,11 +1730,14 @@
       } catch (e) { ocultarAnimacion(); toast("Error al publicar", "err"); }
     }
 
-    async function adminControlSolicitud(codigo, subaccion, minutos = 0) {
+    async function adminControlSolicitud(codigo, subaccion, valor = 0) {
       if (subaccion === "cerrar" && !confirm(`¿Cerrar la votación de ${codigo} ahora?`)) return;
       mostrarAnimacion("ACTUALIZANDO", `Modificando ${codigo}...`);
       try {
-        const data = await llamarAPI({ accion: "adminConfigSolicitud", matricula: usuarioActivo.matricula, pin: pinActivo, codigo, subaccion, minutos });
+        const payload = { accion: "adminConfigSolicitud", matricula: usuarioActivo.matricula, pin: pinActivo, codigo, subaccion };
+        if (subaccion === "sumarMinutos") payload.minutos = valor;
+        if (subaccion === "cambiarPrioridad") payload.prioridad = valor;
+        const data = await llamarAPI(payload);
         ocultarAnimacion();
         if (!data.ok) { toast(data.mensaje, "err"); return; }
         aplicarEstado(data); toast("Resolución actualizada", "ok");
@@ -1723,6 +1779,7 @@
             cargo = document.getElementById('mCargo').value,
             telefono = document.getElementById('mTel').value.trim(),
             rol = document.getElementById('mRol').value,
+            periodo = document.getElementById('mPeriodo').value,
             file = document.getElementById('mFoto').files[0];
 
       if (!idMiembro || !nombre || !pinMiembro) { toast("ID, nombre y PIN son obligatorios", "err"); return; }
@@ -1734,34 +1791,35 @@
         permisos = sel.join(",");
       }
 
-      mostrarAnimacion("GUARDANDO PERFIL", "Actualizando padrón y permisos...");
+      mostrarAnimacion("GUARDANDO PERFIL", `Registrando ${idMiembro} en Periodo ${periodo}...`);
       try {
         let fotoBase64 = "", fotoMime = "";
         if (file) { const r = await comprimirFoto(file); fotoBase64 = r.base64; fotoMime = r.mime; }
-        const data = await llamarAPI({ accion: "adminGuardarMiembro", matricula: usuarioActivo.matricula, pin: pinActivo, idMiembro, nombre, pinMiembro, cargo, telefono, rol, permisos, fotoBase64, fotoMime });
+        const data = await llamarAPI({ accion: "adminGuardarMiembro", matricula: usuarioActivo.matricula, pin: pinActivo, idMiembro, nombre, pinMiembro, cargo, telefono, rol, periodo, permisos, fotoBase64, fotoMime });
         if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
         ['mId','mNombre','mPin','mTel','mFoto'].forEach(id => document.getElementById(id).value = "");
         document.getElementById('permTodas').checked = true;
         toggleListaPermisos();
-        await mostrarExitoVuelo("¡PERFIL GUARDADO!", `${idMiembro} actualizado`);
+        await mostrarExitoVuelo("¡PERFIL GUARDADO!", `${idMiembro} · ${periodo}`);
         aplicarEstado(data);
       } catch (e) { ocultarAnimacion(); toast("Error al guardar miembro", "err"); }
     }
 
-    async function eliminarMiembroAdmin(idMiembro) {
-      if (!confirm(`¿Eliminar a ${idMiembro} del padrón?`)) return;
-      mostrarAnimacion("ELIMINANDO", "Actualizando padrón...");
+    async function darDeBajaMiembroAdmin(idMiembro, periodo) {
+      const motivo = prompt(`Motivo de la baja de ${idMiembro} en el periodo ${periodo} (se conservará su historial):`, "Separación del cargo");
+      if (motivo === null) return;
+      mostrarAnimacion("REVOCANDO ACCESO", `Dando de baja a ${idMiembro} (${periodo})...`);
       try {
-        const data = await llamarAPI({ accion: "adminEliminarMiembro", matricula: usuarioActivo.matricula, pin: pinActivo, idMiembro });
+        const data = await llamarAPI({ accion: "adminBajaMiembro", matricula: usuarioActivo.matricula, pin: pinActivo, idMiembro, periodo, motivo });
         ocultarAnimacion();
-        if (data.ok) { aplicarEstado(data); toast("Miembro eliminado", "ok"); }
+        if (data.ok) { aplicarEstado(data); toast(`${idMiembro} dado de baja (historial conservado)`, "ok"); }
         else toast(data.mensaje, "err");
-      } catch (e) { ocultarAnimacion(); toast("Error al eliminar", "err"); }
+      } catch (e) { ocultarAnimacion(); toast("Error al dar de baja", "err"); }
     }
 
     function renderAdmin() {
       const listaSol = document.getElementById('adminListaSolicitudes');
-      const filtradas = estado.solicitudes.filter(s => {
+      let filtradas = estado.solicitudes.filter(s => {
         const res = evaluarResolucion(s);
         if (filtroControl === "ARCHIVO") return s.archivada;
         if (s.archivada) return false;
@@ -1770,6 +1828,7 @@
         if (filtroControl === "CERRADAS") return !s.abierta;
         return true;
       });
+      filtradas = ordenarPorPrioridad(filtradas);
 
       listaSol.innerHTML = !filtradas.length
         ? `<p style="margin:0; font-size:12px; color:#64748b; text-align:center;">Sin resoluciones en esta categoría.</p>`
@@ -1780,6 +1839,7 @@
                 <div class="ctrl-top">
                   <div style="min-width:0;">
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      ${renderBadgePrioridad(s.prioridad)}
                       <span class="ctrl-cod">${escapeHtml(s.codigo)}</span>
                       ${s.modo === 'PAQUETE' ? `<span class="paq-chip-suave">PAQ · ${escapeHtml(s.paquete)}</span>` : ''}
                     </div>
@@ -1789,33 +1849,45 @@
                   <span class="ctrl-pill ${res.clase}">${res.texto}</span>
                 </div>
                 <div class="ctrl-actions">
-                  <button type="button" class="btn-quiet" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',30)">+30 min</button>
-                  <button type="button" class="btn-quiet" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',720)">+12 h</button>
+                  <select class="sel-prio-mini" onchange="adminControlSolicitud('${s.codigo}','cambiarPrioridad',this.value)">
+                    <option value="NORMAL" ${s.prioridad === 'NORMAL' ? 'selected' : ''}>Normal</option>
+                    <option value="PRIORITARIA" ${s.prioridad === 'PRIORITARIA' ? 'selected' : ''}>★ Prioritaria</option>
+                    <option value="URGENTE" ${s.prioridad === 'URGENTE' ? 'selected' : ''}>⚡ Urgente</option>
+                  </select>
+                  <button type="button" class="btn-quiet" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',30)">+30m</button>
+                  <button type="button" class="btn-quiet" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',720)">+12h</button>
                   ${s.abierta ? `<button type="button" class="btn-quiet-danger" onclick="adminControlSolicitud('${s.codigo}','cerrar')">Cerrar</button>` : ""}
-                  ${res.pasa2V ? `<button type="button" class="btn-quiet-ambar" onclick="convocarSegundaVuelta('${s.codigo}')">Abrir 2da Vuelta</button>` : ""}
-                  <button type="button" class="btn-quiet" style="margin-left:auto;" onclick="descargarActaResolucion('${s.codigo}')">Acta PDF</button>
+                  ${res.pasa2V ? `<button type="button" class="btn-quiet-ambar" onclick="convocarSegundaVuelta('${s.codigo}')">2da Vuelta</button>` : ""}
+                  <button type="button" class="btn-quiet" style="margin-left:auto;" onclick="descargarActaResolucion('${s.codigo}')">PDF</button>
                 </div>
               </div>
             `;
           }).join('');
 
-      document.getElementById('adminListaMiembros').innerHTML = estado.padron.map(m => {
-        const permTxt = (m.rol === "VOTANTE" && m.permisos && m.permisos !== "TODAS") ? ` · Restringido (${m.permisos.split(',').length})` : "";
-        return `
-          <div class="fila-padron">
-            <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-              ${renderFoto(m.foto, m.nombre, "xs")}
-              <div style="min-width:0;">
-                <strong style="display:block; font-size:11.5px;">${escapeHtml(m.id)} · ${escapeHtml(m.nombre)}</strong>
-                <div style="font-size:10px; color:#555;">${escapeHtml(m.cargo)} · ${escapeHtml(m.rol)}${escapeHtml(permTxt)}</div>
-              </div>
-            </div>
-            <div style="display:flex; gap:5px; flex-shrink:0;">
-              <button type="button" class="btn-quiet" style="padding:4px 8px; font-size:10.5px;" onclick="cargarMiembroParaEditar('${m.id}')">Editar</button>
-              <button type="button" class="btn-quiet-danger" style="padding:4px 8px; font-size:10.5px;" onclick="eliminarMiembroAdmin('${m.id}')">✕</button>
-            </div>
-          </div>`;
-      }).join('');
+      const fltPer = document.getElementById('filtroPeriodoPadron')?.value || "TODOS";
+      const miembros = estado.padron.filter(m => fltPer === "TODOS" || m.periodo === fltPer);
+      document.getElementById('adminListaMiembros').innerHTML = !miembros.length
+        ? `<p style="margin:0; font-size:12px; color:#64748b; text-align:center;">Sin registros en este periodo.</p>`
+        : miembros.map(m => {
+            const esBaja = m.estatus === "BAJA";
+            const permTxt = (m.rol === "VOTANTE" && m.permisos && m.permisos !== "TODAS") ? ` · Restringido` : "";
+            return `
+              <div class="fila-padron ${esBaja ? 'baja' : ''}">
+                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                  ${renderFoto(m.foto, m.nombre, "xs")}
+                  <div style="min-width:0;">
+                    <strong style="display:block; font-size:11.5px;">${escapeHtml(m.id)} · ${escapeHtml(m.nombre)} <span style="color:#0500ff;">[${escapeHtml(m.periodo)}]</span></strong>
+                    <div style="font-size:10px; color:#555;">${escapeHtml(m.cargo)} · ${esBaja ? '<b style="color:#dc2626;">BAJA</b>' : escapeHtml(m.rol)}${escapeHtml(permTxt)}</div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:5px; flex-shrink:0;">
+                  <button type="button" class="btn-quiet" style="padding:4px 8px; font-size:10.5px;" onclick="cargarMiembroParaEditar('${m.id}','${m.periodo}')">${esBaja ? 'Reactivar' : 'Editar'}</button>
+                  ${!esBaja ? `<button type="button" class="btn-quiet-danger" style="padding:4px 8px; font-size:10.5px;" onclick="darDeBajaMiembroAdmin('${m.id}','${m.periodo}')">Baja</button>` : ''}
+                </div>
+              </div>`;
+          }).join('');
+
+      document.getElementById('adminHistorialCargos').innerHTML = renderHistorialCargosHtml();
     }
 
     function descargarActaResolucion(codigo) {
@@ -1830,7 +1902,7 @@
       doc.setFont("helvetica", "bold"); doc.setFontSize(15);
       doc.text(`ACTA DE RESOLUCIÓN — ${s.codigo}`, 14, 20);
       doc.setFont("helvetica", "normal"); doc.setFontSize(10);
-      doc.text(`Consejo Directivo CEFIX · SISEI CODI | Vuelta final: ${s.vuelta === 2 ? '2da Vuelta' : '1ra Vuelta'}`, 14, 27);
+      doc.text(`Consejo Directivo CEFIX · Periodo ${s.periodo} | Prioridad: ${s.prioridad} | Vuelta: ${s.vuelta === 2 ? '2da Vuelta' : '1ra Vuelta'}`, 14, 27);
       doc.text(`Estatus: ${res.texto} (Regla 2/3: requiere ${res.umbral} de ${s.conteo.total})`, 14, 33);
       doc.text(`Presentada por: ${s.presentaNombre} | Emitido: ${new Date().toLocaleString('es-MX')}`, 14, 39);
 
