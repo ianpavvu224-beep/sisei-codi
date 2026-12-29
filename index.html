@@ -250,6 +250,47 @@
     .btn-quiet-ambar { padding: 6px 12px; font-size: 11.5px; font-weight: 800; border-radius: 10px; border: 1px solid rgba(180, 83, 9, 0.35); background: linear-gradient(120deg, #b45309, #d97706); color: #ffffff; box-shadow: 0 4px 10px rgba(180, 83, 9, 0.24); }
     .sel-prio-mini { width: auto !important; padding: 5px 8px !important; font-size: 11px !important; font-weight: 700; border-radius: 10px !important; background: rgba(248,250,252,0.95) !important; border: 1px solid rgba(15,23,42,0.12) !important; }
 
+    /* SOLICITUDES · RECEPCIÓN Y ADMISIÓN */
+    .panel-mis-solicitudes {
+      gap: 7px;
+      min-height: 82px;
+      padding: 11px 15px 10px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255,255,255,.72), transparent 48%),
+        linear-gradient(135deg, rgba(255,255,255,.62), rgba(218,231,255,.42));
+      border: 1px solid rgba(255,255,255,.92);
+      box-shadow: 0 10px 23px rgba(15,23,42,.07), inset 1px 1px 2px rgba(255,255,255,.98);
+    }
+    .panel-mis-solicitudes-top { display:flex; align-items:center; justify-content:space-between; gap:9px; }
+    .panel-mis-solicitudes-top h4 { margin:0; color:#0500ff; font-size:12px; font-weight:900; letter-spacing:.025em; }
+    .panel-mis-solicitudes-top .btn-quiet { flex-shrink:0; padding:6px 12px; border-radius:11px; }
+    .panel-mis-solicitudes-lista { display:flex; flex-direction:column; gap:8px; }
+    .panel-mis-solicitudes-lista > p { margin:0; padding:1px 4px 0; text-align:center; color:#64748b; font-size:11.5px; }
+    .nav-tabs.dos { grid-template-columns: repeat(2, 1fr); }
+    .nav-tabs.cuatro { grid-template-columns: repeat(4, 1fr); }
+    .nav-tabs.ocho { grid-template-columns: repeat(4, 1fr); }
+    .solicitud-guia { background: rgba(5,0,255,.055); border: 1px solid rgba(5,0,255,.16); border-radius: 15px; padding: 12px; color: #334155; font-size: 11.5px; line-height: 1.5; }
+    .solicitud-guia strong { color: #0500ff; }
+    .solicitud-card { background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(241,246,255,.62)); border: 1px solid rgba(255,255,255,.96); border-radius: 17px; padding: 13px; display:flex; flex-direction:column; gap:9px; box-shadow:0 7px 16px rgba(15,23,42,.045); }
+    .solicitud-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+    .solicitud-card-title { font-size:13px; line-height:1.3; font-weight:900; color:#0f172a; }
+    .solicitud-card-meta { font-size:10.5px; line-height:1.4; font-weight:650; color:#64748b; }
+    .solicitud-card-text { white-space:pre-wrap; font-size:12px; line-height:1.5; color:#334155; background:rgba(255,255,255,.68); padding:10px 11px; border-radius:12px; }
+    .sol-estatus { display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:4px 9px; font-size:9.5px; font-weight:900; text-transform:uppercase; letter-spacing:.035em; white-space:nowrap; border:1px solid transparent; }
+    .sol-estatus.pendiente { background:rgba(217,119,6,.12); color:#92400e; border-color:rgba(217,119,6,.24); }
+    .sol-estatus.admitida { background:rgba(22,163,74,.12); color:#15803d; border-color:rgba(22,163,74,.24); }
+    .sol-estatus.rechazada { background:rgba(220,38,38,.11); color:#b91c1c; border-color:rgba(220,38,38,.22); }
+    .sol-estatus.publicada { background:rgba(5,0,255,.10); color:#0500ff; border-color:rgba(5,0,255,.20); }
+    .sol-rechazo { background:rgba(254,242,242,.88); border:1px solid rgba(220,38,38,.22); color:#991b1b; border-radius:12px; padding:10px; font-size:11.5px; line-height:1.45; }
+    .sol-admin-actions { display:flex; flex-wrap:wrap; gap:7px; align-items:center; border-top:1px solid rgba(15,23,42,.07); padding-top:9px; }
+    .sol-admin-actions textarea { min-width:100%; }
+    .sol-revision-kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+    .sol-revision-kpi { background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.95); border-radius:13px; padding:9px 5px; text-align:center; }
+    .sol-revision-kpi strong { display:block; font-family:'Blinker',sans-serif; font-size:23px; line-height:1; color:#0f172a; }
+    .sol-revision-kpi span { display:block; margin-top:3px; font-size:8.5px; font-weight:850; color:#64748b; text-transform:uppercase; }
+    @media (max-width: 380px) { .nav-tabs.ocho { grid-template-columns:repeat(3,1fr); } .nav-tabs.cuatro { grid-template-columns:repeat(2,1fr); } }
+
     /* PERMISOS DE VOTACIÓN EN PADRÓN */
     .permisos-box { background: rgba(255, 255, 255, 0.68); border: 1px solid rgba(5, 0, 255, 0.16); border-radius: 16px; padding: 11px 12px; display: flex; flex-direction: column; gap: 8px; }
     .permisos-lista { max-height: 155px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; border-top: 1px dashed rgba(15, 23, 42, 0.10); }
@@ -457,11 +498,21 @@
         <div class="dato-resumen kpi-verde"><strong id="kpiConsejo" class="ok">0</strong><span>Consejeros</span></div>
       </div>
 
+      <div class="bloque-info panel-mis-solicitudes" id="panelMisSolicitudesSuperior">
+        <div class="panel-mis-solicitudes-top">
+          <h4>MIS SOLICITUDES</h4>
+          <button type="button" class="btn-quiet" onclick="cargarMisSolicitudes()">Actualizar</button>
+        </div>
+        <div id="listaMisSolicitudes" class="panel-mis-solicitudes-lista"></div>
+      </div>
+
       <nav class="nav-tabs" id="navTabs">
         <button type="button" class="tab-btn" id="tabVotar" onclick="cambiarVista('votar')">Votar</button>
         <button type="button" class="tab-btn oculto" id="tabAuditoria" onclick="cambiarVista('auditoria')">Auditoría</button>
         <button type="button" class="tab-btn" id="tabPublico" onclick="cambiarVista('publico')">Público</button>
         <button type="button" class="tab-btn" id="tabConsejo" onclick="cambiarVista('consejo')">Consejo</button>
+        <button type="button" class="tab-btn oculto" id="tabSolicitudes" onclick="cambiarVista('solicitudes')">Solicitudes</button>
+        <button type="button" class="tab-btn oculto" id="tabRevisionSolicitudes" onclick="cambiarVista('revisionSolicitudes')">Admisión</button>
         <button type="button" class="tab-btn oculto" id="tabBitacora" onclick="cambiarVista('bitacora')">Bitácora</button>
         <button type="button" class="tab-btn oculto" id="tabPublicar" onclick="cambiarVista('publicar')">Publicar</button>
         <button type="button" class="tab-btn oculto" id="tabControl" onclick="cambiarVista('control')">Control</button>
@@ -521,6 +572,74 @@
         <div class="bloque-info">
           <h4 id="tituloConsejoPeriodo">Padrón Activo del Consejo Directivo</h4>
           <div id="gridConsejoDirectivo" class="grid-candidatos"></div>
+        </div>
+      </div>
+
+      <!-- SOLICITUDES · PRESENTACIÓN Y SEGUIMIENTO -->
+      <div id="vistaSolicitudes" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="bloque-info">
+          <h4>Presentar una solicitud al Consejo Directivo</h4>
+          <div class="solicitud-guia">
+            <strong>Participación abierta:</strong> los consejeros y cualquier integrante de CEFIX pueden presentar solicitudes. Todas pasan primero por Administración SISEI. La admisión permite continuar al proceso de publicación y votación; no significa que la propuesta ya esté aprobada.
+          </div>
+          <div>
+            <label for="nuevaSolicitudPrioridad">Prioridad</label>
+            <select id="nuevaSolicitudPrioridad">
+              <option value="NORMAL">Normal</option>
+              <option value="ALTA">Alta</option>
+              <option value="URGENTE">Urgente</option>
+            </select>
+            <div class="ctrl-meta">La prioridad debe justificarse por la naturaleza y el impacto de la solicitud.</div>
+          </div>
+          <div>
+            <label>Quién presenta</label>
+            <div id="nuevaSolicitudPresenta" class="contexto-boleta" style="padding:10px 12px; margin:0;">Se completará con el perfil activo.</div>
+          </div>
+          <div>
+            <label for="nuevaSolicitudTitulo">Título corto</label>
+            <input id="nuevaSolicitudTitulo" type="text" maxlength="140" placeholder="Ej. Creación de un estatus especial por movilidad académica">
+          </div>
+          <div>
+            <label for="nuevaSolicitudTexto">Texto de la solicitud</label>
+            <textarea id="nuevaSolicitudTexto" rows="7" placeholder="1. Petición: ¿Qué solicitas concretamente?&#10;2. Descripción: ¿En qué consiste la propuesta?&#10;3. Justificación: ¿Por qué es necesaria o conveniente?&#10;4. Resultado esperado: ¿Qué decisión debe tomar el Consejo Directivo?"></textarea>
+          </div>
+          <button type="button" class="btn-azul" onclick="enviarSolicitudIngreso()">Enviar a revisión administrativa</button>
+        </div>
+
+        <details class="bloque-info">
+          <summary style="cursor:pointer; font-size:12px; font-weight:900; color:#0500ff; list-style:none;">▾ Reglas para presentar una solicitud</summary>
+          <div style="display:flex; flex-direction:column; gap:9px; font-size:11.5px; color:#334155; line-height:1.5; margin-top:8px;">
+            <div><b>1. Prioridad.</b> Normal para asuntos ordinarios; Alta para asuntos con impacto institucional o plazos próximos; Urgente para prevenir afectaciones importantes. No debe elegirse por preferencia personal.</div>
+            <div><b>2. Quién presenta.</b> Se identifica automáticamente con el perfil activo. La publicación mediante «Integrantes» no elimina la identidad de quien promueve la solicitud.</div>
+            <div><b>3. Título corto.</b> Debe ser breve, específico y expresar la acción solicitada. Se recomiendan términos como Creación, Modificación, Incorporación, Autorización, Ampliación, Implementación o Eliminación.</div>
+            <div><b>4. Texto.</b> Debe contener Petición, Descripción, Justificación y Resultado esperado. Puede utilizar viñetas cuando ayuden a ordenar la propuesta.</div>
+            <div><b>5. Reglas generales.</b> Una decisión principal por registro; separar propuestas independientes; agrupar acciones complementarias solo si pertenecen a una misma propuesta; utilizar lenguaje formal, claro, respetuoso y objetivo; incluir fechas, cantidades, responsables y plazos cuando sean relevantes; evitar repeticiones y ambigüedades.</div>
+            <div><b>6. Efectos.</b> Enviar una solicitud no implica su admisión, aprobación ni autorización para ejecutarla.</div>
+          </div>
+        </details>
+
+      </div>
+
+      <!-- ADMIN · ADMISIÓN DE SOLICITUDES -->
+      <div id="vistaRevisionSolicitudes" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="bloque-info">
+          <h4>Revisión y admisión de solicitudes</h4>
+          <p style="margin:0; font-size:11.5px; line-height:1.5; color:#475569;">Revisa la estructura y los requisitos de cada solicitud. Puedes admitirla para preparar su publicación y votación o rechazarla. Todo rechazo requiere un motivo claro y visible para la persona solicitante.</p>
+          <div class="sol-revision-kpis">
+            <div class="sol-revision-kpi"><strong id="kpiSolPendientes">0</strong><span>Pendientes</span></div>
+            <div class="sol-revision-kpi"><strong id="kpiSolAdmitidas">0</strong><span>Admitidas</span></div>
+            <div class="sol-revision-kpi"><strong id="kpiSolRechazadas">0</strong><span>Rechazadas</span></div>
+          </div>
+          <div class="filtros-capsula cuatro" id="filtrosRevisionSolicitudes">
+            <button type="button" class="filtro-pill activo" onclick="setFiltroRevisionSolicitudes('PENDIENTES', this)">Pendientes</button>
+            <button type="button" class="filtro-pill" onclick="setFiltroRevisionSolicitudes('ADMITIDAS', this)">Admitidas</button>
+            <button type="button" class="filtro-pill" onclick="setFiltroRevisionSolicitudes('RECHAZADAS', this)">Rechazadas</button>
+            <button type="button" class="filtro-pill" onclick="setFiltroRevisionSolicitudes('TODAS', this)">Todas</button>
+          </div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-quiet" onclick="cargarSolicitudesAdmin()">↻ Actualizar bandeja</button>
+          </div>
+          <div id="listaRevisionSolicitudes" style="display:flex; flex-direction:column; gap:10px;"></div>
         </div>
       </div>
 
@@ -643,6 +762,7 @@
               <label for="mRol">Rol en SISEI</label>
               <select id="mRol" onchange="toggleBloquePermisosRol()">
                 <option value="VOTANTE">VOTANTE (Consejero)</option>
+                <option value="INTEGRANTE">INTEGRANTE (Puede presentar solicitudes, sin voto)</option>
                 <option value="AUDITOR">AUDITOR (Consultas)</option>
                 <option value="ADMIN">ADMIN (Operador)</option>
               </select>
@@ -855,9 +975,9 @@
     }
 
     let usuarioActivo = null, pinActivo = "";
-    let estado = { periodoActual: "26-2", periodoRango: "", padron: [], solicitudes: [], misVotos: {}, bitacora: [], historialCargos: [] };
+    let estado = { periodoActual: "26-2", periodoRango: "", padron: [], solicitudes: [], misVotos: {}, bitacora: [], historialCargos: [], misSolicitudesIngreso: [], solicitudesIngreso: [] };
     let solicitudActiva = null, votoPendiente = null;
-    let filtroPublico = "RECIENTES", filtroControl = "ACTIVAS";
+    let filtroPublico = "RECIENTES", filtroControl = "ACTIVAS", filtroRevisionSolicitudes = "PENDIENTES";
 
     function toast(mensaje, tipo = "") {
       const cont = document.getElementById('toastContainer');
@@ -1031,6 +1151,8 @@
       estado.misVotos = data.misVotos || {};
       estado.bitacora = data.bitacora || [];
       estado.historialCargos = data.historialCargos || [];
+      estado.misSolicitudesIngreso = data.misSolicitudesIngreso || estado.misSolicitudesIngreso || [];
+      estado.solicitudesIngreso = data.solicitudesIngreso || estado.solicitudesIngreso || [];
 
       document.getElementById('badgePeriodoHeader').textContent = `Consejo Directivo · Periodo ${estado.periodoActual}`;
       document.getElementById('rangoPeriodoHeader').textContent = estado.periodoRango;
@@ -1123,6 +1245,7 @@
         usuarioActivo = data.usuario; pinActivo = pin;
         const esAdmin = usuarioActivo.rol === "ADMIN";
         const esAuditor = usuarioActivo.rol === "AUDITOR";
+        const esIntegrante = usuarioActivo.rol === "INTEGRANTE";
 
         document.getElementById('fotoUsuarioActivo').innerHTML = renderFoto(usuarioActivo.foto, usuarioActivo.nombre);
         document.getElementById('nombreUsuarioActivo').textContent = esAdmin ? "ADMINISTRACIÓN SISEI" : usuarioActivo.nombre;
@@ -1131,11 +1254,14 @@
           : (esAuditor ? `PERFIL DE AUDITORÍA · ${usuarioActivo.matricula}` : `${usuarioActivo.matricula} · ${usuarioActivo.cargo}`);
 
         const nav = document.getElementById('navTabs');
-        nav.className = "nav-tabs" + (esAdmin ? " cinco" : (esAuditor ? " cuatro" : ""));
-        document.getElementById('tabVotar').classList.toggle('oculto', esAuditor);
+        nav.className = "nav-tabs" + (esAdmin ? " ocho" : (esAuditor ? " cuatro" : (esIntegrante ? " dos" : " cinco")));
+        document.getElementById('tabVotar').classList.toggle('oculto', esAuditor || esIntegrante);
+        document.getElementById('panelMisSolicitudesSuperior').classList.toggle('oculto', esAuditor);
         document.getElementById('tabAuditoria').classList.toggle('oculto', !esAuditor);
         document.getElementById('tabPublico').classList.remove('oculto');
-        document.getElementById('tabConsejo').classList.toggle('oculto', esAdmin);
+        document.getElementById('tabConsejo').classList.toggle('oculto', esAdmin || esIntegrante || esAuditor);
+        document.getElementById('tabSolicitudes').classList.toggle('oculto', esAuditor);
+        document.getElementById('tabRevisionSolicitudes').classList.toggle('oculto', !esAdmin);
         document.getElementById('tabBitacora').classList.toggle('oculto', !esAuditor);
         document.getElementById('tabPublicar').classList.toggle('oculto', !esAdmin);
         document.getElementById('tabControl').classList.toggle('oculto', !esAdmin);
@@ -1144,8 +1270,9 @@
         document.getElementById('panelLogin').classList.add('oculto');
         document.getElementById('panelPrincipal').classList.remove('oculto');
         aplicarEstado(data);
+        if (!esAuditor) cargarMisSolicitudes(true);
         if (esAdmin) inicializarFormularioAdmin();
-        cambiarVista(esAuditor ? 'auditoria' : 'votar');
+        cambiarVista(esAuditor ? 'auditoria' : (esIntegrante ? 'solicitudes' : 'votar'));
       } catch (e) { toast("Error de conexión con el servidor", "err"); }
       finally { btn.disabled = false; btn.textContent = "Ingresar a SISEI · CODI"; }
     }
@@ -1159,7 +1286,7 @@
     }
 
     function cambiarVista(vista) {
-      ['votar', 'auditoria', 'publico', 'consejo', 'bitacora', 'publicar', 'control', 'padron'].forEach(v => {
+      ['votar', 'auditoria', 'publico', 'consejo', 'solicitudes', 'revisionSolicitudes', 'bitacora', 'publicar', 'control', 'padron'].forEach(v => {
         const cap = v.charAt(0).toUpperCase() + v.slice(1);
         document.getElementById('vista' + cap).classList.add('oculto');
         document.getElementById('tab' + cap).classList.remove('activo');
@@ -1168,6 +1295,11 @@
       document.getElementById('vista' + cap).classList.remove('oculto');
       document.getElementById('tab' + cap).classList.add('activo');
       volverALista();
+      if (vista === 'solicitudes') {
+        actualizarIdentidadFormularioSolicitud();
+        cargarMisSolicitudes();
+      }
+      if (vista === 'revisionSolicitudes' && usuarioActivo?.rol === 'ADMIN') cargarSolicitudesAdmin();
     }
 
     function obtenerConsejerosActivosPeriodo() {
@@ -1189,7 +1321,8 @@
       renderListaSolicitudes();
       renderPublico();
       renderConsejo();
-      if (usuarioActivo.rol === "ADMIN") { renderAdmin(); renderOpcionesPermisos(); }
+      if (usuarioActivo.rol === "ADMIN") { renderAdmin(); renderOpcionesPermisos(); renderSolicitudesAdmin(); }
+      if (usuarioActivo.rol !== "AUDITOR") renderMisSolicitudes();
       if (usuarioActivo.rol === "AUDITOR") { poblarFiltrosAuditoria(); renderAuditoria(); renderBitacora(); }
     }
 
@@ -1674,6 +1807,9 @@
       const opciones = obtenerConsejerosActivosPeriodo().map(p => `<option value="${escapeHtml(p.id)}|${escapeHtml(p.nombre)}">${escapeHtml(p.nombre)} (${escapeHtml(p.cargo)})</option>`).join('');
       const box = document.createElement('div');
       box.className = "paquete-item-box";
+      box.dataset.solicitudIngresoId = "";
+      box.dataset.solicitanteOriginal = "";
+      box.dataset.origenSolicitud = "CONSEJO";
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="font-size:12px; color:#0500ff;">Solicitud #${idx}</strong>
@@ -1714,7 +1850,10 @@
           prioridad: box.querySelector('.inp-sol-prio').value,
           presentaId, presentaNombre,
           titulo: box.querySelector('.inp-sol-titulo').value.trim(),
-          descripcion: box.querySelector('.inp-sol-desc').value.trim()
+          descripcion: box.querySelector('.inp-sol-desc').value.trim(),
+          solicitudIngresoId: box.dataset.solicitudIngresoId || "",
+          promovidaPor: box.dataset.solicitanteOriginal || "",
+          origenSolicitud: box.dataset.origenSolicitud || "CONSEJO"
         };
       }).filter(x => x.titulo && x.descripcion);
 
@@ -1728,6 +1867,239 @@
         await mostrarExitoVuelo("¡PUBLICADO!", `${data.codigos.length} resolución(es) listas`);
         aplicarEstado(data);
       } catch (e) { ocultarAnimacion(); toast("Error al publicar", "err"); }
+    }
+
+    /* ================= SOLICITUDES · RECEPCIÓN Y ADMISIÓN ================= */
+    function tipoSolicitanteActivo() {
+      return usuarioActivo && usuarioActivo.rol === "VOTANTE" ? "CONSEJO" : "INTEGRANTE";
+    }
+
+    function actualizarIdentidadFormularioSolicitud() {
+      const el = document.getElementById('nuevaSolicitudPresenta');
+      if (!el || !usuarioActivo) return;
+      const tipo = tipoSolicitanteActivo();
+      const etiqueta = tipo === "CONSEJO" ? "Consejo Directivo" : "Integrantes";
+      el.innerHTML = `<strong>${escapeHtml(usuarioActivo.nombre || usuarioActivo.matricula)}</strong><div style="font-size:10.5px; color:#64748b; margin-top:3px;">${escapeHtml(usuarioActivo.cargo || etiqueta)} · ${etiqueta}</div>`;
+    }
+
+    async function enviarSolicitudIngreso() {
+      if (!usuarioActivo) { toast("Inicia sesión para presentar una solicitud", "err"); return; }
+      const prioridadUI = document.getElementById('nuevaSolicitudPrioridad').value;
+      const titulo = document.getElementById('nuevaSolicitudTitulo').value.trim();
+      const descripcion = document.getElementById('nuevaSolicitudTexto').value.trim();
+      if (titulo.length < 8) { toast("Escribe un título más específico", "err"); return; }
+      if (descripcion.length < 40) { toast("Desarrolla la petición, descripción y justificación", "err"); return; }
+      const prioridad = prioridadUI === "ALTA" ? "PRIORITARIA" : prioridadUI;
+      const payload = {
+        accion: "crearSolicitudIngreso",
+        matricula: usuarioActivo.matricula,
+        pin: pinActivo,
+        tipoSolicitante: tipoSolicitanteActivo(),
+        prioridad,
+        titulo,
+        descripcion
+      };
+      mostrarAnimacion("ENVIANDO SOLICITUD", "Registrando propuesta para revisión administrativa...");
+      try {
+        const data = await llamarAPI(payload);
+        ocultarAnimacion();
+        if (!data.ok) { toast(data.mensaje || "No fue posible registrar la solicitud", "err"); return; }
+        document.getElementById('nuevaSolicitudTitulo').value = "";
+        document.getElementById('nuevaSolicitudTexto').value = "";
+        await mostrarExitoVuelo("¡SOLICITUD RECIBIDA!", "Ha sido enviada a Administración SISEI para su revisión.");
+        if (Array.isArray(data.misSolicitudesIngreso)) estado.misSolicitudesIngreso = data.misSolicitudesIngreso;
+        await cargarMisSolicitudes(true);
+      } catch (e) {
+        ocultarAnimacion();
+        toast("Error de conexión al enviar la solicitud", "err");
+      }
+    }
+
+    function claseEstatusSolicitud(estatus) {
+      const e = String(estatus || "PENDIENTE").toUpperCase();
+      if (e.includes("RECHAZ")) return "rechazada";
+      if (e.includes("PUBLIC")) return "publicada";
+      if (e.includes("ADMIT") || e.includes("APROBAD")) return "admitida";
+      return "pendiente";
+    }
+
+    function etiquetaEstatusSolicitud(estatus) {
+      const e = String(estatus || "PENDIENTE").toUpperCase();
+      if (e.includes("RECHAZ")) return "Rechazada";
+      if (e.includes("PUBLIC")) return "Publicada";
+      if (e.includes("ADMIT") || e.includes("APROBAD")) return "Admitida";
+      if (e.includes("REVISION") || e.includes("REVISIÓN")) return "En revisión";
+      return "Pendiente de revisión";
+    }
+
+    function renderMisSolicitudes() {
+      const cont = document.getElementById('listaMisSolicitudes');
+      if (!cont) return;
+      const lista = estado.misSolicitudesIngreso || [];
+      if (!lista.length) {
+        cont.innerHTML = `<p style="margin:0; text-align:center; color:#64748b; font-size:11.5px;">Todavía no has presentado solicitudes.</p>`;
+        return;
+      }
+      cont.innerHTML = lista.map(s => {
+        const est = s.estatus || s.estado || "PENDIENTE";
+        const motivo = s.motivoRechazo || s.motivo || s.observaciones || "";
+        return `<div class="solicitud-card">
+          <div class="solicitud-card-top"><div class="solicitud-card-title">${escapeHtml(s.titulo || "Solicitud sin título")}</div><span class="sol-estatus ${claseEstatusSolicitud(est)}">${escapeHtml(etiquetaEstatusSolicitud(est))}</span></div>
+          <div class="solicitud-card-meta">${escapeHtml(s.codigo || s.folio || s.id || "Sin folio")} · ${escapeHtml(s.fecha || s.fechaRegistro || "")}</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">${renderBadgePrioridad(s.prioridad === "ALTA" ? "PRIORITARIA" : s.prioridad || "NORMAL")}</div>
+          <div class="solicitud-card-text">${escapeHtml(s.descripcion || "")}</div>
+          ${motivo ? `<div class="sol-rechazo"><b>Motivo / observaciones de Administración:</b><br>${escapeHtml(motivo)}</div>` : ""}
+          ${s.codigoResolucion ? `<div class="solicitud-card-meta">Resolución publicada: ${escapeHtml(s.codigoResolucion)}</div>` : ""}
+        </div>`;
+      }).join('');
+    }
+
+    async function cargarMisSolicitudes(silencioso = false) {
+      if (!usuarioActivo || usuarioActivo.rol === "AUDITOR") return;
+      try {
+        const data = await llamarAPI({ accion: "listarMisSolicitudesIngreso", matricula: usuarioActivo.matricula, pin: pinActivo });
+        if (!data.ok) { if (!silencioso) toast(data.mensaje || "No fue posible consultar tus solicitudes", "err"); return; }
+        estado.misSolicitudesIngreso = data.solicitudes || data.misSolicitudesIngreso || [];
+        renderMisSolicitudes();
+      } catch (e) {
+        if (!silencioso) toast("Error al consultar tus solicitudes", "err");
+      }
+    }
+
+    function setFiltroRevisionSolicitudes(filtro, btn) {
+      filtroRevisionSolicitudes = filtro;
+      document.querySelectorAll('#filtrosRevisionSolicitudes .filtro-pill').forEach(b => b.classList.remove('activo'));
+      if (btn) btn.classList.add('activo');
+      renderSolicitudesAdmin();
+    }
+
+    async function cargarSolicitudesAdmin() {
+      if (!usuarioActivo || usuarioActivo.rol !== "ADMIN") return;
+      const cont = document.getElementById('listaRevisionSolicitudes');
+      if (cont) cont.innerHTML = `<p style="margin:0; text-align:center; font-size:11.5px; color:#64748b;">Consultando bandeja de solicitudes...</p>`;
+      try {
+        const data = await llamarAPI({ accion: "adminListarSolicitudesIngreso", matricula: usuarioActivo.matricula, pin: pinActivo });
+        if (!data.ok) { if (cont) cont.textContent = data.mensaje || "No fue posible consultar la bandeja."; return; }
+        estado.solicitudesIngreso = data.solicitudes || data.solicitudesIngreso || [];
+        renderSolicitudesAdmin();
+      } catch (e) {
+        if (cont) cont.textContent = "Error de conexión al consultar solicitudes.";
+      }
+    }
+
+    function renderSolicitudesAdmin() {
+      const cont = document.getElementById('listaRevisionSolicitudes');
+      if (!cont) return;
+      const lista = estado.solicitudesIngreso || [];
+      const pendientes = lista.filter(s => !String(s.estatus || s.estado || "PENDIENTE").toUpperCase().match(/ADMIT|APROBAD|RECHAZ|PUBLIC/)).length;
+      const admitidas = lista.filter(s => /ADMIT|APROBAD/.test(String(s.estatus || s.estado || "").toUpperCase())).length;
+      const rechazadas = lista.filter(s => /RECHAZ/.test(String(s.estatus || s.estado || "").toUpperCase())).length;
+      document.getElementById('kpiSolPendientes').textContent = pendientes;
+      document.getElementById('kpiSolAdmitidas').textContent = admitidas;
+      document.getElementById('kpiSolRechazadas').textContent = rechazadas;
+
+      const filtradas = lista.filter(s => {
+        const est = String(s.estatus || s.estado || "PENDIENTE").toUpperCase();
+        if (filtroRevisionSolicitudes === "PENDIENTES") return !/ADMIT|APROBAD|RECHAZ|PUBLIC/.test(est);
+        if (filtroRevisionSolicitudes === "ADMITIDAS") return /ADMIT|APROBAD/.test(est);
+        if (filtroRevisionSolicitudes === "RECHAZADAS") return /RECHAZ/.test(est);
+        return true;
+      });
+      cont.innerHTML = "";
+      if (!filtradas.length) {
+        cont.innerHTML = `<p style="margin:0; text-align:center; color:#64748b; font-size:11.5px;">No hay solicitudes en esta categoría.</p>`;
+        return;
+      }
+
+      filtradas.forEach(s => {
+        const est = s.estatus || s.estado || "PENDIENTE";
+        const yaAdmitida = /ADMIT|APROBAD/.test(String(est).toUpperCase());
+        const yaRechazada = /RECHAZ/.test(String(est).toUpperCase());
+        const yaPublicada = /PUBLIC/.test(String(est).toUpperCase());
+        const id = s.id || s.solicitudId || s.codigo || s.folio || "";
+        const tipo = String(s.tipoSolicitante || s.origen || "INTEGRANTE").toUpperCase();
+        const cuentaPublicacion = tipo === "INTEGRANTE" ? "INTEGRANTES" : (s.solicitanteNombre || s.presentaNombre || "Consejero solicitante");
+        const card = document.createElement('div');
+        card.className = "solicitud-card";
+        card.dataset.id = String(id);
+        card.innerHTML = `
+          <div class="solicitud-card-top">
+            <div style="min-width:0;">
+              <div class="solicitud-card-meta">${escapeHtml(id || "Solicitud sin folio")} · ${tipo === "CONSEJO" ? "CONSEJERO" : "INTEGRANTE"}</div>
+              <div class="solicitud-card-title">${escapeHtml(s.titulo || "Solicitud sin título")}</div>
+            </div>
+            <span class="sol-estatus ${claseEstatusSolicitud(est)}">${escapeHtml(etiquetaEstatusSolicitud(est))}</span>
+          </div>
+          <div class="solicitud-card-meta">Promovida por: <b>${escapeHtml(s.solicitanteNombre || s.nombreSolicitante || s.presentaNombre || "No identificado")}</b> · Publicación prevista: <b>${escapeHtml(cuentaPublicacion)}</b></div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">${renderBadgePrioridad(s.prioridad === "ALTA" ? "PRIORITARIA" : s.prioridad || "NORMAL")}</div>
+          <div class="solicitud-card-text">${escapeHtml(s.descripcion || "")}</div>
+          ${s.motivoRechazo || s.motivo ? `<div class="sol-rechazo"><b>Motivo registrado:</b><br>${escapeHtml(s.motivoRechazo || s.motivo)}</div>` : ""}
+          ${!yaAdmitida && !yaRechazada && !yaPublicada ? `<div class="sol-admin-actions">
+            <label style="width:100%; margin:0;">Observaciones de revisión (obligatorias para rechazar)</label>
+            <textarea class="sol-admin-motivo" rows="3" placeholder="Explica qué debe corregirse o el motivo por el que no procede..."></textarea>
+            <button type="button" class="btn-verde btn-mini" onclick="resolverSolicitudIngreso(this, 'ADMITIR')">Admitir solicitud</button>
+            <button type="button" class="btn-critico btn-mini" onclick="resolverSolicitudIngreso(this, 'RECHAZAR')">Rechazar</button>
+          </div>` : ""}
+          ${yaAdmitida && !yaPublicada ? `<div class="sol-admin-actions"><button type="button" class="btn-azul btn-mini" onclick="prepararPublicacionSolicitud(this)">Preparar publicación y votación</button></div>` : ""}
+          ${yaPublicada ? `<div class="solicitud-card-meta">Resolución vinculada: ${escapeHtml(s.codigoResolucion || s.codigoPublicacion || "publicada")}</div>` : ""}
+        `;
+        cont.appendChild(card);
+      });
+    }
+
+    async function resolverSolicitudIngreso(btn, decision) {
+      if (!usuarioActivo || usuarioActivo.rol !== "ADMIN") { toast("Acción exclusiva de Administración SISEI", "err"); return; }
+      const card = btn.closest('.solicitud-card');
+      const id = card?.dataset.id;
+      const motivo = card?.querySelector('.sol-admin-motivo')?.value.trim() || "";
+      if (!id) { toast("No se identificó la solicitud", "err"); return; }
+      if (decision === "RECHAZAR" && motivo.length < 12) { toast("El rechazo requiere un motivo claro de al menos 12 caracteres", "err"); return; }
+      if (decision === "ADMITIR" && !confirm("¿Admitir esta solicitud para que pueda prepararse su publicación y votación?")) return;
+      if (decision === "RECHAZAR" && !confirm("¿Rechazar esta solicitud con el motivo registrado?")) return;
+      mostrarAnimacion(decision === "ADMITIR" ? "ADMITIENDO SOLICITUD" : "REGISTRANDO RECHAZO", "Actualizando expediente de solicitud...");
+      try {
+        const data = await llamarAPI({
+          accion: "adminResolverSolicitudIngreso",
+          matricula: usuarioActivo.matricula,
+          pin: pinActivo,
+          solicitudId: id,
+          decision,
+          motivo
+        });
+        ocultarAnimacion();
+        if (!data.ok) { toast(data.mensaje || "No fue posible actualizar la solicitud", "err"); return; }
+        if (Array.isArray(data.solicitudes)) estado.solicitudesIngreso = data.solicitudes;
+        await mostrarExitoVuelo(decision === "ADMITIR" ? "SOLICITUD ADMITIDA" : "SOLICITUD RECHAZADA", decision === "ADMITIR" ? "Ya puede prepararse para publicación y votación." : "El motivo quedó registrado para notificar al solicitante.");
+        if (!Array.isArray(data.solicitudes)) await cargarSolicitudesAdmin(); else renderSolicitudesAdmin();
+      } catch (e) {
+        ocultarAnimacion();
+        toast("Error al resolver la solicitud", "err");
+      }
+    }
+
+    function prepararPublicacionSolicitud(btn) {
+      if (!usuarioActivo || usuarioActivo.rol !== "ADMIN") { toast("Acción exclusiva de Administración SISEI", "err"); return; }
+      const id = btn.closest('.solicitud-card')?.dataset.id;
+      const s = (estado.solicitudesIngreso || []).find(x => String(x.id || x.solicitudId || x.codigo || x.folio || "") === String(id));
+      if (!s) { toast("No se encontró el expediente de la solicitud", "err"); return; }
+      document.getElementById('solModo').value = "INDIVIDUAL";
+      toggleModoSolicitud();
+      const cont = document.getElementById('contenedorItemsSolicitud');
+      cont.innerHTML = "";
+      agregarFilaSolicitud();
+      const box = cont.querySelector('.paquete-item-box');
+      const tipo = String(s.tipoSolicitante || s.origen || "INTEGRANTE").toUpperCase();
+      const nombrePublicacion = tipo === "INTEGRANTE" ? "INTEGRANTES" : (s.solicitanteNombre || s.nombreSolicitante || s.presentaNombre || "CONSEJO DIRECTIVO");
+      box.querySelector('.inp-sol-prio').value = s.prioridad === "PRIORITARIA" ? "PRIORITARIA" : (s.prioridad === "ALTA" ? "PRIORITARIA" : (s.prioridad || "NORMAL"));
+      box.querySelector('.inp-presenta-sel').value = "";
+      box.querySelector('.inp-presenta-txt').value = nombrePublicacion;
+      box.querySelector('.inp-sol-titulo').value = s.titulo || "";
+      box.querySelector('.inp-sol-desc').value = s.descripcion || "";
+      box.dataset.solicitudIngresoId = String(id);
+      box.dataset.solicitanteOriginal = s.solicitanteNombre || s.nombreSolicitante || s.presentaNombre || "";
+      box.dataset.origenSolicitud = tipo;
+      cambiarVista('publicar');
+      toast("Solicitud cargada. Define el cierre de votación y publica la resolución.", "ok");
     }
 
     async function adminControlSolicitud(codigo, subaccion, valor = 0) {
