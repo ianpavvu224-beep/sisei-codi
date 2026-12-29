@@ -44,7 +44,7 @@
     /* CONTENEDORES PRINCIPALES LIQUID GLASS */
     .encabezado-logos, .panel, .pie-institucional {
       position: relative;
-      width: 100%; max-width: 440px;
+      width: 100%; max-width: 460px;
       background:
         radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.65), transparent 45%),
         linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(241, 246, 255, 0.26) 100%);
@@ -69,35 +69,26 @@
     @keyframes reboteSlime { 0% { transform: scale(0.85, 0.82) translateY(3px); } 35% { transform: scale(1.06, 1.05) translateY(-1px); } 62% { transform: scale(0.96, 0.97) translateY(1px); } 82% { transform: scale(1.02, 1.01) translateY(0); } 100% { transform: scale(1, 1) translateY(0); } }
     @keyframes desplegarDetalle { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* BALIZAS DE LANZAMIENTO (TELEMETRÍA EXAGERADA) */
-    @keyframes radarOnda {
-      0% { transform: scale(0.8); opacity: 0.95; }
-      70% { transform: scale(2.8); opacity: 0; }
-      100% { transform: scale(2.8); opacity: 0; }
-    }
-    @keyframes nucleoLatido {
-      0%, 100% { transform: scale(1); filter: brightness(1.1); }
-      50% { transform: scale(1.25); filter: brightness(1.45); }
-    }
+    /* BALIZAS DE LANZAMIENTO (SOLO EN VISTA PÚBLICO) */
+    @keyframes radarOnda { 0% { transform: scale(0.8); opacity: 0.95; } 70% { transform: scale(2.8); opacity: 0; } 100% { transform: scale(2.8); opacity: 0; } }
+    @keyframes nucleoLatido { 0%, 100% { transform: scale(1); filter: brightness(1.1); } 50% { transform: scale(1.25); filter: brightness(1.45); } }
     @keyframes alertaRojaPulso {
-      0%, 100% { box-shadow: 0 10px 28px rgba(220, 38, 38, 0.30), 0 0 0 1px rgba(239, 68, 68, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
-      50% { box-shadow: 0 14px 36px rgba(220, 38, 38, 0.52), 0 0 18px rgba(239, 68, 68, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.72); }
+      0%, 100% { box-shadow: 0 10px 28px rgba(220, 38, 38, 0.28), 0 0 0 1px rgba(239, 68, 68, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+      50% { box-shadow: 0 14px 36px rgba(220, 38, 38, 0.48), 0 0 18px rgba(239, 68, 68, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.72); }
     }
     @keyframes brilloBadgeLanzamiento {
-      0%, 100% { box-shadow: 0 4px 14px rgba(5, 0, 255, 0.32), 0 0 10px rgba(18, 242, 161, 0.25); }
-      50% { box-shadow: 0 6px 20px rgba(5, 0, 255, 0.48), 0 0 18px rgba(18, 242, 161, 0.55); }
+      0%, 100% { box-shadow: 0 4px 14px rgba(5, 0, 255, 0.30), 0 0 10px rgba(18, 242, 161, 0.24); }
+      50% { box-shadow: 0 6px 20px rgba(5, 0, 255, 0.46), 0 0 18px rgba(18, 242, 161, 0.52); }
     }
 
     .beacon-wrap { position: relative; width: 10px; height: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .beacon-core { width: 7px; height: 7px; border-radius: 999px; background: #12f2a1; box-shadow: 0 0 10px #12f2a1, 0 0 16px #12f2a1; animation: nucleoLatido 1.1s ease-in-out infinite; position: relative; z-index: 2; }
     .beacon-ring { position: absolute; inset: 0; border-radius: 999px; border: 2px solid #12f2a1; animation: radarOnda 1.4s cubic-bezier(0.2, 0.8, 0.4, 1) infinite; }
     .beacon-ring.r2 { animation-delay: 0.45s; }
-
     .beacon-wrap.rojo .beacon-core { background: #ffffff; box-shadow: 0 0 10px #ffffff, 0 0 18px #ff2a2a; animation-duration: 0.75s; }
     .beacon-wrap.rojo .beacon-ring { border-color: #ffffff; animation-duration: 1.0s; }
-
-    .beacon-wrap.ambar .beacon-core { background: #422006; box-shadow: 0 0 8px #fef08a; animation-duration: 1.1s; }
-    .beacon-wrap.ambar .beacon-ring { border-color: #422006; animation-duration: 1.3s; }
+    .beacon-wrap.indigo .beacon-core { background: #c4b5fd; box-shadow: 0 0 10px #c4b5fd; animation-duration: 1.15s; }
+    .beacon-wrap.indigo .beacon-ring { border-color: #e0e7ff; animation-duration: 1.35s; }
 
     /* BARRA DE SESIÓN */
     .barra-sesion { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 0, 0, 0.08); padding-bottom: 12px; gap: 8px; }
@@ -151,10 +142,10 @@
       border: 1px solid rgba(255, 255, 255, 0.84); padding: 4px; border-radius: 999px;
       box-shadow: 0 6px 16px rgba(5, 0, 255, 0.05), inset 1px 1px 2px rgba(255, 255, 255, 0.94);
     }
-    .nav-tabs.con-admin { grid-template-columns: repeat(5, 1fr); }
-    .filtros-capsula.cuatro { grid-template-columns: repeat(4, 1fr); }
+    .nav-tabs.cuatro, .filtros-capsula.cuatro { grid-template-columns: repeat(4, 1fr); }
+    .nav-tabs.cinco, .filtros-capsula.cinco { grid-template-columns: repeat(5, 1fr); }
     .tab-btn, .filtro-pill {
-      padding: 8px 3px; font-size: 10.5px; font-weight: 800; border-radius: 999px;
+      padding: 8px 3px; font-size: 10px; font-weight: 800; border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.65);
       background: rgba(255, 255, 255, 0.62); color: #1e293b;
       box-shadow: none;
@@ -165,7 +156,7 @@
       box-shadow: 0 6px 14px rgba(5, 0, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
-    /* CÁPSULA CRISTALINA DE PAQUETE (COLOR ÚNICO POR CLAVE) */
+    /* CÁPSULA CRISTALINA DE PAQUETE */
     .paq-chip-cristal {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 2.5px 9px; border-radius: 999px;
@@ -173,7 +164,17 @@
       text-transform: uppercase; color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.72);
       box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .paq-chip-suave {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+      color: #334155; background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .badge-archivo {
+      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+      font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      background: rgba(100, 116, 139, 0.14); color: #475569;
     }
 
     /* FILAS DE SOLICITUDES (VISTA VOTAR) */
@@ -189,7 +190,7 @@
     .btn-votar-mini { padding: 9px 14px; font-size: 12px; flex-shrink: 0; }
     .nav-boleta-pasos { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
-    /* ACORDEÓN DE RESULTADOS MEJORADO */
+    /* ACORDEÓN DE RESULTADOS (VISTA PÚBLICO) */
     .res-acordeon {
       position: relative; overflow: hidden;
       background:
@@ -212,11 +213,11 @@
     .res-acordeon.est-electo::before { background: linear-gradient(180deg, #16a34a, #12f2a1); box-shadow: 0 0 12px rgba(22, 163, 74, 0.42); }
     .res-acordeon.est-electo { background: linear-gradient(145deg, rgba(240, 253, 244, 0.88), rgba(255, 255, 255, 0.68)); border-color: rgba(22, 163, 74, 0.35); }
 
-    /* ESTATUS: 2DA VUELTA */
-    .res-acordeon.est-empate::before { background: linear-gradient(180deg, #eab308, #facc15); box-shadow: 0 0 12px rgba(234, 179, 8, 0.45); }
-    .res-acordeon.est-empate { background: linear-gradient(145deg, rgba(254, 252, 232, 0.88), rgba(255, 255, 255, 0.68)); border-color: rgba(234, 179, 8, 0.45); }
+    /* ESTATUS: 2DA VUELTA (NUEVO COLOR ÍNDIGO / VIOLETA ELÉCTRICO) */
+    .res-acordeon.est-segunda::before { background: linear-gradient(180deg, #4f46e5, #8b5cf6); box-shadow: 0 0 12px rgba(99, 102, 241, 0.45); }
+    .res-acordeon.est-segunda { background: linear-gradient(145deg, rgba(238, 242, 255, 0.90), rgba(245, 243, 255, 0.72)); border-color: rgba(99, 102, 241, 0.42); }
 
-    /* ESTATUS: RECHAZADA (ROJO DRAMÁTICO DE ALERTA) */
+    /* ESTATUS: RECHAZADA (ROJO DRAMÁTICO) */
     .res-acordeon.est-invalido {
       background:
         radial-gradient(circle at 88% 12%, rgba(255, 60, 60, 0.28), transparent 48%),
@@ -224,11 +225,7 @@
       border: 1.5px solid rgba(220, 38, 38, 0.72);
       animation: alertaRojaPulso 2.6s ease-in-out infinite;
     }
-    .res-acordeon.est-invalido::before {
-      width: 6px;
-      background: linear-gradient(180deg, #991b1b, #ef4444, #ff2a2a);
-      box-shadow: 0 0 16px rgba(239, 68, 68, 0.85);
-    }
+    .res-acordeon.est-invalido::before { width: 6px; background: linear-gradient(180deg, #991b1b, #ef4444, #ff2a2a); box-shadow: 0 0 16px rgba(239, 68, 68, 0.85); }
     .res-acordeon.est-invalido .res-sum-tit { color: #7f1d1d; }
     .res-acordeon.est-invalido .res-sum-cod { color: #b91c1c; }
     .res-acordeon.est-invalido .res-sum-meta { color: #991b1b; font-weight: 700; }
@@ -245,13 +242,7 @@
     .res-sum-meta { font-size: 11px; font-weight: 600; color: #475569; }
     .res-sum-der { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
 
-    .res-chevron-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 3px 8px; border-radius: 999px;
-      font-size: 10px; font-weight: 800; color: #334155;
-      background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.08);
-      transition: all 0.2s ease;
-    }
+    .res-chevron-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #334155; background: rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.08); transition: all 0.2s ease; }
     .res-chevron-arrow { display: inline-block; transition: transform 0.25s ease; }
     .res-acordeon[open] .res-chevron-pill { background: rgba(5, 0, 255, 0.10); color: #0500ff; border-color: rgba(5, 0, 255, 0.20); }
     .res-acordeon[open] .res-chevron-arrow { transform: rotate(180deg); }
@@ -261,13 +252,42 @@
     .mini-seg-no { background: linear-gradient(90deg, #dc2626, #ff3b3b); height: 100%; transition: width 0.5s ease; }
     .mini-seg-ab { background: #94a3b8; height: 100%; transition: width 0.5s ease; }
 
-    .res-detalle {
-      padding: 12px 14px 14px 18px;
-      display: flex; flex-direction: column; gap: 9px;
-      border-top: 1px dashed rgba(15, 23, 42, 0.12);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.50), rgba(248, 250, 252, 0.78));
-      animation: desplegarDetalle 0.24s ease-out;
+    .res-detalle { padding: 12px 14px 14px 18px; display: flex; flex-direction: column; gap: 9px; border-top: 1px dashed rgba(15, 23, 42, 0.12); background: linear-gradient(180deg, rgba(255, 255, 255, 0.50), rgba(248, 250, 252, 0.78)); animation: desplegarDetalle 0.24s ease-out; }
+
+    .historial-v1-box { background: rgba(238, 242, 255, 0.65); border: 1px solid rgba(99, 102, 241, 0.22); border-radius: 14px; padding: 9px 11px; font-size: 11.5px; }
+    .historial-v1-box summary { cursor: pointer; font-weight: 800; color: #4338ca; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+
+    /* PANEL DE CONTROL RELAJADO (ADMIN) */
+    .ctrl-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 18px; padding: 13px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
     }
+    .ctrl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .ctrl-cod { font-size: 10.5px; font-weight: 800; color: #475569; letter-spacing: 0.03em; }
+    .ctrl-tit { font-size: 13.5px; font-weight: 800; color: #0f172a; line-height: 1.25; margin-top: 2px; }
+    .ctrl-meta { font-size: 11px; color: #64748b; font-weight: 600; margin-top: 2px; }
+    .ctrl-pill { font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; flex-shrink: 0; }
+    .ctrl-pill.curso { background: rgba(5, 0, 255, 0.09); color: #0500ff; }
+    .ctrl-pill.electo { background: rgba(22, 163, 74, 0.12); color: #15803d; }
+    .ctrl-pill.invalido { background: rgba(220, 38, 38, 0.11); color: #b91c1c; }
+    .ctrl-pill.segunda { background: rgba(99, 102, 241, 0.14); color: #4338ca; }
+
+    .ctrl-actions { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid rgba(15, 23, 42, 0.06); }
+    .btn-quiet { padding: 6px 11px; font-size: 11.5px; font-weight: 700; border-radius: 10px; border: 1px solid rgba(15, 23, 42, 0.10); background: rgba(248, 250, 252, 0.9); color: #1e293b; box-shadow: none; backdrop-filter: none; }
+    .btn-quiet:hover { background: #ffffff; border-color: rgba(5, 0, 255, 0.3); color: #0500ff; transform: translateY(-1px); }
+    .btn-quiet-danger { padding: 6px 11px; font-size: 11.5px; font-weight: 700; border-radius: 10px; border: 1px solid rgba(220, 38, 38, 0.24); background: rgba(254, 242, 242, 0.9); color: #b91c1c; box-shadow: none; backdrop-filter: none; }
+    .btn-quiet-danger:hover { background: #dc2626; color: #ffffff; }
+    .btn-quiet-indigo { padding: 6px 12px; font-size: 11.5px; font-weight: 800; border-radius: 10px; border: 1px solid rgba(79, 70, 229, 0.30); background: linear-gradient(120deg, #4f46e5, #6366f1); color: #ffffff; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.22); }
+
+    /* AUDITORÍA Y REPORTES */
+    .audit-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .audit-stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .audit-stat { background: rgba(255, 255, 255, 0.75); border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 14px; padding: 9px 4px; text-align: center; }
+    .audit-stat strong { display: block; font-size: 18px; font-weight: 900; color: #0f172a; line-height: 1.1; }
+    .audit-stat span { display: block; font-size: 9px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-top: 2px; }
 
     /* MARCO DE FOTO LIQUID GLASS */
     .foto-glass-marco { padding: 5px; border-radius: 18px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(219, 234, 254, 0.48)); border: 1.5px solid rgba(255, 255, 255, 0.96); box-shadow: 0 8px 18px rgba(5, 0, 255, 0.10); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -298,7 +318,7 @@
     /* CARTELES DE ESTATUS */
     .cartel-estado { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; font-family: 'Blinker', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
     .cartel-estado.electo { background: linear-gradient(120deg, #16a34a, #10b981); color: #ffffff; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.32); }
-    .cartel-estado.empate { background: linear-gradient(120deg, #eab308, #facc15); color: #1f1500; box-shadow: 0 4px 12px rgba(234, 179, 8, 0.32); }
+    .cartel-estado.segunda { background: linear-gradient(120deg, #4f46e5, #7c3aed); color: #ffffff; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.36); }
     .cartel-estado.invalido { background: linear-gradient(120deg, #991b1b, #dc2626, #ff2a2a); background-size: 200% 200%; animation: flujoLiquido 3.5s ease infinite; color: #ffffff; box-shadow: 0 4px 16px rgba(220, 38, 38, 0.55); }
     .cartel-estado.curso { background: linear-gradient(120deg, #0500ff, #008cff); color: #ffffff; animation: brilloBadgeLanzamiento 2s ease-in-out infinite; }
 
@@ -313,13 +333,13 @@
     /* INPUTS Y CONTRASEÑAS */
     label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: #111111; }
     input[type="text"], input[type="password"], input[type="tel"], input[type="file"], input[type="datetime-local"], select, textarea {
-      width: 100%; padding: 12px 15px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.68); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      color: #000000; font-family: 'Inter', sans-serif; font-size: 14px;
+      width: 100%; padding: 11px 14px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: #000000; font-family: 'Inter', sans-serif; font-size: 13.5px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), inset 1px 1px 2px rgba(255, 255, 255, 0.95); transition: all 0.2s ease;
     }
     textarea { resize: vertical; min-height: 82px; }
-    input:focus, select:focus, textarea:focus { outline: none; background: rgba(255, 255, 255, 0.95); border-color: rgba(5, 0, 255, 0.55); box-shadow: 0 0 0 4px rgba(5, 0, 255, 0.12); }
+    input:focus, select:focus, textarea:focus { outline: none; background: rgba(255, 255, 255, 0.96); border-color: rgba(5, 0, 255, 0.55); box-shadow: 0 0 0 4px rgba(5, 0, 255, 0.12); }
     .pin-wrapper { position: relative; display: flex; align-items: center; }
     .pin-wrapper input { padding-right: 84px !important; }
     .btn-ojo { position: absolute; right: 8px; z-index: 3; width: 34px; height: 34px; padding: 0; border-radius: 999px; border: none; background: transparent; color: #334155; display: flex; align-items: center; justify-content: center; box-shadow: none; backdrop-filter: none; }
@@ -338,23 +358,22 @@
     .btn-azul { background: linear-gradient(120deg, rgba(5, 0, 255, 0.90), rgba(0, 145, 255, 0.86), rgba(45, 30, 255, 0.92), rgba(5, 0, 255, 0.90)); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.50); color: #ffffff; box-shadow: 0 10px 24px rgba(5, 0, 255, 0.26), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.55); }
     .btn-verde { background: linear-gradient(120deg, rgba(22, 163, 74, 0.92), rgba(52, 211, 153, 0.86), rgba(16, 185, 129, 0.94)); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.55); color: #ffffff; box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28), inset 1px 1px 2px rgba(255, 255, 255, 0.55); }
     .btn-critico { background: linear-gradient(120deg, #e72125, #ff474b, #c8191d, #e72125); background-size: 250% 250%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.50); color: #ffffff; box-shadow: 0 10px 22px rgba(231, 33, 37, 0.30), inset 1.5px 1.5px 2px rgba(255, 255, 255, 0.45); }
-    .btn-amarillo { background: linear-gradient(120deg, #eab308, #facc15, #ca8a04); background-size: 220% 220%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.60); color: #1f1500; box-shadow: 0 8px 18px rgba(234, 179, 8, 0.26); }
+    .btn-indigo { background: linear-gradient(120deg, #4f46e5, #7c3aed, #6366f1); background-size: 220% 220%; animation: flujoLiquido 6s ease infinite; border: 1px solid rgba(255, 255, 255, 0.55); color: #ffffff; box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28); }
     .btn-cristal { background: rgba(255, 255, 255, 0.70); border: 1px solid rgba(255, 255, 255, 0.90); color: #000000; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05), inset 1px 1px 2px rgba(255, 255, 255, 0.96); }
     .btn-oscuro { background: linear-gradient(135deg, rgba(20, 20, 20, 0.88), rgba(0, 0, 0, 0.78)); border: 1px solid rgba(255, 255, 255, 0.3); color: #ffffff; }
     .btn-mini { padding: 8px 12px; font-size: 12px; }
     .btn-azul::after, .btn-verde::after, .btn-critico::after { content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent); transform: skewX(-25deg); animation: destelloCristal 4.5s ease-in-out infinite; pointer-events: none; }
 
-    /* BLOQUES CON TEXTURA CRISTAL */
+    /* BLOQUES */
     .bloque-info { background: linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(241, 245, 255, 0.32)); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.86); border-radius: 22px; padding: 15px; display: flex; flex-direction: column; gap: 11px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05), inset 1px 1px 2px rgba(255, 255, 255, 0.96); }
     .bloque-info h4 { margin: 0; font-size: 12px; font-weight: 900; color: #0500ff; text-transform: uppercase; letter-spacing: 0.05em; }
 
-    .lista-padron { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .lista-padron { max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
     .fila-padron { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 8px 10px; border-radius: 13px; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03); gap: 8px; }
     .badge-voto { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; flex-shrink: 0; }
     .badge-voto.si { background: rgba(22, 163, 74, 0.16); color: #15803d; }
     .badge-voto.no { background: rgba(231, 33, 37, 0.15); color: #e72125; }
     .badge-voto.abst { background: rgba(0, 0, 0, 0.08); color: #475569; }
-    .card-resultado-puesto { background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(255, 255, 255, 0.94); border-radius: 18px; padding: 13px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 6px 14px rgba(15, 23, 42, 0.04); }
     .res-votos-pill { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(5, 0, 255, 0.12); color: #0500ff; flex-shrink: 0; }
     .paquete-item-box { background: rgba(255, 255, 255, 0.65); border: 1.5px dashed rgba(5, 0, 255, 0.30); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .chips-rapidos { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
@@ -463,10 +482,13 @@
         <div class="dato-resumen"><strong id="kpiConsejo" class="ok">0</strong><span>Consejeros</span></div>
       </div>
 
+      <!-- PESTAÑAS DINÁMICAS SEGÚN ROL: VOTANTE (3), AUDITOR (4), ADMIN (5) -->
       <nav class="nav-tabs" id="navTabs">
-        <button type="button" class="tab-btn activo" id="tabVotar" onclick="cambiarVista('votar')">Votar</button>
+        <button type="button" class="tab-btn" id="tabVotar" onclick="cambiarVista('votar')">Votar</button>
+        <button type="button" class="tab-btn oculto" id="tabAuditoria" onclick="cambiarVista('auditoria')">Auditoría</button>
         <button type="button" class="tab-btn" id="tabPublico" onclick="cambiarVista('publico')">Público</button>
         <button type="button" class="tab-btn" id="tabConsejo" onclick="cambiarVista('consejo')">Consejo</button>
+        <button type="button" class="tab-btn oculto" id="tabBitacora" onclick="cambiarVista('bitacora')">Bitácora</button>
         <button type="button" class="tab-btn oculto" id="tabPublicar" onclick="cambiarVista('publicar')">Publicar</button>
         <button type="button" class="tab-btn oculto" id="tabControl" onclick="cambiarVista('control')">Control</button>
         <button type="button" class="tab-btn oculto" id="tabPadron" onclick="cambiarVista('padron')">Padrón</button>
@@ -504,17 +526,18 @@
         </div>
       </div>
 
-      <!-- 2. VISTA PÚBLICO -->
+      <!-- 2. VISTA PÚBLICO (CON ARCHIVO +7 DÍAS Y BUSCADOR GLOBAL) -->
       <div id="vistaPublico" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
-        <input type="text" id="buscadorPublico" placeholder="Buscar por código, paquete, título o consejero..." oninput="renderPublico()">
-        <div class="filtros-capsula cuatro" id="filtrosPublico">
-          <button type="button" class="filtro-pill activo" onclick="setFiltroPublico('TODAS', this)">Todas</button>
+        <input type="text" id="buscadorPublico" placeholder="Buscar en toda la base (código, paquete, cargo, nombre)..." oninput="renderPublico()">
+        <div class="filtros-capsula cinco" id="filtrosPublico">
+          <button type="button" class="filtro-pill activo" onclick="setFiltroPublico('RECIENTES', this)">Recientes</button>
           <button type="button" class="filtro-pill" onclick="setFiltroPublico('ABIERTAS', this)">En curso</button>
           <button type="button" class="filtro-pill" onclick="setFiltroPublico('CERRADAS', this)">Cerradas</button>
           <button type="button" class="filtro-pill" onclick="setFiltroPublico('PAQUETE', this)">Paquetes</button>
+          <button type="button" class="filtro-pill" onclick="setFiltroPublico('ARCHIVO', this)">Archivo</button>
         </div>
         <div class="bloque-info">
-          <h4>Resoluciones · Toca una para ver detalle</h4>
+          <h4 id="tituloPublicoLista">Resoluciones Recientes · Toca una para ver detalle</h4>
           <div id="listaResultadosPublicos" style="display:flex; flex-direction:column; gap:10px;"></div>
         </div>
       </div>
@@ -527,7 +550,65 @@
         </div>
       </div>
 
-      <!-- 4. ADMIN · PUBLICAR -->
+      <!-- 4. VISTA AUDITORÍA (EXCLUSIVA PERFIL AUDITOR) -->
+      <div id="vistaAuditoria" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="bloque-info">
+          <h4>Consola Especializada de Auditoría y Consultas</h4>
+          <input type="text" id="auditSearch" placeholder="Buscar por código, título, folio SHA-256 o texto..." oninput="renderAuditoria()">
+          <div class="audit-grid-2">
+            <div>
+              <label for="auditPaquete">Paquete / Grupo</label>
+              <select id="auditPaquete" onchange="renderAuditoria()"></select>
+            </div>
+            <div>
+              <label for="auditEstatus">Estatus</label>
+              <select id="auditEstatus" onchange="renderAuditoria()">
+                <option value="TODOS">Todos</option>
+                <option value="EN CURSO">En curso</option>
+                <option value="APROBADA">Aprobadas</option>
+                <option value="RECHAZADA">Rechazadas</option>
+                <option value="2DA VUELTA">En 2da Vuelta</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="auditConsejero">Auditar historial de un Consejero</label>
+            <select id="auditConsejero" onchange="renderAuditoria()"></select>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:12px; cursor:pointer; margin:0;">
+            <input type="checkbox" id="auditIncluirArchivo" checked onchange="renderAuditoria()" style="width:16px; height:16px; accent-color:#0500ff;">
+            Incluir resoluciones archivadas (+7 días)
+          </label>
+
+          <div class="audit-stat-row" id="auditKpis"></div>
+
+          <div class="audit-grid-2">
+            <button type="button" class="btn-azul btn-mini" onclick="descargarResumenEjecutivoPDF()">Resumen PDF</button>
+            <button type="button" class="btn-oscuro btn-mini" onclick="exportarAuditoriaCSV()">Exportar CSV</button>
+          </div>
+        </div>
+
+        <details class="bloque-info">
+          <summary style="cursor:pointer; font-size:12px; font-weight:900; color:#0500ff; text-transform:uppercase; list-style:none;">▾ Participación por Consejero (Resumen)</summary>
+          <div id="auditTablaParticipacion" class="lista-padron" style="margin-top:8px;"></div>
+        </details>
+
+        <div class="bloque-info">
+          <h4 id="auditResultadosTitulo">Resultados de Consulta</h4>
+          <div id="auditListaResultados" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+
+      <!-- 5. VISTA BITÁCORA (EXCLUSIVA AUDITOR) -->
+      <div id="vistaBitacora" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="bloque-info">
+          <h4>Bitácora de Movimientos del Sistema</h4>
+          <input type="text" id="buscadorBitacora" placeholder="Filtrar por actor, acción o código..." oninput="renderBitacora()">
+          <div id="listaBitacora" class="lista-padron" style="max-height:380px;"></div>
+        </div>
+      </div>
+
+      <!-- 6. ADMIN · PUBLICAR -->
       <div id="vistaPublicar" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
           <h4>Publicar Solicitud o Paquete de Reforma</h4>
@@ -558,18 +639,24 @@
         </div>
       </div>
 
-      <!-- 5. ADMIN · CONTROL -->
-      <div id="vistaControl" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
+      <!-- 7. ADMIN · CONTROL RELAJADO -->
+      <div id="vistaControl" class="oculto" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="filtros-capsula cuatro" id="filtrosControl">
+          <button type="button" class="filtro-pill activo" onclick="setFiltroControl('ACTIVAS', this)">Activas</button>
+          <button type="button" class="filtro-pill" onclick="setFiltroControl('SEGUNDA', this)">2da Vuelta</button>
+          <button type="button" class="filtro-pill" onclick="setFiltroControl('CERRADAS', this)">Cerradas</button>
+          <button type="button" class="filtro-pill" onclick="setFiltroControl('ARCHIVO', this)">Archivo</button>
+        </div>
         <div class="bloque-info">
-          <h4>Control de Resoluciones, 2da Vuelta y Actas PDF</h4>
-          <div id="adminListaSolicitudes" style="display:flex; flex-direction:column; gap:10px;"></div>
+          <h4>Gestión de Resoluciones y Actas</h4>
+          <div id="adminListaSolicitudes" style="display:flex; flex-direction:column; gap:9px;"></div>
         </div>
       </div>
 
-      <!-- 6. ADMIN · PADRÓN -->
+      <!-- 8. ADMIN · PADRÓN -->
       <div id="vistaPadron" class="oculto" style="display:flex; flex-direction:column; gap:14px;">
         <div class="bloque-info">
-          <h4>Registrar Miembro del Consejo (Foto 1:1)</h4>
+          <h4>Registrar Miembro o Perfil (Foto 1:1)</h4>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <div><label for="mId">ID Interno</label><input type="text" id="mId" placeholder="EJ. CX2" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()"></div>
             <div><label for="mPin">PIN</label><input type="text" id="mPin" placeholder="Ej. 1533" maxlength="6"></div>
@@ -592,7 +679,8 @@
                 <option value="SER — Estructuras y Recuperación">SER — Estructuras y Recuperación</option>
                 <option value="SSOC — Seguridad y Operaciones de Campo">SSOC — Seguridad y Operaciones de Campo</option>
               </optgroup>
-              <optgroup label="Operación del Sistema">
+              <optgroup label="Perfiles Especializados">
+                <option value="AUDITORÍA Y CONSULTAS">AUDITORÍA Y CONSULTAS</option>
                 <option value="ADMINISTRACIÓN SISEI">ADMINISTRACIÓN SISEI</option>
               </optgroup>
             </select>
@@ -602,6 +690,7 @@
               <label for="mRol">Rol en SISEI</label>
               <select id="mRol">
                 <option value="VOTANTE">VOTANTE (Consejero)</option>
+                <option value="AUDITOR">AUDITOR (Consultas)</option>
                 <option value="ADMIN">ADMIN (Operador)</option>
               </select>
             </div>
@@ -663,13 +752,12 @@
   <script>
     const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbwTsoSI7lUw_6DDkM2T4LmwKFXfNLXUuA_q4h8IIKuHmiXzyAVTFGFy4UxXTJ7Y0OtqCQ/exec";
 
-    // PALETA CRISTALINA PARA PAQUETES DE REFORMA (DETERMINISTA POR CLAVE)
     const PALETA_PAQUETES = [
       { grad: "linear-gradient(120deg, #7c3aed, #a855f7, #6366f1)", bar: "linear-gradient(180deg, #7c3aed, #a855f7)", tint: "rgba(124, 58, 237, 0.08)" },
       { grad: "linear-gradient(120deg, #0284c7, #06b6d4, #38bdf8)", bar: "linear-gradient(180deg, #0284c7, #06b6d4)", tint: "rgba(6, 182, 212, 0.09)" },
       { grad: "linear-gradient(120deg, #db2777, #ec4899, #f43f5e)", bar: "linear-gradient(180deg, #db2777, #f43f5e)", tint: "rgba(219, 39, 119, 0.08)" },
       { grad: "linear-gradient(120deg, #059669, #10b981, #14b8a6)", bar: "linear-gradient(180deg, #059669, #14b8a6)", tint: "rgba(16, 185, 129, 0.08)" },
-      { grad: "linear-gradient(120deg, #d97706, #f59e0b, #fb923c)", bar: "linear-gradient(180deg, #d97706, #f59e0b)", tint: "rgba(245, 158, 11, 0.09)" },
+      { grad: "linear-gradient(120deg, #0ea5e9, #3b82f6, #6366f1)", bar: "linear-gradient(180deg, #0ea5e9, #6366f1)", tint: "rgba(59, 130, 246, 0.09)" },
       { grad: "linear-gradient(120deg, #4338ca, #6366f1, #818cf8)", bar: "linear-gradient(180deg, #4338ca, #818cf8)", tint: "rgba(99, 102, 241, 0.09)" }
     ];
 
@@ -692,8 +780,9 @@
     }
 
     let usuarioActivo = null, pinActivo = "";
-    let estado = { padron: [], solicitudes: [], misVotos: {} };
-    let solicitudActiva = null, votoPendiente = null, filtroPublico = "TODAS";
+    let estado = { padron: [], solicitudes: [], misVotos: {}, bitacora: [] };
+    let solicitudActiva = null, votoPendiente = null;
+    let filtroPublico = "RECIENTES", filtroControl = "ACTIVAS";
 
     function toast(mensaje, tipo = "") {
       const cont = document.getElementById('toastContainer');
@@ -746,23 +835,23 @@
       const umbral = total > 0 ? Math.ceil((2 * total) / 3) : 0;
 
       if (s.abierta) {
-        return { texto: s.vuelta === 2 ? "EN CURSO · 2V" : "EN CURSO", clase: "curso", pasa2V: false, umbral, baliza: "verde" };
+        return { texto: s.vuelta === 2 ? "EN CURSO · 2V" : "EN CURSO", clave: "EN CURSO", clase: "curso", pasa2V: false, umbral, baliza: "verde" };
       }
       if (total === 0) {
         return s.vuelta === 2
-          ? { texto: "RECHAZADA", clase: "invalido", pasa2V: false, umbral: 0, baliza: "rojo" }
-          : { texto: "2DA VUELTA", clase: "empate", pasa2V: true, umbral: 0, baliza: "ambar" };
+          ? { texto: "RECHAZADA", clave: "RECHAZADA", clase: "invalido", pasa2V: false, umbral: 0, baliza: "rojo" }
+          : { texto: "2DA VUELTA", clave: "2DA VUELTA", clase: "segunda", pasa2V: true, umbral: 0, baliza: "indigo" };
       }
       if (s.conteo.si >= umbral) {
-        return { texto: s.vuelta === 2 ? "APROBADA (2V)" : "APROBADA", clase: "electo", pasa2V: false, umbral, baliza: "" };
+        return { texto: s.vuelta === 2 ? "APROBADA (2V)" : "APROBADA", clave: "APROBADA", clase: "electo", pasa2V: false, umbral, baliza: "" };
       }
       if (s.conteo.no >= umbral) {
-        return { texto: s.vuelta === 2 ? "RECHAZADA (2V)" : "RECHAZADA", clase: "invalido", pasa2V: false, umbral, baliza: "rojo" };
+        return { texto: s.vuelta === 2 ? "RECHAZADA (2V)" : "RECHAZADA", clave: "RECHAZADA", clase: "invalido", pasa2V: false, umbral, baliza: "rojo" };
       }
       if (s.vuelta === 2) {
-        return { texto: "RECHAZADA (2V)", clase: "invalido", pasa2V: false, umbral, baliza: "rojo" };
+        return { texto: "RECHAZADA (2V)", clave: "RECHAZADA", clase: "invalido", pasa2V: false, umbral, baliza: "rojo" };
       }
-      return { texto: "2DA VUELTA", clase: "empate", pasa2V: true, umbral, baliza: "ambar" };
+      return { texto: "2DA VUELTA", clave: "2DA VUELTA", clase: "segunda", pasa2V: true, umbral, baliza: "indigo" };
     }
 
     function extraerSiglaCorta(s) {
@@ -783,6 +872,7 @@
       estado.padron = data.padron || [];
       estado.solicitudes = data.solicitudes || [];
       estado.misVotos = data.misVotos || {};
+      estado.bitacora = data.bitacora || [];
       actualizarRelojesUI();
       if (usuarioActivo) renderizarTodo();
     }
@@ -869,12 +959,22 @@
         if (!data.ok) { toast(data.mensaje, "err"); return; }
         usuarioActivo = data.usuario; pinActivo = pin;
         const esAdmin = usuarioActivo.rol === "ADMIN";
+        const esAuditor = usuarioActivo.rol === "AUDITOR";
+
         document.getElementById('fotoUsuarioActivo').innerHTML = renderFoto(usuarioActivo.foto, usuarioActivo.nombre);
         document.getElementById('nombreUsuarioActivo').textContent = esAdmin ? "ADMINISTRACIÓN SISEI" : usuarioActivo.nombre;
-        document.getElementById('metaUsuarioActivo').textContent = esAdmin ? "OPERACIÓN DEL SISTEMA · ADMIN" : `${usuarioActivo.matricula} · ${usuarioActivo.cargo}`;
+        document.getElementById('metaUsuarioActivo').textContent = esAdmin
+          ? "OPERACIÓN DEL SISTEMA · ADMIN"
+          : (esAuditor ? `PERFIL DE AUDITORÍA · ${usuarioActivo.matricula}` : `${usuarioActivo.matricula} · ${usuarioActivo.cargo}`);
 
-        document.getElementById('navTabs').classList.toggle('con-admin', esAdmin);
+        // Configurar barra de pestañas por perfil
+        const nav = document.getElementById('navTabs');
+        nav.className = "nav-tabs" + (esAdmin ? " cinco" : (esAuditor ? " cuatro" : ""));
+        document.getElementById('tabVotar').classList.toggle('oculto', esAuditor);
+        document.getElementById('tabAuditoria').classList.toggle('oculto', !esAuditor);
+        document.getElementById('tabPublico').classList.remove('oculto');
         document.getElementById('tabConsejo').classList.toggle('oculto', esAdmin);
+        document.getElementById('tabBitacora').classList.toggle('oculto', !esAuditor);
         document.getElementById('tabPublicar').classList.toggle('oculto', !esAdmin);
         document.getElementById('tabControl').classList.toggle('oculto', !esAdmin);
         document.getElementById('tabPadron').classList.toggle('oculto', !esAdmin);
@@ -883,7 +983,7 @@
         document.getElementById('panelPrincipal').classList.remove('oculto');
         aplicarEstado(data);
         if (esAdmin) inicializarFormularioAdmin();
-        cambiarVista('votar');
+        cambiarVista(esAuditor ? 'auditoria' : 'votar');
       } catch (e) { toast("Error de conexión con el servidor", "err"); }
       finally { btn.disabled = false; btn.textContent = "Ingresar a SISEI · CODI"; }
     }
@@ -897,7 +997,7 @@
     }
 
     function cambiarVista(vista) {
-      ['votar', 'publico', 'consejo', 'publicar', 'control', 'padron'].forEach(v => {
+      ['votar', 'auditoria', 'publico', 'consejo', 'bitacora', 'publicar', 'control', 'padron'].forEach(v => {
         const cap = v.charAt(0).toUpperCase() + v.slice(1);
         document.getElementById('vista' + cap).classList.add('oculto');
         document.getElementById('tab' + cap).classList.remove('activo');
@@ -909,13 +1009,13 @@
     }
 
     function renderizarTodo() {
-      const votantes = estado.padron.filter(p => p.rol !== "ADMIN");
+      const votantes = estado.padron.filter(p => p.rol === "VOTANTE");
       const abiertas = estado.solicitudes.filter(s => s.abierta);
       const pendientes = abiertas.filter(s => !estado.misVotos[s.codigo]);
 
       const el1 = document.getElementById('kpiPendientes'), el2 = document.getElementById('kpiActivas'), el3 = document.getElementById('kpiConsejo');
-      el1.textContent = usuarioActivo.rol === "ADMIN" ? estado.solicitudes.length : pendientes.length;
-      document.getElementById('lblKpi1').textContent = usuarioActivo.rol === "ADMIN" ? "Total" : "Por votar";
+      el1.textContent = usuarioActivo.rol === "VOTANTE" ? pendientes.length : estado.solicitudes.length;
+      document.getElementById('lblKpi1').textContent = usuarioActivo.rol === "VOTANTE" ? "Por votar" : "Total";
       el2.textContent = abiertas.length;
       el3.textContent = votantes.length;
       animarPop(el1); animarPop(el2); animarPop(el3);
@@ -924,19 +1024,21 @@
       renderPublico();
       renderConsejo();
       if (usuarioActivo.rol === "ADMIN") renderAdmin();
+      if (usuarioActivo.rol === "AUDITOR") { poblarFiltrosAuditoria(); renderAuditoria(); renderBitacora(); }
     }
 
     function renderListaSolicitudes() {
       const cont = document.getElementById('contenedorListaSolicitudes');
       cont.innerHTML = "";
       const esAdmin = usuarioActivo.rol === "ADMIN";
+      const visibles = estado.solicitudes.filter(s => !s.archivada);
 
-      if (!estado.solicitudes.length) {
-        cont.innerHTML = `<div class="bloque-info" style="text-align:center;"><p style="margin:0; font-size:12.5px; color:#475569;">Aún no hay solicitudes registradas en el Consejo Directivo.</p></div>`;
+      if (!visibles.length) {
+        cont.innerHTML = `<div class="bloque-info" style="text-align:center;"><p style="margin:0; font-size:12.5px; color:#475569;">No hay resoluciones recientes. Consulta el histórico en la pestaña Público.</p></div>`;
         return;
       }
 
-      estado.solicitudes.forEach(s => {
+      visibles.forEach(s => {
         const yaVoto = Boolean(estado.misVotos[s.codigo]);
         const paqSt = s.modo === "PAQUETE" ? obtenerEstiloPaquete(s.paquete) : null;
         const fila = document.createElement('div');
@@ -946,7 +1048,7 @@
         const sigla = extraerSiglaCorta(s);
         const etiquetaSub = esAdmin
           ? `${s.codigo} · ${s.abierta ? 'Abierta' : 'Cerrada'}`
-          : (yaVoto ? `✓ Votado: ${estado.misVotos[s.codigo].voto}` : (s.abierta ? `${s.codigo} · Pendiente` : `${s.codigo} · Cerrada`));
+          : (yaVoto ? `✓ Votado (${s.vuelta}V): ${estado.misVotos[s.codigo].voto}` : (s.abierta ? `${s.codigo} · Pendiente` : `${s.codigo} · Cerrada`));
 
         const btnClase = esAdmin ? 'btn-cristal' : (yaVoto ? 'btn-verde' : (s.abierta ? 'btn-azul' : 'btn-cristal'));
         const btnTexto = esAdmin ? 'Vista previa' : (yaVoto ? 'Votado' : (s.abierta ? 'Votar' : 'Cerrada'));
@@ -956,10 +1058,8 @@
           <div class="eleccion-id">
             <div class="sigla-badge">${escapeHtml(sigla)}<span class="sigla-equis"><span>✕</span><span>✕</span><span>✕</span></span></div>
             <div style="min-width:0;">
-              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:2px;">
-                ${s.modo === "PAQUETE" ? renderBadgePaquete(s.paquete) : ""}
-              </div>
-              <div class="eleccion-nombre">${escapeHtml(s.titulo)}${s.vuelta === 2 ? ' (2V)' : ''}</div>
+              ${s.modo === "PAQUETE" ? `<div style="margin-bottom:2px;">${renderBadgePaquete(s.paquete)}</div>` : ""}
+              <div class="eleccion-nombre">${escapeHtml(s.titulo)}${s.vuelta === 2 ? ' (2ª Vuelta)' : ''}</div>
               <div class="eleccion-sub">${escapeHtml(etiquetaSub)}</div>
             </div>
           </div>
@@ -994,7 +1094,7 @@
             </div>
             ${s.modo === "PAQUETE" ? renderBadgePaquete(s.paquete) : ""}
           </div>
-          <div style="font-size:15px; font-weight:900; color:#000000; line-height:1.25;">${escapeHtml(s.titulo)}</div>
+          <div style="font-size:15px; font-weight:900; color:#000000; line-height:1.25;">${escapeHtml(s.titulo)}${s.vuelta === 2 ? ' · 2DA VUELTA DEFINITIVA' : ''}</div>
           <div style="font-size:12.5px; color:#1e293b; white-space:pre-wrap; background:rgba(255,255,255,0.68); padding:10px 12px; border-radius:12px;">${escapeHtml(s.descripcion)}</div>
           <em style="font-size:11px; color:#475569; text-align:center;">Requiere mayoría calificada de dos terceras partes (2/3) para aprobación o rechazo definitivo.</em>
         </div>
@@ -1026,10 +1126,11 @@
     }
 
     function irASiguienteSolicitud() {
-      if (!estado.solicitudes.length) return;
-      const idx = solicitudActiva ? estado.solicitudes.findIndex(x => x.codigo === solicitudActiva.codigo) : -1;
-      for (let step = 1; step <= estado.solicitudes.length; step++) {
-        const next = estado.solicitudes[(idx + step) % estado.solicitudes.length];
+      const lista = estado.solicitudes.filter(s => !s.archivada);
+      if (!lista.length) return;
+      const idx = solicitudActiva ? lista.findIndex(x => x.codigo === solicitudActiva.codigo) : -1;
+      for (let step = 1; step <= lista.length; step++) {
+        const next = lista[(idx + step) % lista.length];
         if (usuarioActivo.rol === "ADMIN" || (next.abierta && !estado.misVotos[next.codigo])) {
           abrirBoleta(next.codigo); return;
         }
@@ -1073,105 +1174,127 @@
       renderPublico();
     }
 
-    // RESULTADOS DINÁMICOS CON BALIZAS DE LANZAMIENTO, ROJO DRAMÁTICO Y PAQUETES CRISTALINOS
+    function construirTarjetaPublica(s, mostrarFolios = false) {
+      const res = evaluarResolucion(s);
+      const paqSt = s.modo === "PAQUETE" ? obtenerEstiloPaquete(s.paquete) : null;
+      const puedeDescargar = usuarioActivo && (usuarioActivo.rol === "ADMIN" || usuarioActivo.rol === "AUDITOR");
+      const tot = s.conteo.total || 1;
+      const pctSi = s.conteo.total ? Math.round((s.conteo.si / tot) * 100) : 0;
+      const pctNo = s.conteo.total ? Math.round((s.conteo.no / tot) * 100) : 0;
+      const pctAb = s.conteo.total ? Math.round((s.conteo.abst / tot) * 100) : 0;
+
+      const styleExtra = (paqSt && res.clase === "curso")
+        ? `style="--paq-grad:${paqSt.bar}; background: radial-gradient(circle at 95% 10%, ${paqSt.tint}, transparent 52%), linear-gradient(145deg, rgba(255,255,255,0.82), rgba(244,248,255,0.62));"`
+        : "";
+
+      const renderListaVotos = (lista) => !lista.length
+        ? `<div style="font-size:11.5px; color:#64748b; text-align:center; padding:4px;">Sin votos registrados.</div>`
+        : lista.map(v => {
+            const cls = v.voto.includes("A FAVOR") ? "si" : (v.voto.includes("EN CONTRA") ? "no" : "abst");
+            return `
+              <div class="fila-padron">
+                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                  ${renderFoto(v.foto, v.nombre, "xs")}
+                  <div style="min-width:0;">
+                    <strong style="display:block; font-size:11.5px;">${escapeHtml(v.nombre)}</strong>
+                    <span style="font-size:10px; color:#555;">${escapeHtml(v.id)} · ${escapeHtml(v.cargo)}${mostrarFolios && v.folio ? ` · ${escapeHtml(v.folio)}` : ''}</span>
+                  </div>
+                </div>
+                <span class="badge-voto ${cls}">${escapeHtml(v.voto)}</span>
+              </div>`;
+          }).join('');
+
+      const bloqueV1 = (s.vuelta === 2 && s.conteoV1) ? `
+        <details class="historial-v1-box">
+          <summary><span>Historial · 1ra Vuelta (${s.conteoV1.total} votos)</span><span>▾</span></summary>
+          <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
+            <div style="font-size:11px; color:#312e81; font-weight:700;">SÍ: ${s.conteoV1.si} · NO: ${s.conteoV1.no} · Abstención: ${s.conteoV1.abst}</div>
+            ${renderListaVotos(s.votosV1 || [])}
+          </div>
+        </details>
+      ` : "";
+
+      return `
+        <details class="res-acordeon est-${res.clase}" ${styleExtra}>
+          <summary>
+            <div class="res-sum-top">
+              <div class="res-sum-izq">
+                <div class="res-cod-row">
+                  <span class="res-sum-cod">${escapeHtml(s.codigo)}</span>
+                  ${s.modo === 'PAQUETE' ? renderBadgePaquete(s.paquete) : ''}
+                  ${s.archivada ? `<span class="badge-archivo">Archivada</span>` : ''}
+                </div>
+                <span class="res-sum-tit">${escapeHtml(s.titulo)}</span>
+                <span class="res-sum-meta">${s.vuelta === 2 ? '2ª Vuelta · ' : ''}${s.conteo.total} ${s.conteo.total === 1 ? 'voto' : 'votos'} · Req. 2/3 (${res.umbral || '—'})</span>
+              </div>
+              <div class="res-sum-der">
+                <span class="cartel-estado ${res.clase}">${res.baliza ? renderBaliza(res.baliza) : ''}${res.texto}</span>
+                <span class="res-chevron-pill"><span class="res-chevron-arrow">▾</span> Detalle</span>
+              </div>
+            </div>
+            <div class="mini-progress-track">
+              <div class="mini-seg-si" style="width:${pctSi}%"></div>
+              <div class="mini-seg-no" style="width:${pctNo}%"></div>
+              <div class="mini-seg-ab" style="width:${pctAb}%"></div>
+            </div>
+          </summary>
+
+          <div class="res-detalle">
+            <div style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:14px; background:rgba(255,255,255,0.84); border:1px solid rgba(15,23,42,0.05);">
+              ${renderFoto(s.presentaFoto, s.presentaNombre, 'xs')}
+              <div style="min-width:0; font-size:11.5px; color:#334155;">
+                Presenta: <strong style="color:#0f172a;">${escapeHtml(s.presentaNombre)}</strong>
+              </div>
+            </div>
+
+            <div class="res-bar-item"><div class="res-bar-top"><span>A favor (SÍ)</span><span class="res-votos-pill">${s.conteo.si}/${s.conteo.total} (${pctSi}%)</span></div><div class="res-bar-track"><div class="res-bar-fill ganador" style="width:${pctSi}%"></div></div></div>
+            <div class="res-bar-item"><div class="res-bar-top"><span>En contra (NO)</span><span class="res-votos-pill">${s.conteo.no}/${s.conteo.total} (${pctNo}%)</span></div><div class="res-bar-track"><div class="res-bar-fill rojo" style="width:${pctNo}%"></div></div></div>
+            <div class="res-bar-item"><div class="res-bar-top"><span>Abstención</span><span class="res-votos-pill">${s.conteo.abst}/${s.conteo.total} (${pctAb}%)</span></div><div class="res-bar-track"><div class="res-bar-fill gris" style="width:${pctAb}%"></div></div></div>
+
+            <div style="font-size:11px; font-weight:800; color:#0500ff; text-transform:uppercase; margin-top:4px;">Registro Público Nominal (${s.vuelta === 2 ? '2da Vuelta' : '1ra Vuelta'})</div>
+            <div class="lista-padron">${renderListaVotos(s.votos)}</div>
+            ${bloqueV1}
+            ${puedeDescargar ? `<button type="button" class="btn-oscuro btn-mini" onclick="descargarActaResolucion('${s.codigo}')">Descargar Acta Oficial (PDF)</button>` : ''}
+          </div>
+        </details>
+      `;
+    }
+
     function renderPublico() {
       const cont = document.getElementById('listaResultadosPublicos');
       const q = (document.getElementById('buscadorPublico')?.value || "").trim().toUpperCase();
-      const esAdmin = usuarioActivo && usuarioActivo.rol === "ADMIN";
+      const tituloEl = document.getElementById('tituloPublicoLista');
 
       const filtradas = estado.solicitudes.filter(s => {
-        if (filtroPublico === "ABIERTAS" && !s.abierta) return false;
-        if (filtroPublico === "CERRADAS" && s.abierta) return false;
-        if (filtroPublico === "PAQUETE" && s.modo !== "PAQUETE") return false;
-        if (!q) return true;
-        return s.codigo.includes(q) || s.paquete.includes(q) || s.titulo.toUpperCase().includes(q) || s.presentaNombre.includes(q) || s.votos.some(v => v.nombre.includes(q) || v.id.includes(q));
+        // Si el usuario escribe en el buscador, busca en TODA la base incluyendo archivo
+        if (q) {
+          const enVotos = s.votos.some(v => v.nombre.includes(q) || v.id.includes(q) || v.cargo.includes(q));
+          return s.codigo.includes(q) || s.paquete.includes(q) || s.titulo.toUpperCase().includes(q) || s.presentaNombre.includes(q) || enVotos;
+        }
+        if (filtroPublico === "ARCHIVO") return s.archivada;
+        if (s.archivada) return false;
+        if (filtroPublico === "ABIERTAS") return s.abierta;
+        if (filtroPublico === "CERRADAS") return !s.abierta;
+        if (filtroPublico === "PAQUETE") return s.modo === "PAQUETE";
+        return true;
       });
 
+      tituloEl.textContent = q
+        ? `Resultados en Base Histórica (${filtradas.length})`
+        : (filtroPublico === "ARCHIVO" ? `Archivo Histórico (+7 días) · ${filtradas.length}` : "Resoluciones Recientes · Toca una para ver detalle");
+
       if (!filtradas.length) {
-        cont.innerHTML = `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Sin resoluciones que coincidan.</p>`;
+        cont.innerHTML = `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Sin resoluciones en esta vista.</p>`;
         return;
       }
-
-      cont.innerHTML = filtradas.map(s => {
-        const res = evaluarResolucion(s);
-        const paqSt = s.modo === "PAQUETE" ? obtenerEstiloPaquete(s.paquete) : null;
-        const tot = s.conteo.total || 1;
-        const pctSi = s.conteo.total ? Math.round((s.conteo.si / tot) * 100) : 0;
-        const pctNo = s.conteo.total ? Math.round((s.conteo.no / tot) * 100) : 0;
-        const pctAb = s.conteo.total ? Math.round((s.conteo.abst / tot) * 100) : 0;
-
-        // Si es paquete y está en curso, aplicamos el degradado cristalino del paquete a su barra lateral y tinte sutil
-        const styleExtra = (paqSt && res.clase === "curso")
-          ? `style="--paq-grad:${paqSt.bar}; background: radial-gradient(circle at 95% 10%, ${paqSt.tint}, transparent 52%), linear-gradient(145deg, rgba(255,255,255,0.82), rgba(244,248,255,0.62));"`
-          : "";
-
-        const filasNom = !s.votos.length
-          ? `<div style="font-size:11.5px; color:#64748b; text-align:center; padding:4px;">Sin votos registrados aún.</div>`
-          : s.votos.map(v => {
-              const cls = v.voto.includes("A FAVOR") ? "si" : (v.voto.includes("EN CONTRA") ? "no" : "abst");
-              return `
-                <div class="fila-padron">
-                  <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                    ${renderFoto(v.foto, v.nombre, "xs")}
-                    <div style="min-width:0;">
-                      <strong style="display:block; font-size:11.5px;">${escapeHtml(v.nombre)}</strong>
-                      <span style="font-size:10px; color:#555;">${escapeHtml(v.id)} · ${escapeHtml(v.cargo)}</span>
-                    </div>
-                  </div>
-                  <span class="badge-voto ${cls}">${escapeHtml(v.voto)}</span>
-                </div>`;
-            }).join('');
-
-        return `
-          <details class="res-acordeon est-${res.clase}" ${styleExtra}>
-            <summary>
-              <div class="res-sum-top">
-                <div class="res-sum-izq">
-                  <div class="res-cod-row">
-                    <span class="res-sum-cod">${escapeHtml(s.codigo)}</span>
-                    ${s.modo === 'PAQUETE' ? renderBadgePaquete(s.paquete) : ''}
-                  </div>
-                  <span class="res-sum-tit">${escapeHtml(s.titulo)}</span>
-                  <span class="res-sum-meta">${s.conteo.total} ${s.conteo.total === 1 ? 'voto' : 'votos'} · Req. 2/3 (${res.umbral || '—'})</span>
-                </div>
-                <div class="res-sum-der">
-                  <span class="cartel-estado ${res.clase}">${res.baliza ? renderBaliza(res.baliza) : ''}${res.texto}</span>
-                  <span class="res-chevron-pill"><span class="res-chevron-arrow">▾</span> Detalle</span>
-                </div>
-              </div>
-              <div class="mini-progress-track">
-                <div class="mini-seg-si" style="width:${pctSi}%"></div>
-                <div class="mini-seg-no" style="width:${pctNo}%"></div>
-                <div class="mini-seg-ab" style="width:${pctAb}%"></div>
-              </div>
-            </summary>
-
-            <div class="res-detalle">
-              <div style="display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:14px; background:rgba(255,255,255,0.84); border:1px solid rgba(15,23,42,0.05);">
-                ${renderFoto(s.presentaFoto, s.presentaNombre, 'xs')}
-                <div style="min-width:0; font-size:11.5px; color:#334155;">
-                  Presenta: <strong style="color:#0f172a;">${escapeHtml(s.presentaNombre)}</strong>
-                </div>
-              </div>
-
-              <div class="res-bar-item"><div class="res-bar-top"><span>A favor (SÍ)</span><span class="res-votos-pill">${s.conteo.si}/${s.conteo.total} (${pctSi}%)</span></div><div class="res-bar-track"><div class="res-bar-fill ganador" style="width:${pctSi}%"></div></div></div>
-              <div class="res-bar-item"><div class="res-bar-top"><span>En contra (NO)</span><span class="res-votos-pill">${s.conteo.no}/${s.conteo.total} (${pctNo}%)</span></div><div class="res-bar-track"><div class="res-bar-fill rojo" style="width:${pctNo}%"></div></div></div>
-              <div class="res-bar-item"><div class="res-bar-top"><span>Abstención</span><span class="res-votos-pill">${s.conteo.abst}/${s.conteo.total} (${pctAb}%)</span></div><div class="res-bar-track"><div class="res-bar-fill gris" style="width:${pctAb}%"></div></div></div>
-
-              <div style="font-size:11px; font-weight:800; color:#0500ff; text-transform:uppercase; margin-top:4px;">Registro Público Nominal</div>
-              <div class="lista-padron">${filasNom}</div>
-              ${esAdmin ? `<button type="button" class="btn-oscuro btn-mini" onclick="descargarActaResolucion('${s.codigo}')">Descargar Acta Oficial (PDF)</button>` : ''}
-            </div>
-          </details>
-        `;
-      }).join('');
+      cont.innerHTML = filtradas.map(s => construirTarjetaPublica(s, false)).join('');
     }
 
     function renderConsejo() {
       const grid = document.getElementById('gridConsejoDirectivo');
-      const miembros = estado.padron.filter(p => p.rol !== "ADMIN");
+      const miembros = estado.padron.filter(p => p.rol === "VOTANTE");
       grid.innerHTML = !miembros.length
-        ? `<p style="grid-column:1/-1; font-size:12px; color:#555; text-align:center;">Sin miembros registrados.</p>`
+        ? `<p style="grid-column:1/-1; font-size:12px; color:#555; text-align:center;">Sin consejeros registrados.</p>`
         : miembros.map(m => `
           <div class="card-candidato solo-preview" style="align-items:center;">
             ${renderFoto(m.foto, m.nombre, "lg")}
@@ -1181,7 +1304,157 @@
         `).join('');
     }
 
+    /* ================= PERFIL ESPECIALIZADO: AUDITORÍA ================= */
+    function poblarFiltrosAuditoria() {
+      const selPaq = document.getElementById('auditPaquete');
+      const valPaq = selPaq.value || "TODOS";
+      const paquetes = Array.from(new Set(estado.solicitudes.map(s => s.paquete).filter(Boolean))).sort();
+      selPaq.innerHTML = `<option value="TODOS">Todos los grupos</option><option value="INDIVIDUAL">Solo Individuales</option>` +
+        paquetes.map(p => `<option value="${escapeHtml(p)}">Paquete ${escapeHtml(p)}</option>`).join('');
+      selPaq.value = valPaq;
+
+      const selCons = document.getElementById('auditConsejero');
+      const valCons = selCons.value || "TODOS";
+      const consejeros = estado.padron.filter(p => p.rol === "VOTANTE");
+      selCons.innerHTML = `<option value="TODOS">— Todos los consejeros —</option>` +
+        consejeros.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.id)} · ${escapeHtml(c.nombre)} (${escapeHtml(c.cargo)})</option>`).join('');
+      selCons.value = valCons;
+    }
+
+    function obtenerFiltradasAuditoria() {
+      const q = (document.getElementById('auditSearch')?.value || "").trim().toUpperCase();
+      const paq = document.getElementById('auditPaquete')?.value || "TODOS";
+      const est = document.getElementById('auditEstatus')?.value || "TODOS";
+      const cons = document.getElementById('auditConsejero')?.value || "TODOS";
+      const incArch = document.getElementById('auditIncluirArchivo')?.checked ?? true;
+
+      return estado.solicitudes.filter(s => {
+        if (!incArch && s.archivada) return false;
+        if (paq === "INDIVIDUAL" && s.modo !== "INDIVIDUAL") return false;
+        if (paq !== "TODOS" && paq !== "INDIVIDUAL" && s.paquete !== paq) return false;
+        const ev = evaluarResolucion(s);
+        if (est !== "TODOS" && ev.clave !== est) return false;
+        if (cons !== "TODOS") {
+          const participo = s.votos.some(v => v.id === cons) || (s.votosV1 || []).some(v => v.id === cons) || s.presentaId === cons;
+          if (!participo) return false;
+        }
+        if (q) {
+          const enVotos = s.votos.some(v => v.nombre.includes(q) || v.id.includes(q) || v.folio.includes(q) || v.cargo.includes(q));
+          if (!(s.codigo.includes(q) || s.titulo.toUpperCase().includes(q) || s.descripcion.toUpperCase().includes(q) || s.paquete.includes(q) || enVotos)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAuditoria() {
+      const filtradas = obtenerFiltradasAuditoria();
+      let aprob = 0, rech = 0, seg = 0;
+      filtradas.forEach(s => {
+        const k = evaluarResolucion(s).clave;
+        if (k === "APROBADA") aprob++;
+        else if (k === "RECHAZADA") rech++;
+        else if (k === "2DA VUELTA") seg++;
+      });
+
+      document.getElementById('auditKpis').innerHTML = `
+        <div class="audit-stat"><strong>${filtradas.length}</strong><span>Total</span></div>
+        <div class="audit-stat"><strong style="color:#15803d;">${aprob}</strong><span>Aprob.</span></div>
+        <div class="audit-stat"><strong style="color:#dc2626;">${rech}</strong><span>Rechaz.</span></div>
+        <div class="audit-stat"><strong style="color:#4f46e5;">${seg}</strong><span>2ª Vuelta</span></div>
+      `;
+
+      // Participación por consejero sobre el conjunto filtrado
+      const consejeros = estado.padron.filter(p => p.rol === "VOTANTE");
+      document.getElementById('auditTablaParticipacion').innerHTML = consejeros.map(c => {
+        let si = 0, no = 0, ab = 0;
+        filtradas.forEach(s => {
+          const v = s.votos.find(x => x.id === c.id);
+          if (v) {
+            if (v.voto.includes("A FAVOR")) si++;
+            else if (v.voto.includes("EN CONTRA")) no++;
+            else ab++;
+          }
+        });
+        const emitidos = si + no + ab;
+        return `
+          <div class="fila-padron">
+            <div><strong>${escapeHtml(c.id)} · ${escapeHtml(c.nombre)}</strong><div style="font-size:10px; color:#555;">SÍ: ${si} · NO: ${no} · Abst: ${ab}</div></div>
+            <span class="badge-voto ${emitidos === filtradas.length && filtradas.length > 0 ? 'si' : 'abst'}">${emitidos}/${filtradas.length}</span>
+          </div>`;
+      }).join('');
+
+      document.getElementById('auditResultadosTitulo').textContent = `Resultados de Consulta (${filtradas.length})`;
+      document.getElementById('auditListaResultados').innerHTML = !filtradas.length
+        ? `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Sin coincidencias con los filtros actuales.</p>`
+        : filtradas.map(s => construirTarjetaPublica(s, true)).join('');
+    }
+
+    function renderBitacora() {
+      const q = (document.getElementById('buscadorBitacora')?.value || "").trim().toUpperCase();
+      const lista = (estado.bitacora || []).filter(b => !q || b.actor.toUpperCase().includes(q) || b.accion.toUpperCase().includes(q) || b.detalle.toUpperCase().includes(q));
+      document.getElementById('listaBitacora').innerHTML = !lista.length
+        ? `<p style="margin:0; font-size:12px; color:#555; text-align:center;">Sin registros en bitácora.</p>`
+        : lista.map(b => `
+          <div class="fila-padron" style="flex-direction:column; align-items:flex-start; gap:3px;">
+            <div style="display:flex; justify-content:space-between; width:100%; font-size:10.5px;">
+              <strong style="color:#0500ff;">${escapeHtml(b.accion)}</strong>
+              <span style="color:#64748b;">${new Date(b.fecha).toLocaleString('es-MX')}</span>
+            </div>
+            <div style="font-size:11.5px; color:#0f172a;"><strong>${escapeHtml(b.actor)}:</strong> ${escapeHtml(b.detalle)}</div>
+          </div>
+        `).join('');
+    }
+
+    function descargarResumenEjecutivoPDF() {
+      const filtradas = obtenerFiltradasAuditoria();
+      if (!filtradas.length) { toast("No hay resoluciones filtradas para resumir", "err"); return; }
+      const { jsPDF } = window.jspdf, doc = new jsPDF();
+      doc.setFont("helvetica", "bold"); doc.setFontSize(15);
+      doc.text("RESUMEN EJECUTIVO DE AUDITORÍA — SISEI CODI", 14, 20);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+      doc.text(`Generado por: ${usuarioActivo.nombre} (${usuarioActivo.matricula}) | ${new Date().toLocaleString('es-MX')}`, 14, 27);
+      doc.text(`Total de resoluciones en reporte: ${filtradas.length}`, 14, 33);
+
+      let y = 44;
+      filtradas.forEach((s, idx) => {
+        if (y > 265) { doc.addPage(); y = 20; }
+        const ev = evaluarResolucion(s);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(10.5);
+        doc.text(`${idx + 1}. ${s.codigo} — ${ev.texto}`, 14, y); y += 5;
+        doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
+        const tit = doc.splitTextToSize(`Asunto: ${s.titulo} (Presenta: ${s.presentaNombre})`, 180);
+        doc.text(tit, 16, y); y += tit.length * 4.5;
+        doc.text(`Conteo (${s.vuelta}V): SÍ ${s.conteo.si} | NO ${s.conteo.no} | Abstención ${s.conteo.abst} (Total: ${s.conteo.total})`, 16, y); y += 7;
+      });
+      doc.save(`Resumen_Auditoria_SISEI_CODI.pdf`);
+      toast("Resumen Ejecutivo PDF descargado", "ok");
+    }
+
+    function exportarAuditoriaCSV() {
+      const filtradas = obtenerFiltradasAuditoria();
+      if (!filtradas.length) { toast("No hay datos para exportar", "err"); return; }
+      const filas = [["CODIGO", "MODO", "PAQUETE", "VUELTA", "ESTATUS", "TITULO", "PRESENTA", "SI", "NO", "ABSTENCION", "TOTAL", "ARCHIVADA"]];
+      filtradas.forEach(s => {
+        const ev = evaluarResolucion(s);
+        filas.push([s.codigo, s.modo, s.paquete, s.vuelta, ev.texto, `"${s.titulo.replace(/"/g, '""')}"`, `"${s.presentaNombre}"`, s.conteo.si, s.conteo.no, s.conteo.abst, s.conteo.total, s.archivada ? "SI" : "NO"]);
+      });
+      const csv = "\uFEFF" + filas.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Base_Resoluciones_SISEI_CODI.csv";
+      a.click();
+      toast("Base de datos CSV exportada", "ok");
+    }
+
     /* ================= ADMIN ================= */
+    function setFiltroControl(f, btn) {
+      filtroControl = f;
+      document.querySelectorAll('#filtrosControl .filtro-pill').forEach(b => b.classList.remove('activo'));
+      if (btn) btn.classList.add('activo');
+      renderAdmin();
+    }
+
     function inicializarFormularioAdmin() {
       setCierreRapido(24);
       const cont = document.getElementById('contenedorItemsSolicitud');
@@ -1207,13 +1480,13 @@
     function agregarFilaSolicitud() {
       const cont = document.getElementById('contenedorItemsSolicitud');
       const idx = cont.children.length + 1;
-      const opciones = estado.padron.filter(p => p.rol !== "ADMIN").map(p => `<option value="${escapeHtml(p.id)}|${escapeHtml(p.nombre)}">${escapeHtml(p.nombre)} (${escapeHtml(p.cargo)})</option>`).join('');
+      const opciones = estado.padron.filter(p => p.rol === "VOTANTE").map(p => `<option value="${escapeHtml(p.id)}|${escapeHtml(p.nombre)}">${escapeHtml(p.nombre)} (${escapeHtml(p.cargo)})</option>`).join('');
       const box = document.createElement('div');
       box.className = "paquete-item-box";
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="font-size:12px; color:#0500ff;">Solicitud #${idx}</strong>
-          ${idx > 1 ? `<button type="button" class="btn-critico btn-mini" style="padding:3px 9px; font-size:10.5px;" onclick="this.closest('.paquete-item-box').remove()">Quitar</button>` : ""}
+          ${idx > 1 ? `<button type="button" class="btn-quiet-danger" onclick="this.closest('.paquete-item-box').remove()">Quitar</button>` : ""}
         </div>
         <div>
           <label>Quién presenta</label>
@@ -1265,12 +1538,12 @@
     }
 
     async function convocarSegundaVuelta(codigo) {
-      if (!confirm(`¿Convocar 2da Vuelta definitiva (24 h) para ${codigo}?`)) return;
-      mostrarAnimacion("CONVOCANDO 2DA VUELTA", "Creando nueva hoja de resolución definitiva...");
+      if (!confirm(`¿Abrir 2da Vuelta definitiva (24 h) dentro de la misma hoja de ${codigo}?`)) return;
+      mostrarAnimacion("ABRIENDO 2DA VUELTA", "Agregando sección definitiva en la misma hoja...");
       try {
         const data = await llamarAPI({ accion: "adminConvocarSegundaVuelta", matricula: usuarioActivo.matricula, pin: pinActivo, codigo, horas: 24 });
         if (!data.ok) { ocultarAnimacion(); toast(data.mensaje, "err"); return; }
-        await mostrarExitoVuelo("¡2DA VUELTA ABIERTA!", `Código: ${data.codigo}`);
+        await mostrarExitoVuelo("¡2DA VUELTA ABIERTA!", `Consolidada en ${data.codigo}`);
         aplicarEstado(data);
       } catch (e) { ocultarAnimacion(); toast("Error al convocar 2da vuelta", "err"); }
     }
@@ -1325,29 +1598,42 @@
       } catch (e) { ocultarAnimacion(); toast("Error al eliminar", "err"); }
     }
 
+    // PANEL DE CONTROL LIMPIO Y SIN DISTRACCIONES
     function renderAdmin() {
       const listaSol = document.getElementById('adminListaSolicitudes');
-      listaSol.innerHTML = !estado.solicitudes.length
-        ? `<p style="margin:0; font-size:12px; color:#555;">No hay solicitudes creadas.</p>`
-        : estado.solicitudes.map(s => {
+      const filtradas = estado.solicitudes.filter(s => {
+        const res = evaluarResolucion(s);
+        if (filtroControl === "ARCHIVO") return s.archivada;
+        if (s.archivada) return false;
+        if (filtroControl === "ACTIVAS") return s.abierta;
+        if (filtroControl === "SEGUNDA") return res.pasa2V;
+        if (filtroControl === "CERRADAS") return !s.abierta;
+        return true;
+      });
+
+      listaSol.innerHTML = !filtradas.length
+        ? `<p style="margin:0; font-size:12px; color:#64748b; text-align:center;">Sin resoluciones en esta categoría.</p>`
+        : filtradas.map(s => {
             const res = evaluarResolucion(s);
-            const yaTiene2V = estado.solicitudes.some(x => x.codigo === `${s.codigo}_2V`);
             return `
-              <div class="card-resultado-puesto">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                    <strong style="font-size:12px; color:#0500ff;">${escapeHtml(s.codigo)}</strong>
-                    ${s.modo === 'PAQUETE' ? renderBadgePaquete(s.paquete) : ''}
+              <div class="ctrl-card">
+                <div class="ctrl-top">
+                  <div style="min-width:0;">
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <span class="ctrl-cod">${escapeHtml(s.codigo)}</span>
+                      ${s.modo === 'PAQUETE' ? `<span class="paq-chip-suave">PAQ · ${escapeHtml(s.paquete)}</span>` : ''}
+                    </div>
+                    <div class="ctrl-tit">${escapeHtml(s.titulo)}</div>
+                    <div class="ctrl-meta">${s.vuelta === 2 ? '2ª Vuelta · ' : ''}${s.conteo.total} voto(s) registrados</div>
                   </div>
-                  <span class="cartel-estado ${res.clase}">${res.baliza ? renderBaliza(res.baliza) : ''}${res.texto}</span>
+                  <span class="ctrl-pill ${res.clase}">${res.texto}</span>
                 </div>
-                <div style="font-size:12px; font-weight:700;">${escapeHtml(s.titulo)}</div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button type="button" class="btn-cristal btn-mini" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',30)">+30 min</button>
-                  <button type="button" class="btn-azul btn-mini" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',720)">+12 h</button>
-                  ${s.abierta ? `<button type="button" class="btn-critico btn-mini" onclick="adminControlSolicitud('${s.codigo}','cerrar')">Cerrar ahora</button>` : ""}
-                  ${res.pasa2V && !yaTiene2V ? `<button type="button" class="btn-amarillo btn-mini" onclick="convocarSegundaVuelta('${s.codigo}')">Convocar 2da Vuelta</button>` : ""}
-                  <button type="button" class="btn-oscuro btn-mini" onclick="descargarActaResolucion('${s.codigo}')">Acta PDF</button>
+                <div class="ctrl-actions">
+                  <button type="button" class="btn-quiet" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',30)">+30 min</button>
+                  <button type="button" class="btn-quiet" onclick="adminControlSolicitud('${s.codigo}','sumarMinutos',720)">+12 h</button>
+                  ${s.abierta ? `<button type="button" class="btn-quiet-danger" onclick="adminControlSolicitud('${s.codigo}','cerrar')">Cerrar</button>` : ""}
+                  ${res.pasa2V ? `<button type="button" class="btn-quiet-indigo" onclick="convocarSegundaVuelta('${s.codigo}')">Abrir 2da Vuelta</button>` : ""}
+                  <button type="button" class="btn-quiet" style="margin-left:auto;" onclick="descargarActaResolucion('${s.codigo}')">Acta PDF</button>
                 </div>
               </div>
             `;
@@ -1359,14 +1645,14 @@
             ${renderFoto(m.foto, m.nombre, "xs")}
             <div><strong>${escapeHtml(m.id)} · ${escapeHtml(m.nombre)}</strong><div style="font-size:10px; color:#555;">${escapeHtml(m.cargo)} · ${escapeHtml(m.rol)}</div></div>
           </div>
-          <button type="button" class="btn-critico btn-mini" style="padding:4px 10px; font-size:11px;" onclick="eliminarMiembroAdmin('${m.id}')">Eliminar</button>
+          <button type="button" class="btn-quiet-danger" style="padding:4px 10px; font-size:11px;" onclick="eliminarMiembroAdmin('${m.id}')">Eliminar</button>
         </div>
       `).join('');
     }
 
     function descargarActaResolucion(codigo) {
-      if (!usuarioActivo || usuarioActivo.rol !== "ADMIN") {
-        toast("Solo la cuenta de Administración puede descargar actas oficiales", "err");
+      if (!usuarioActivo || (usuarioActivo.rol !== "ADMIN" && usuarioActivo.rol !== "AUDITOR")) {
+        toast("Solo Administración o Auditoría pueden descargar actas oficiales", "err");
         return;
       }
       const s = estado.solicitudes.find(x => x.codigo === codigo);
@@ -1376,7 +1662,7 @@
       doc.setFont("helvetica", "bold"); doc.setFontSize(15);
       doc.text(`ACTA DE RESOLUCIÓN — ${s.codigo}`, 14, 20);
       doc.setFont("helvetica", "normal"); doc.setFontSize(10);
-      doc.text(`Consejo Directivo CEFIX · SISEI CODI | Vuelta: ${s.vuelta === 2 ? '2da Vuelta' : '1ra Vuelta'}`, 14, 27);
+      doc.text(`Consejo Directivo CEFIX · SISEI CODI | Vuelta final: ${s.vuelta === 2 ? '2da Vuelta' : '1ra Vuelta'}`, 14, 27);
       doc.text(`Estatus: ${res.texto} (Regla 2/3: requiere ${res.umbral} de ${s.conteo.total})`, 14, 33);
       doc.text(`Presentada por: ${s.presentaNombre} | Emitido: ${new Date().toLocaleString('es-MX')}`, 14, 39);
 
@@ -1392,21 +1678,31 @@
       doc.text(descLines, 14, y);
       y += descLines.length * 5 + 8;
 
-      doc.setFont("helvetica", "bold");
-      doc.text(`CONTEO: A favor (SÍ): ${s.conteo.si} | En contra (NO): ${s.conteo.no} | Abstención: ${s.conteo.abst}`, 14, y); y += 8;
-      doc.text("REGISTRO NOMINAL PÚBLICO:", 14, y); y += 6;
-      doc.setFont("helvetica", "normal");
-      if (!s.votos.length) doc.text("- Sin votos registrados.", 18, y);
-      else s.votos.forEach(v => {
-        if (y > 275) { doc.addPage(); y = 20; }
-        doc.text(`- ${v.id} | ${v.nombre} (${v.cargo}): ${v.voto} [${v.folio}]`, 16, y);
-        y += 6;
-      });
+      const escribirBloqueVotos = (titulo, conteo, lista) => {
+        if (y > 255) { doc.addPage(); y = 20; }
+        doc.setFont("helvetica", "bold");
+        doc.text(`${titulo} — SÍ: ${conteo.si} | NO: ${conteo.no} | Abstención: ${conteo.abst}`, 14, y); y += 6;
+        doc.setFont("helvetica", "normal");
+        if (!lista.length) { doc.text("- Sin votos registrados.", 18, y); y += 6; }
+        else lista.forEach(v => {
+          if (y > 275) { doc.addPage(); y = 20; }
+          doc.text(`- ${v.id} | ${v.nombre} (${v.cargo}): ${v.voto} [${v.folio}]`, 16, y);
+          y += 5.5;
+        });
+        y += 5;
+      };
+
+      if (s.vuelta === 2 && s.conteoV1) {
+        escribirBloqueVotos("1RA VUELTA (HISTORIAL)", s.conteoV1, s.votosV1 || []);
+        escribirBloqueVotos("2DA VUELTA (DEFINITIVA)", s.conteo, s.votos);
+      } else {
+        escribirBloqueVotos("REGISTRO NOMINAL PÚBLICO", s.conteo, s.votos);
+      }
       doc.save(`Acta_${s.codigo}.pdf`);
     }
 
     function activarEfectoCosmicoBoton(btn, evento) {
-      if (!btn || btn.disabled || btn.classList.contains('oculto') || btn.classList.contains('btn-ojo')) return;
+      if (!btn || btn.disabled || btn.classList.contains('oculto') || btn.classList.contains('btn-ojo') || btn.classList.contains('btn-quiet')) return;
       const rect = btn.getBoundingClientRect();
       const x = evento.clientX - rect.left, y = evento.clientY - rect.top;
       const colores = ['#ffffff', '#67e8f9', '#c4b5fd', '#12f2a1'];
